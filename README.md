@@ -15,6 +15,7 @@ Optional, under Project > Settings > Environment Variables (redeploy afterwards)
 
 - `DATABASE_URL`: Postgres from Neon (Vercel > Storage). Needed for accounts. Tables are created on first use.
 - `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `BETTER_AUTH_SECRET`: turn on Google sign-in. The redirect address to register with Google is `https://YOUR-SITE/api/auth/callback/google`. The last one is any 32 or more random characters.
+- `FLACON_ADMINS`: comma-separated Google emails that moderate Collections and Events at `/moderation`.
 - `FRAGELLA_API_KEY`: studio bottle photos for scents with no photo elsewhere.
 
 ## How it works
@@ -24,6 +25,7 @@ Optional, under Project > Settings > Environment Variables (redeploy afterwards)
 - `src/lib/reputation.ts`: well-known scents whose reputation differs from their notes.
 - `src/lib/ask.ts`: what to ask suggestions for, and what to wear now.
 - `tests/rows.mjs`: sample note lists used only by the tests.
+- `src/server/salon.ts`: sharing, likes, comments, blocks and reports. Private by default; every read goes through `open()`, and shared fields are listed one by one.
 - `src/server/`: outside sources and the Postgres store. Every outside source can fail without breaking the app.
 - `src/lib/device.ts`, `src/server/auth.ts`, `src/server/store.ts`: local-first lists, one per account, merged item by item when devices sync. Better Auth handles sign-in. The older `flacon_vaults` table is no longer used.
 

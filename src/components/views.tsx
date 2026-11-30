@@ -2,32 +2,36 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState, type ReactNode } from "react";
-import { askFor, unheld, wearNow, type Pick, type Suggestions } from "@/lib/ask";
+import { askFor, periodOf, unheld, wearNow, type Pick, type Suggestions } from "@/lib/ask";
 import { ACCORDS, MOODS, MOOD_KEYS, moodsOf, type Accord, type Mood } from "@/lib/scent";
 import { normalize } from "@/lib/text";
 import { EMPTY, type Audience, type Cabinet, type Fragrance, type Item, type Notes, type Photo, type Profile } from "@/lib/types";
 import { AccountPanel, AdoptPrompt, GoogleButton } from "./account";
 import { AddDialog, DetailDialog, Toast } from "./dialogs";
 import { Bottle, NO_NOTES, getRecord, useRecord } from "./parts";
+import { SalonProvider, useSalon } from "./salon-store";
 import { FlaconProvider, useFlacon } from "./store";
 
 const NAV = [
   ["/", "Cabinet", "What you own"],
+  ["/events", "Events", "Sniff sessions"],
   ["/coveted", "Coveted", "Your wishlist"],
   ["/kindred", "Kindred", "Suggestions"],
+  ["/collections", "Collections", "Other people’s"],
   ["/profile", "Profile", "Your taste"],
 ] as const;
 
 export function Shell({ children }: { children: ReactNode }) {
-  return <FlaconProvider><Frame>{children}</Frame></FlaconProvider>;
+  return <FlaconProvider><SalonProvider><Frame>{children}</Frame></SalonProvider></FlaconProvider>;
 }
 
 function Frame({ children }: { children: ReactNode }) {
   const { ready, cabinet } = useFlacon();
+  const { me } = useSalon();
   const path = usePathname();
   const [adding, setAdding] = useState(false);
   // Readable by anyone, set up or not.
-  if (path === "/privacy" && (!ready || !cabinet.profile)) return <main className="bare"><Link href="/" className="mark">Flacon</Link>{children}</main>;
+  if ((path === "/privacy" || path === "/rules") && (!ready || !cabinet.profile)) return <main className="bare"><Link href="/" className="mark">Flacon</Link>{children}</main>;
   if (!ready) return <main className="loading" role="status"><span className="mark">Flacon</span></main>;
   if (!cabinet.profile) return <Onboarding />;
   return (
@@ -36,7 +40,7 @@ function Frame({ children }: { children: ReactNode }) {
         <Link href="/" className="mark">Flacon</Link>
         <nav aria-label="Main">
           {NAV.map(([href, label, gloss]) => (
-            <Link key={href} href={href} aria-current={path === href ? "page" : undefined}><b>{label}</b><small>{gloss}</small></Link>
+            <Link key={href} href={href} aria-current={path === href ? "page" : undefined}><b>{label}{href === "/collections" && !!me?.unread && <i className="dot" role="img" aria-label={`${me.unread} new`} />}</b><small>{gloss}</small></Link>
           ))}
         </nav>
         <button className="btn addbtn" onClick={() => setAdding(true)}><svg viewBox="0 0 20 20" width="17" height="17" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" /><path d="m13 13 5 5" /></svg>Find a fragrance</button>
@@ -146,20 +150,33 @@ function Card({ scent, onOpen, why, pending, children, lead }: { scent: { name: 
   );
 }
 
-const PERIOD = (h: number) => (h >= 5 && h < 12 ? "this morning" : h >= 12 && h < 17 ? "this afternoon" : h >= 17 && h < 21 ? "this evening" : "tonight");
+const PERIOD = { morning: "this morning", afternoon: "this afternoon", evening: "this evening", night: "tonight" };
+
+/** The time, kept current: a tab left open in the afternoon should know when night comes. */
+function useNow() {
+  const [now, setNow] = useState(() => new Date());
+  useEffect(() => {
+    const tick = () => { if (document.visibilityState === "visible") setNow(new Date()); };
+    const t = setInterval(tick, 30_000);
+    document.addEventListener("visibilitychange", tick);
+    return () => { clearInterval(t); document.removeEventListener("visibilitychange", tick); };
+  }, []);
+  return now;
+}
 
 /** The cabinet opens on an answer: what to wear right now. */
 function Tonight({ items, onOpen }: { items: Item[]; onOpen: (id: string) => void }) {
-  const now = new Date();
+  const now = useNow();
   const pick = wearNow(items, now);
-  if (!pick) return null;
+  const when = PERIOD[periodOf(now)];
+  if (!pick) return items.some((i) => i.shelf === "cabinet") ? <p className="notice gap">Nothing in your cabinet is made for {when}. <Link href="/kindred">Find something that is</Link></p> : null;
   const { item, mood } = pick;
   const tiers = ([["top", "Opening"], ["heart", "Heart"], ["base", "Drydown"]] as const).filter(([k]) => item.notes[k].length);
   return (
-    <section className="tonight" aria-label={`Wear ${PERIOD(now.getHours())}`}>
-      <div className="frame"><Bottle scent={item} eager /></div>
+    <section className="tonight" aria-label={`Wear ${when}`}>
+      <div className="frame"><Bottle key={item.id} scent={item} eager /></div>
       <div className="say">
-        <p className="lede">Wear {PERIOD(now.getHours())}</p>
+        <p className="lede">Wear {when}</p>
         <h2>{item.name}</h2>
         <p className="house">{item.house}</p>
         <p className="line"><b>{MOODS[mood].label}.</b> {MOODS[mood].line}</p>
@@ -171,7 +188,7 @@ function Tonight({ items, onOpen }: { items: Item[]; onOpen: (id: string) => voi
 }
 
 export function ShelfView({ shelf }: { shelf: Item["shelf"] }) {
-  const { items, add } = useFlacon();
+  const { items, add, account } = useFlacon();
   const [mood, setMood] = useState<Mood | null>(null);
   const [q, setQ] = useState("");
   const [sort, setSort] = useState<"new" | "name" | "rating">("new");
@@ -191,6 +208,7 @@ export function ShelfView({ shelf }: { shelf: Item["shelf"] }) {
   return (
     <>
       {own && <Tonight items={items} onOpen={setOpen} />}
+      {own && account.available && <Link className="promo" href="/events"><b>Smell something new, together.</b><span>See upcoming sniff sessions</span></Link>}
       <div className="pagehead">
         <h1>{own ? "Cabinet" : "Coveted"}</h1>
         <p>{active ? MOODS[active].line : own ? (mine.length ? `${mine.length} ${mine.length === 1 ? "bottle" : "bottles"}, filed by when to wear them.` : "Your fragrances, filed by when to wear them.") : "The ones you are still thinking about."}</p>

@@ -51,7 +51,7 @@ export function AccountPanel() {
       {ask === "delete" && (
         <Modal label="Delete account" onClose={() => setAsk(null)}>
           <h2>Delete your account?</h2>
-          <p>This permanently deletes your name, email and {items.length === 1 ? "1 saved fragrance" : `${items.length} saved fragrances`} from every device. It cannot be undone.</p>
+          <p>This permanently deletes your name, email, shared collection, likes, comments and {items.length === 1 ? "1 saved fragrance" : `${items.length} saved fragrances`} from every device. It cannot be undone.</p>
           <div className="actions"><button className="btn bad" disabled={busy} onClick={() => run(deleteAccount)}>{busy ? "Deleting…" : "Delete permanently"}</button><button className="link" data-focus onClick={() => setAsk(null)}>Keep my account</button></div>
         </Modal>
       )}

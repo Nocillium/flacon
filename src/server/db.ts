@@ -17,6 +17,23 @@ create index if not exists "flacon_session_userId_idx" on flacon_session ("userI
 create index if not exists "flacon_account_userId_idx" on flacon_account ("userId");
 create index if not exists "flacon_verification_identifier_idx" on flacon_verification ("identifier");
 create table if not exists flacon_cabinets (user_id text primary key references flacon_user ("id") on delete cascade, data jsonb not null, version integer not null default 0, updated_at timestamptz not null default now());
+create table if not exists flacon_profiles (user_id text primary key references flacon_user ("id") on delete cascade, username text not null unique, display text not null, sharing boolean not null default false, show_wishlist boolean not null default false, show_ratings boolean not null default false, suspended boolean not null default false, adult boolean not null default false, seen_at timestamptz not null default now(), created_at timestamptz not null default now());
+create table if not exists flacon_hidden (user_id text not null references flacon_user ("id") on delete cascade, item_id text not null, primary key (user_id, item_id));
+create table if not exists flacon_likes (owner_id text not null references flacon_profiles on delete cascade, item_id text not null, user_id text not null references flacon_profiles on delete cascade, created_at timestamptz not null default now(), primary key (owner_id, item_id, user_id));
+create table if not exists flacon_comments (id text primary key, owner_id text not null references flacon_profiles on delete cascade, item_id text not null, user_id text not null references flacon_profiles on delete cascade, body text not null, created_at timestamptz not null default now());
+create table if not exists flacon_blocks (blocker text not null references flacon_user ("id") on delete cascade, blocked text not null references flacon_user ("id") on delete cascade, primary key (blocker, blocked));
+create table if not exists flacon_reports (id text primary key, target_id text not null references flacon_profiles on delete cascade, comment_id text, session_id text, body text, reporter_id text references flacon_user ("id") on delete set null, reason text not null, resolved boolean not null default false, created_at timestamptz not null default now(), unique nulls not distinct (reporter_id, target_id, comment_id, session_id));
+create table if not exists flacon_sessions (id text primary key, host_id text not null references flacon_profiles on delete cascade, title text not null, place text not null, area text not null, details text not null, starts_at timestamptz not null, ends_at timestamptz not null, zone text not null, capacity integer, going integer not null default 0, cancelled boolean not null default false, changed_at timestamptz, created_at timestamptz not null default now());
+create table if not exists flacon_rsvps (session_id text not null references flacon_sessions on delete cascade, user_id text not null references flacon_profiles on delete cascade, created_at timestamptz not null default now(), primary key (session_id, user_id));
+create or replace function flacon_free_place() returns trigger language plpgsql as $f$ begin update flacon_sessions set going = greatest(0, going - 1) where id = old.session_id; return null; end $f$;
+create or replace trigger flacon_rsvp_gone after delete on flacon_rsvps for each row execute function flacon_free_place();
+create index if not exists flacon_sessions_soon on flacon_sessions (ends_at);
+create index if not exists flacon_sessions_host on flacon_sessions (host_id, created_at);
+create index if not exists flacon_rsvps_user on flacon_rsvps (user_id);
+create index if not exists flacon_likes_user on flacon_likes (user_id, created_at);
+create index if not exists flacon_comments_item on flacon_comments (owner_id, item_id, created_at);
+create index if not exists flacon_comments_user on flacon_comments (user_id, created_at);
+create index if not exists flacon_blocks_back on flacon_blocks (blocked);
 `;
 
 let pool: Pool | null | undefined;

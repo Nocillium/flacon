@@ -1,6 +1,6 @@
 import { PGlite } from "@electric-sql/pglite";
 import { describe, expect, it } from "vitest";
-import { askFor, unheld, wearNow } from "@/lib/ask";
+import { askFor, periodOf, unheld, wearNow } from "@/lib/ask";
 import { reputation } from "@/lib/reputation";
 import { matched, normalize } from "@/lib/text";
 import { merge } from "@/lib/merge";
@@ -93,6 +93,26 @@ describe("what to wear now", () => {
   it("suits the hour", () => {
     expect(wearNow(items, new Date(2026, 5, 1, 9))!.item.name).toBe("Acqua di Giò");
     expect(wearNow(items, new Date(2026, 5, 1, 22))!.item.name).toBe("Tobacco Vanille");
+  });
+  const at = (h: number, day = 1, m = 0) => new Date(2026, 5, day, h, m);
+  it.each([[5, "morning"], [11, "morning"], [12, "afternoon"], [16, "afternoon"], [17, "evening"], [20, "evening"], [21, "night"], [23, "night"], [0, "night"], [4, "night"]])("%i:00 is %s", (h, p) => expect(periodOf(at(h))).toBe(p));
+  it("switches exactly on time", () => {
+    expect(wearNow(items, at(16, 1, 59))!.item.name).toBe("Acqua di Giò");
+    expect(wearNow(items, at(17))!.item.name).toBe("Tobacco Vanille");
+    expect(wearNow(items, at(4, 2, 59))!.item.name).toBe("Tobacco Vanille");
+    expect(wearNow(items, at(5, 2))!.item.name).toBe("Acqua di Giò");
+  });
+  it("prefers a true night scent over a versatile one, every night", () => {
+    const pair = [item("Sauvage", { moods: ["crisp", "daylight", "afterdark"] }), item("Tobacco Vanille")];
+    for (let d = 1; d < 15; d++) expect(wearNow(pair, at(22, d))!.item.name).toBe("Tobacco Vanille");
+    expect(wearNow([pair[0]], at(22))!.item.name).toBe("Sauvage"); // better than nothing
+  });
+  it("offers nothing rather than the wrong thing", () => expect(wearNow([item("Acqua di Giò", { moods: ["daylight", "crisp"] })], at(22))).toBeNull());
+  it("keeps one answer past midnight and rotates by the next night", () => {
+    const three = ["Tobacco Vanille", "Jazz Club", "Khamrah"].map((n) => item(n, { moods: ["afterdark"] }));
+    expect(wearNow(three, at(23, 1))!.item.id).toBe(wearNow(three, at(2, 2))!.item.id);
+    expect(new Set([1, 2, 3].map((d) => wearNow(three, at(22, d))!.item.id)).size).toBe(3);
+    expect(wearNow([...three].reverse(), at(22))!.item.id).toBe(wearNow(three, at(22))!.item.id); // same on every device
   });
   it("never offers a disliked or wished-for bottle", () => expect(wearNow([item("Tobacco Vanille", { rating: 1 }), item("Eros", { shelf: "coveted" })], new Date(2026, 5, 1, 22))).toBeNull());
 });

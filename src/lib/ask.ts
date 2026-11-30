@@ -30,14 +30,30 @@ export function unheld(s: Suggestions, items: Item[]): Suggestions {
   return { ...s, kin: s.kin.filter(keep).slice(0, 9), gaps: s.gaps.map((g) => ({ ...g, picks: g.picks.filter(keep).slice(0, 4) })).filter((g) => g.picks.length) };
 }
 
-/** The bottle to reach for at this hour: filed for it, not disliked, and a different one each day. */
-export function wearNow(items: Item[], now: Date): { item: Item; mood: Mood } | null {
+export type Period = "morning" | "afternoon" | "evening" | "night";
+export function periodOf(now: Date): Period {
   const h = now.getHours();
-  const order: Mood[] = h >= 5 && h < 12 ? ["daylight", "polished", "crisp"] : h >= 12 && h < 17 ? ["unhurried", "daylight", "crisp"] : h >= 17 && h < 21 ? ["rendezvous", "afterdark", "blacktie"] : ["afterdark", "fireside", "rendezvous"];
-  const day = Math.floor(now.getTime() / 86_400_000);
-  for (const mood of order) {
-    const fits = items.filter((i) => i.shelf === "cabinet" && moodsOf(i).includes(mood) && (i.rating === 0 || i.rating >= 3));
-    if (fits.length) return { item: fits[day % fits.length], mood };
+  return h >= 5 && h < 12 ? "morning" : h >= 12 && h < 17 ? "afternoon" : h >= 17 && h < 21 ? "evening" : "night";
+}
+/* What suits each part of the day, best first, and what would feel out of place in it. */
+const SUITS: Record<Period, { want: Mood[]; not: Mood[] }> = {
+  morning: { want: ["daylight", "polished", "crisp", "vigor"], not: ["afterdark", "fireside"] },
+  afternoon: { want: ["unhurried", "daylight", "crisp", "vigor", "polished"], not: ["afterdark", "fireside"] },
+  evening: { want: ["rendezvous", "blacktie", "afterdark", "fireside"], not: ["vigor", "crisp", "daylight"] },
+  night: { want: ["afterdark", "rendezvous", "fireside", "blacktie"], not: ["daylight", "crisp", "vigor"] },
+};
+
+/** The bottle to reach for now. Scents made for the hour come before ones that merely cope with it, and it changes each day. */
+export function wearNow(items: Item[], now: Date): { item: Item; mood: Mood; period: Period } | null {
+  const period = periodOf(now), { want, not } = SUITS[period];
+  const own = items.filter((i) => i.shelf === "cabinet" && (i.rating === 0 || i.rating >= 3)).sort((a, b) => (a.id < b.id ? -1 : 1));
+  // The day turns over at 5 AM local time, so one night keeps one answer past midnight.
+  const d = new Date(now.getTime() - 5 * 3_600_000);
+  const day = Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 86_400_000);
+  const made = (i: Item) => !moodsOf(i).some((m) => not.includes(m));
+  for (const pool of [own.filter(made), own]) for (const mood of want) {
+    const fits = pool.filter((i) => moodsOf(i).includes(mood));
+    if (fits.length) return { item: fits[day % fits.length], mood, period };
   }
   return null;
 }
