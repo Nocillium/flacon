@@ -10,6 +10,7 @@ import { AccountPanel, AdoptPrompt, GoogleButton } from "./account";
 import { AddDialog, DetailDialog, Toast } from "./dialogs";
 import { Bottle, NO_NOTES, getRecord, useRecord } from "./parts";
 import { SalonProvider, useSalon } from "./salon-store";
+import { Welcome, welcomed } from "./welcome";
 import { FlaconProvider, useFlacon } from "./store";
 
 const NAV = [
@@ -30,9 +31,13 @@ function Frame({ children }: { children: ReactNode }) {
   const { me } = useSalon();
   const path = usePathname();
   const [adding, setAdding] = useState(false);
+  const [seen, setSeen] = useState(false);
+  const [intro, setIntro] = useState(false);
+  useEffect(() => { const replay = () => { setIntro(true); scrollTo(0, 0); }; addEventListener("flacon:intro", replay); return () => removeEventListener("flacon:intro", replay); }, []);
   // Readable by anyone, set up or not.
   if ((path === "/privacy" || path === "/rules") && (!ready || !cabinet.profile)) return <main className="bare"><Link href="/" className="mark">Flacon</Link>{children}</main>;
   if (!ready) return <main className="loading" role="status"><span className="mark">Flacon</span></main>;
+  if (intro || (!cabinet.profile && !seen && !welcomed())) return <Welcome last={cabinet.profile ? "Back to Flacon" : "Set up my cabinet"} onDone={() => { setSeen(true); setIntro(false); }} />;
   if (!cabinet.profile) return <Onboarding />;
   return (
     <>
@@ -305,6 +310,7 @@ export function ProfileView() {
         <button className="btn">Save taste</button>
       </form>
       <AccountPanel />
+      <p><button className="link" onClick={() => dispatchEvent(new Event("flacon:intro"))}>See the introduction again</button></p>
       <p className="muted small narrow">Search, notes, suggestions and most photos come live from <a href="https://www.scento.com/developers/perfume-api" target="_blank" rel="noreferrer">Scento</a>. Other photos come from <a href="https://world.openbeautyfacts.org" target="_blank" rel="noreferrer">Open Beauty Facts</a> and <a href="https://commons.wikimedia.org" target="_blank" rel="noreferrer">Wikimedia Commons</a> contributors. Flacon is not affiliated with any perfume house.</p>
     </>
   );
