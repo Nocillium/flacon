@@ -10,7 +10,7 @@ import { AccountPanel, AdoptPrompt, GoogleButton } from "./account";
 import { AddDialog, DetailDialog, Toast } from "./dialogs";
 import { Bottle, NO_NOTES, getRecord, useRecord } from "./parts";
 import { SalonProvider, useSalon } from "./salon-store";
-import { Welcome, welcomed } from "./welcome";
+import { Boot, Welcome, welcomed } from "./welcome";
 import { FlaconProvider, useFlacon } from "./store";
 
 const NAV = [
@@ -36,7 +36,7 @@ function Frame({ children }: { children: ReactNode }) {
   useEffect(() => { const replay = () => { setIntro(true); scrollTo(0, 0); }; addEventListener("flacon:intro", replay); return () => removeEventListener("flacon:intro", replay); }, []);
   // Readable by anyone, set up or not.
   if ((path === "/privacy" || path === "/rules") && (!ready || !cabinet.profile)) return <main className="bare"><Link href="/" className="mark">Flacon</Link>{children}</main>;
-  if (!ready) return <main className="loading" role="status"><span className="mark">Flacon</span></main>;
+  if (!ready) return <main className="loading" role="status"><span className="mark wait">Flacon</span><Boot /></main>;
   if (intro || (!cabinet.profile && !seen && !welcomed())) return <Welcome last={cabinet.profile ? "Back to Flacon" : "Set up my cabinet"} onDone={() => { setSeen(true); setIntro(false); }} />;
   if (!cabinet.profile) return <Onboarding />;
   return (

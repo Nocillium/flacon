@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Bodoni_Moda, Instrument_Sans } from "next/font/google";
 import type { ReactNode } from "react";
 import { Shell } from "@/components/views";
+import { BOOT } from "@/lib/boot";
 import "./globals.css";
 
 const display = Bodoni_Moda({ style: ["normal", "italic"], subsets: ["latin", "latin-ext"], variable: "--font-bodoni" });
@@ -22,5 +23,5 @@ o.observe(document.documentElement,{subtree:true,childList:true,attributes:true}
 addEventListener("load",()=>setTimeout(()=>o.disconnect(),3000))})()`;
 
 export default function Layout({ children }: { children: ReactNode }) {
-  return <html lang="en" className={`${display.variable} ${body.variable}`}><head><script dangerouslySetInnerHTML={{ __html: guard }} /></head><body suppressHydrationWarning><Shell>{children}</Shell></body></html>;
+  return <html lang="en" suppressHydrationWarning className={`${display.variable} ${body.variable}`}><head><script dangerouslySetInnerHTML={{ __html: guard + ";" + BOOT }} /></head><body suppressHydrationWarning><Shell>{children}</Shell></body></html>;
 }

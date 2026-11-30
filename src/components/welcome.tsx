@@ -1,9 +1,15 @@
 "use client";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { periodOf, type Period } from "@/lib/ask";
+import { BOOT_PLACE } from "@/lib/boot";
 import { MOODS, moodsOf } from "@/lib/scent";
 import { Bottle, NO_NOTES, useRecord } from "./parts";
 import type { Stage } from "./stage";
+
+/* Start fetching the 3D the moment we know a newcomer is here, alongside everything else instead of after it. */
+const fetchStage = () => import("./stage");
+declare global { interface Window { __poster?: (el: HTMLElement, step: number) => void; __queued?: boolean } }
+if (typeof window !== "undefined" && document.documentElement.dataset.first && !(navigator as { connection?: { saveData?: boolean } }).connection?.saveData) fetchStage().catch(() => {});
 
 const KEY = "flacon.welcomed";
 export const welcomed = () => { try { return localStorage.getItem(KEY) !== null; } catch { return true; } };
@@ -59,6 +65,7 @@ export function Welcome({ onDone, last }: { onDone: () => void; last: string }) 
   const [tried, setTried] = useState<Period>("night");
   const [look, setLook] = useState<"loading" | "3d" | "photo">("loading");
   const [spraying, setSpraying] = useState(false);
+  const ready = useRef<Promise<unknown>>(Promise.resolve());
   const canvas = useRef<HTMLCanvasElement>(null);
   const stage = useRef<Stage | null>(null);
   const head = useRef<HTMLHeadingElement>(null);
@@ -76,14 +83,16 @@ export function Welcome({ onDone, last }: { onDone: () => void; last: string }) 
   useEffect(() => {
     let on = true;
     const reduced = matchMedia("(prefers-reduced-motion: reduce)");
-    const build = () => import("./stage").then(({ createStage }) => {
+    const build = () => fetchStage().then(async ({ createStage }) => {
       if (!on || !canvas.current) return;
-      stage.current = createStage(canvas.current, { reduced: reduced.matches, onLost: () => setLook("photo") });
-      stage.current.setPeriod(at.current.shown);
+      const made = await createStage(canvas.current, { reduced: reduced.matches, gone: () => !on, onLost: (why) => { console.warn("[welcome] 3D stopped:", why); setLook("photo"); } });
+      if (!on) return made.dispose();
+      stage.current = made;
+      stage.current.setPeriod(at.current.shown, true);
       stage.current.setStep(at.current.step, true);
       setLook("3d");
-    }).catch((e) => { console.warn("[welcome] 3D unavailable:", e instanceof Error ? e.message : e); if (on) setLook("photo"); });
-    if ((navigator as { connection?: { saveData?: boolean } }).connection?.saveData) setLook("photo"); else build();
+    }).catch((e) => { console.warn("[welcome] 3D unavailable:", e instanceof Error ? e.message : e); if (on) setLook("photo"); else return; });
+    if ((navigator as { connection?: { saveData?: boolean } }).connection?.saveData) setLook("photo"); else ready.current = build();
     return () => { on = false; stage.current?.dispose(); stage.current = null; };
   }, []);
   const at = useRef({ step, shown });
@@ -116,16 +125,30 @@ export function Welcome({ onDone, last }: { onDone: () => void; last: string }) 
   async function spray() {
     if (spraying) return;
     setSpraying(true);
+    // Pressed before the bottle is built: give it a moment, but never hold anyone up for long.
+    if (!stage.current) await Promise.race([ready.current, new Promise((r) => setTimeout(r, 2500))]);
     await stage.current?.spray();
     setSpraying(false);
     if (at.current.step === 0 && canvas.current) go(1); // unless they moved on or skipped meanwhile
   }
+
+  const poster = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const put = () => { if (poster.current) window.__poster?.(poster.current, step); };
+    put();
+    document.fonts?.ready.then(put);
+    addEventListener("resize", put);
+    return () => removeEventListener("resize", put);
+  }, [step, look]);
+  const pressed = useRef(false);
+  useEffect(() => { if (window.__queued && !pressed.current) { pressed.current = true; window.__queued = false; void spray(); } });
 
   return (
     <main className="welcome" data-light={shown} data-look={look} data-side={step % 2 ? "left" : "right"} data-spraying={spraying || undefined}
       onTouchStart={(e) => { touch.current = e.target instanceof HTMLInputElement || e.touches.length > 1 ? null : { x: e.touches[0].clientX, y: e.touches[0].clientY }; }}
       onTouchEnd={(e) => { const t = touch.current, end = e.changedTouches[0]; touch.current = null; if (!t) return; const dx = end.clientX - t.x; if (Math.abs(dx) > 60 && Math.abs(dx) > 2 * Math.abs(end.clientY - t.y)) { if (dx > 0) go(step - 1); else if (step < STEPS.length - 1) go(step + 1); } }}>
       <canvas ref={canvas} className="wstage3d" aria-hidden="true" hidden={look === "photo"} />
+      {look !== "photo" && <div className="wposter" ref={poster} aria-hidden="true" data-out={look === "3d" || undefined}>{/* eslint-disable-next-line @next/next/no-img-element */}<img src={`/welcome/${shown}.webp`} alt="" /></div>}
       {look === "photo" && <div className="wphoto" aria-hidden="true">{PERIODS.map((p) => <div key={p} data-on={p === shown || undefined}><Photo id={p} /></div>)}<i className="wlight" /></div>}
       <i className="wveil" aria-hidden="true" />
       <div className="wsay">
@@ -144,5 +167,20 @@ export function Welcome({ onDone, last }: { onDone: () => void; last: string }) 
         <nav aria-label="Introduction"><ol>{STEPS.map(([name], n) => <li key={name}><button aria-current={n === step ? "step" : undefined} data-past={n < step || undefined} onClick={() => go(n)}>{name}</button></li>)}</ol></nav>
       </div>
     </main>
+  );
+}
+
+/** The first screen again, as plain HTML: shown by the inline script until React arrives and replaces it in place. */
+export function Boot() {
+  return (
+    <section className="welcome wboot" data-look="loading" data-side="right">
+      <span className="wposter" aria-hidden="true"><img alt="" /></span>
+      <span className="wsay">
+        <span className="whead"><span className="mark">Flacon</span></span>
+        <section><h1>Welcome. Let’s find out what you’re wearing.</h1><p>Flacon keeps your fragrances in one place and tells you which to reach for, morning to midnight. Like any good perfume, it opens up in a few moments.</p><span className="actions"><button type="button" className="btn">Spray to begin</button></span></section>
+        <span className="wnav">{STEPS.map(([name], n) => <span key={name} data-on={n === 0 || undefined}>{name}</span>)}</span>
+      </span>
+      <script dangerouslySetInnerHTML={{ __html: BOOT_PLACE }} />
+    </section>
   );
 }

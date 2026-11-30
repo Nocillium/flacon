@@ -153,7 +153,8 @@ export function FlaconProvider({ children }: { children: ReactNode }) {
     device.current ??= new Device(localStorage);
     show(device.current.owner());
     const known = owner.current !== null || now.current.profile !== null;
-    if (known) setReady(true);
+    // A newcomer sees the welcome at once; whether they are signed in can be learned behind it.
+    if (known || document.documentElement.dataset.first) setReady(true);
     // A first visit waits briefly to learn whether someone is already signed in, so they are not asked to start over.
     const slow = setTimeout(() => setReady(true), 6000);
     check().finally(() => { clearTimeout(slow); setReady(true); });

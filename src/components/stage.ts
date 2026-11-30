@@ -6,7 +6,7 @@ import type { Period } from "@/lib/ask";
  * The welcome's perfume bottle: thick glass, coloured juice, a fluted metal cap, and a nozzle that really sprays.
  * Plain Three.js, no React, loaded only when the welcome is shown.
  */
-export type Stage = { setStep: (n: number, instant?: boolean) => void; setPeriod: (p: Period) => void; setFloor: (px: number) => void; spray: () => Promise<void>; dispose: () => void };
+export type Stage = { setStep: (n: number, instant?: boolean) => void; setPeriod: (p: Period, instant?: boolean) => void; setFloor: (px: number) => void; spray: () => Promise<void>; dispose: () => void };
 
 const LOOK: Record<Period, { juice: string; key: string; glow: string; from: [number, number, number]; power: number }> = {
   morning: { juice: "#8fcfc4", key: "#ffe2b0", glow: "#725a46", from: [-5, 2, 5], power: 3.2 },
@@ -34,6 +34,15 @@ function studio(renderer: THREE.WebGLRenderer) {
   for (const m of made) { m.geometry.dispose(); (m.material as THREE.Material).dispose(); }
   return t;
 }
+
+/* studio() baked to a picture: its brightness divided by LIGHT, stored as ordinary colour. */
+const LIGHT = 12;
+const light = new THREE.TextureLoader().loadAsync("/welcome/studio.webp").then((t) => {
+  t.mapping = THREE.CubeUVReflectionMapping; t.colorSpace = THREE.SRGBColorSpace; t.flipY = false; t.generateMipmaps = false;
+  t.minFilter = t.magFilter = THREE.LinearFilter; t.wrapS = t.wrapT = THREE.ClampToEdgeWrapping;
+  return t;
+});
+light.catch(() => {});
 
 /** The name, set in the site's own display face and laid on the glass. */
 function label() {
@@ -91,9 +100,12 @@ function cloud(n: number, fog: boolean) {
   return p as THREE.Points<THREE.BufferGeometry, THREE.ShaderMaterial>;
 }
 
-export function createStage(canvas: HTMLCanvasElement, o: { reduced: boolean; onLost: () => void }): Stage {
+export async function createStage(canvas: HTMLCanvasElement, o: { reduced: boolean; onLost: (why: string) => void; gone: () => boolean }): Promise<Stage> {
   const small = Math.min(innerWidth, innerHeight) < 600;
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: "high-performance" });
+  // A shader a phone's driver rejects does not throw: it just draws nothing. Treat it as the failure it is.
+  let broken = "";
+  renderer.debug.onShaderError = (gl, program, v, f) => { broken = `shader: ${(gl.getShaderInfoLog(f) || gl.getShaderInfoLog(v) || gl.getProgramInfoLog(program) || "link failed").slice(0, 200)}`; };
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.05;
   renderer.transmissionResolutionScale = small ? 0.55 : 0.75;
@@ -101,8 +113,11 @@ export function createStage(canvas: HTMLCanvasElement, o: { reduced: boolean; on
 
   const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(FOV, 1, 0.1, 40);
   camera.position.z = DIST;
-  const env = studio(renderer);
-  scene.environment = env.texture;
+  // The studio's light comes ready-made as a small picture; drawing it here costs more than everything else together.
+  const baked = await light.catch(() => null), env = baked ? null : studio(renderer);
+  if (o.gone()) { renderer.dispose(); renderer.forceContextLoss(); throw new Error("left before it was ready"); }
+  scene.environment = baked ?? env!.texture;
+  scene.environmentIntensity = baked ? LIGHT : 1;
   const key = new THREE.DirectionalLight("#fff", 3), rim = new THREE.DirectionalLight("#ffd9c2", 1.6);
   rim.position.set(-3, 3, -4);
   scene.add(key, key.target, rim);
@@ -123,8 +138,8 @@ export function createStage(canvas: HTMLCanvasElement, o: { reduced: boolean; on
 
   /* ---------- the bottle ---------- */
   const bottle = new THREE.Group(), capGroup = new THREE.Group(), nozzle = new THREE.Group();
-  const glass = new THREE.MeshPhysicalMaterial({ color: "#ffffff", roughness: 0.015, metalness: 0, transmission: 1, thickness: 0.55, ior: 1.48, attenuationColor: new THREE.Color("#fff0e2"), attenuationDistance: 6, specularIntensity: 1, envMapIntensity: 1.25, dispersion: small ? 0 : 0.35 });
-  const juice = new THREE.MeshPhysicalMaterial({ color: LOOK.morning.juice, roughness: 0.12, clearcoat: 1, clearcoatRoughness: 0.05, envMapIntensity: 0.7, emissive: LOOK.morning.juice, emissiveIntensity: 0.24 });
+  const glass = new THREE.MeshPhysicalMaterial({ color: "#ffffff", roughness: 0.015, metalness: 0, transmission: 1, thickness: 0.55, ior: 1.48, attenuationColor: new THREE.Color("#fff0e2"), attenuationDistance: 6, specularIntensity: 1, envMapIntensity: 1.25 });
+  const juice = new THREE.MeshStandardMaterial({ color: LOOK.morning.juice, roughness: 0.1, envMapIntensity: 0.9, emissive: LOOK.morning.juice, emissiveIntensity: 0.24 });
   // Deeper at the foot, brighter where light enters, as a real bottle of scent is.
   juice.onBeforeCompile = (s) => {
     s.vertexShader = s.vertexShader.replace("#include <common>", "#include <common>\nvarying float vY;").replace("#include <begin_vertex>", "#include <begin_vertex>\nvY = position.y;");
@@ -235,20 +250,36 @@ export function createStage(canvas: HTMLCanvasElement, o: { reduced: boolean; on
 
   /* Glass for devices that cannot refract: clear in the middle, bright at the edges, with the juice filling it as refraction would make it seem to. */
   function simple() {
-    glass.transmission = 0; glass.dispersion = 0; glass.transparent = true; glass.opacity = 1; glass.depthWrite = false; glass.color.set("#0b0f0e");
+    glass.transmission = 0; glass.transparent = true; glass.opacity = 1; glass.depthWrite = false; glass.color.set("#0b0f0e");
     glass.onBeforeCompile = (x) => { x.fragmentShader = x.fragmentShader.replace("#include <opaque_fragment>", "float edge = pow(1. - abs(dot(normalize(vViewPosition), normal)), 2.4);\noutgoingLight += vec3(1., .93, .86) * edge * .35;\ndiffuseColor.a = clamp(.04 + edge * .6 + dot(outgoingLight, vec3(.22)), 0., .85);\n#include <opaque_fragment>"); };
     glass.customProgramCacheKey = () => "simple";
     glass.needsUpdate = true;
     liquid.scale.x = liquid.scale.z = 1.17;
   }
 
-  let last = performance.now(), raf = 0, frames = 0, spent = 0, worse = 0, slow = 0, lost = false;
+  let last = performance.now(), raf = 0, frames = 0, spent = 0, worse = 0, slow = 0, lost = false, built = false;
   function paint() {
+    if (!built) return;
     liquid.scale.y = level; liquid.position.y = -0.36 - 0.7 * (1 - level);
     pool(); tint(0); renderer.render(scene, camera);
   }
+  const fail = (why: string) => { if (lost) return; lost = true; stop(); o.onLost(why); };
+  /** Did the bottle really reach the screen? Its middle must differ from the bare wall beside it. */
+  function drew(): string {
+    const gl = renderer.getContext(), W = gl.drawingBufferWidth, H = gl.drawingBufferHeight, px = new Uint8Array(4);
+    if (!W || !H) return "no drawing buffer";
+    const at = (x: number, y: number) => { const v = new THREE.Vector3(x, y, 0.3).applyMatrix4(bottle.matrixWorld).project(camera); gl.readPixels(Math.round((v.x * 0.5 + 0.5) * W), Math.round((v.y * 0.5 + 0.5) * H), 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px); return [px[0], px[1], px[2]]; };
+    bottle.updateMatrixWorld(true);
+    const inside = [at(0, -0.4), at(0.3, -0.6), at(-0.3, -0.2), at(0, 1.1)], outside = at(0, -1.75);
+    if (gl.getError() === gl.OUT_OF_MEMORY) return "out of graphics memory";
+    return inside.filter((c) => c.reduce((n, v, i) => n + Math.abs(v - outside[i]), 0) > 24).length >= 2 ? "" : "nothing visible was drawn";
+  }
   function frame(now: number) {
     raf = requestAnimationFrame(frame);
+    if (broken) return fail(broken);
+    try { draw(now); } catch (e) { fail(e instanceof Error ? e.message : "draw failed"); }
+  }
+  function draw(now: number) {
     const real = (now - last) / 1000, dt = Math.min(0.12, real);
     last = now;
     const t = now / 1000, x0 = bottle.position.x;
@@ -282,21 +313,41 @@ export function createStage(canvas: HTMLCanvasElement, o: { reduced: boolean; on
       }
     }
   }
-  const start = () => { if (!raf && !o.reduced) { last = performance.now(); raf = requestAnimationFrame(frame); } };
+  const start = () => { if (!raf && !o.reduced && !lost && built) { last = performance.now(); raf = requestAnimationFrame(frame); } };
   const stop = () => { cancelAnimationFrame(raf); raf = 0; };
-  const onSee = () => (document.visibilityState === "visible" ? start() : stop());
-  const onLost = (e: Event) => { e.preventDefault(); lost = true; stop(); o.onLost(); };
+  const onSee = () => { if (lost) return; if (document.visibilityState !== "visible") stop(); else if (o.reduced) paint(); else start(); };
+  const onLost = (e: Event) => { e.preventDefault(); fail("graphics were lost"); };
   const watch = new ResizeObserver(resize);
   watch.observe(canvas);
   document.addEventListener("visibilitychange", onSee);
   canvas.addEventListener("webglcontextlost", onLost);
-  resize(); snap(); tint(1); key.position.set(...LOOK[period].from); paint(); start();
+  key.position.set(...LOOK[period].from);
+  bottle.rotation.set(0.07, yaw, 0);
+  scene.updateMatrixWorld(true);
+  /* Building the glass is heavy. Let the driver do it in the background, for both ways it will be drawn: into the
+     picture the glass refracts, and onto the screen. Otherwise the page would freeze on the first frame. */
+  const rest = async (f: () => Promise<unknown>) => { await new Promise((r) => setTimeout(r, 0)); if (!o.gone()) await f(); };
+  const target = new THREE.WebGLRenderTarget(8, 8, { type: THREE.HalfFloatType, samples: 4 });
+  await rest(() => { const t = renderer.toneMapping; renderer.toneMapping = THREE.NoToneMapping; renderer.setRenderTarget(target); const job = renderer.compileAsync(scene, camera); renderer.setRenderTarget(null); renderer.toneMapping = t; return job; });
+  await rest(() => renderer.compileAsync(scene, camera));
+  target.dispose();
+  const quit = () => { watch.disconnect(); document.removeEventListener("visibilitychange", onSee); canvas.removeEventListener("webglcontextlost", onLost); renderer.dispose(); };
+  if (o.gone()) { quit(); renderer.forceContextLoss(); throw new Error("left before it was ready"); }
+  built = true;
+  resize(); snap(); tint(1);
+  paint();
+  const why = broken || drew();
+  if (why) {
+    quit();
+    throw new Error(why);
+  }
+  start();
 
   if (new URLSearchParams(location.hash.slice(1)).has("simpleglass")) { simple(); worse = 3; } // lets anyone see what slow devices get
 
   return {
     setStep(n, instant) { if (n !== step) boost = n > step ? 5.2 : -5.2; step = n; place(); if (instant || o.reduced) { snap(); boost = 0; level = 0.8 + n * 0.045; paint(); } },
-    setPeriod(p) { period = p; if (o.reduced) { tint(1); paint(); } },
+    setPeriod(p, instant) { period = p; if (instant) tint(50); if (o.reduced) { tint(1); paint(); } },
     setFloor(px) { if (Math.abs(px - floor) < 2) return; floor = px; place(); if (o.reduced) { snap(); paint(); } },
     spray() {
       if (o.reduced || shot) return Promise.resolve();
@@ -309,7 +360,7 @@ export function createStage(canvas: HTMLCanvasElement, o: { reduced: boolean; on
       document.removeEventListener("visibilitychange", onSee); canvas.removeEventListener("webglcontextlost", onLost);
       if (shot?.done) shot.done();
       scene.traverse((m) => { if (m instanceof THREE.Mesh || m instanceof THREE.Points) { m.geometry.dispose(); for (const x of [m.material].flat() as THREE.Material[]) x.dispose(); } });
-      ink.map?.dispose(); env.dispose(); renderer.dispose(); if (!lost) renderer.forceContextLoss();
+      ink.map?.dispose(); env?.dispose(); scene.environment?.dispose(); renderer.dispose(); if (!lost) renderer.forceContextLoss();
     },
   };
 }
