@@ -1,11 +1,12 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState, type FormEvent, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { askFor, unheld, wearNow, type Pick, type Suggestions } from "@/lib/ask";
 import { ACCORDS, MOODS, MOOD_KEYS, moodsOf, type Accord, type Mood } from "@/lib/scent";
 import { normalize } from "@/lib/text";
 import { EMPTY, type Audience, type Cabinet, type Fragrance, type Item, type Notes, type Photo, type Profile } from "@/lib/types";
+import { AccountPanel, AdoptPrompt, GoogleButton } from "./account";
 import { AddDialog, DetailDialog, Toast } from "./dialogs";
 import { Bottle, NO_NOTES, getRecord, useRecord } from "./parts";
 import { FlaconProvider, useFlacon } from "./store";
@@ -25,6 +26,8 @@ function Frame({ children }: { children: ReactNode }) {
   const { ready, cabinet } = useFlacon();
   const path = usePathname();
   const [adding, setAdding] = useState(false);
+  // Readable by anyone, set up or not.
+  if (path === "/privacy" && (!ready || !cabinet.profile)) return <main className="bare"><Link href="/" className="mark">Flacon</Link>{children}</main>;
   if (!ready) return <main className="loading" role="status"><span className="mark">Flacon</span></main>;
   if (!cabinet.profile) return <Onboarding />;
   return (
@@ -38,7 +41,7 @@ function Frame({ children }: { children: ReactNode }) {
         </nav>
         <button className="btn addbtn" onClick={() => setAdding(true)}><svg viewBox="0 0 20 20" width="17" height="17" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" /><path d="m13 13 5 5" /></svg>Find a fragrance</button>
       </header>
-      <main>{children}</main>
+      <main><AdoptPrompt />{children}</main>
       {adding ? <AddDialog onClose={() => setAdding(false)} /> : <Toast />}
     </>
   );
@@ -91,10 +94,9 @@ function HeroPhoto({ id }: { id: string }) {
 }
 
 function Onboarding() {
-  const { saveProfile, openBackup, say } = useFlacon();
+  const { saveProfile, account } = useFlacon();
   const [audience, setAudience] = useState<Audience | null>(null);
   const [loves, setLoves] = useState<Accord[]>([]);
-  const [restore, setRestore] = useState(false);
   return (
     <div className="onboard">
       <div className="hero">
@@ -103,36 +105,16 @@ function Onboarding() {
         <h1>Every bottle you own, and the one to wear tonight.</h1>
       </div>
       <div className="onform">
-        {restore ? <KeyForm open={openBackup} onBack={() => setRestore(false)} say={say} /> : (
-          <form onSubmit={(e) => { e.preventDefault(); if (audience) { saveProfile({ audience, loves }); scrollTo(0, 0); } }}>
-            <TasteFields {...{ audience, setAudience, loves, setLoves }} />
-            <div className="actions">
-              <button className="btn" disabled={!audience}>Open my cabinet</button>
-              <button type="button" className="link" onClick={() => setRestore(true)}>I have a backup key</button>
-            </div>
-          </form>
+        {account.user ? <p className="signedin">Signed in as <b>{account.user.email}</b>. Two questions and you are in.</p> : account.available && (
+          <div className="signin"><p>Already have an account, or want your list on every device?</p><GoogleButton /><p className="muted small">Or carry on below without one. <Link href="/privacy">Privacy</Link></p></div>
         )}
+        <form onSubmit={(e) => { e.preventDefault(); if (audience) { saveProfile({ audience, loves }); scrollTo(0, 0); } }}>
+          <TasteFields {...{ audience, setAudience, loves, setLoves }} />
+          <div className="actions"><button className="btn" disabled={!audience}>Open my cabinet</button></div>
+        </form>
       </div>
       <Toast />
     </div>
-  );
-}
-
-function KeyForm({ open, onBack, say }: { open: (k: string) => Promise<void>; onBack?: () => void; say: (s: string) => void }) {
-  const [key, setKey] = useState("");
-  const [error, setError] = useState("");
-  const [busy, setBusy] = useState(false);
-  async function submit(e: FormEvent) {
-    e.preventDefault();
-    setBusy(true);
-    try { await open(key); say("Cabinet restored."); } catch (x) { setError((x as Error).message); } finally { setBusy(false); }
-  }
-  return (
-    <form onSubmit={submit}>
-      <label className="field"><span>Backup key</span><input value={key} onChange={(e) => setKey(e.target.value)} autoComplete="off" spellCheck={false} /></label>
-      {error && <p className="error" role="alert">{error}</p>}
-      <div className="actions"><button className="btn" disabled={!key || busy}>{busy ? "Restoring…" : "Restore cabinet"}</button>{onBack && <button type="button" className="link" onClick={onBack}>Back</button>}</div>
-    </form>
   );
 }
 
@@ -293,14 +275,10 @@ export function KindredView() {
 }
 
 export function ProfileView() {
-  const { cabinet, saveProfile, say, vault, startBackup, openBackup, unlink } = useFlacon();
+  const { cabinet, saveProfile, say } = useFlacon();
   const p = cabinet.profile as Profile;
   const [audience, setAudience] = useState<Audience | null>(p.audience);
   const [loves, setLoves] = useState<Accord[]>(p.loves);
-  const [key, setKey] = useState<string | null>(null);
-  const [busy, setBusy] = useState(false);
-  const run = async (f: () => Promise<void>) => { setBusy(true); try { await f(); } catch (e) { say((e as Error).message); } finally { setBusy(false); } };
-  const group = (k: string) => k.match(/.{1,5}/g)!.join("-");
   return (
     <>
       <div className="pagehead"><h1>Profile</h1><p>What guides your suggestions.</p></div>
@@ -308,23 +286,7 @@ export function ProfileView() {
         <TasteFields {...{ audience, setAudience, loves, setLoves }} />
         <button className="btn">Save taste</button>
       </form>
-      <section className="narrow backup">
-        <h2>Backup</h2>
-        {!vault.available ? <p>Your cabinet is saved in this browser on this device.</p> : vault.linked ? (
-          <>
-            <p role="status">{vault.state === "error" ? "The last backup failed. Your changes are safe in this browser and will be tried again." : vault.state === "saving" ? "Backing up…" : "This device is backed up."}</p>
-            {key && <div className="keybox"><p>Keep this key somewhere safe. It opens your cabinet on any device and is shown only once.</p><code>{group(key)}</code>
-              <button className="btn small" onClick={() => navigator.clipboard.writeText(group(key)).then(() => say("Key copied."), () => say("Copying is blocked here. Select the key and copy it."))}>Copy key</button></div>}
-            <button className="link" disabled={busy} onClick={() => run(async () => { await unlink(); setKey(null); say("This device is unlinked. The backup is kept."); })}>Unlink this device</button>
-          </>
-        ) : (
-          <>
-            <p>Your cabinet lives in this browser. Back it up to open it on your phone or another computer. No email or password needed.</p>
-            <button className="btn" disabled={busy} onClick={() => run(async () => setKey(await startBackup()))}>Back up my cabinet</button>
-            <details><summary>I already have a key</summary><KeyForm open={openBackup} say={say} /></details>
-          </>
-        )}
-      </section>
+      <AccountPanel />
       <p className="muted small narrow">Search, notes, suggestions and most photos come live from <a href="https://www.scento.com/developers/perfume-api" target="_blank" rel="noreferrer">Scento</a>. Other photos come from <a href="https://world.openbeautyfacts.org" target="_blank" rel="noreferrer">Open Beauty Facts</a> and <a href="https://commons.wikimedia.org" target="_blank" rel="noreferrer">Wikimedia Commons</a> contributors. Flacon is not affiliated with any perfume house.</p>
     </>
   );

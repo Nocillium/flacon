@@ -1,8 +1,5 @@
 import "server-only";
-import { cookies } from "next/headers";
-import { isKey } from "./store";
 
-export const COOKIE = "flacon_key";
 export const fail = (status: number, error: string) => Response.json({ error }, { status, headers: { "cache-control": "no-store" } });
 export const ok = (data: unknown) => Response.json(data, { headers: { "cache-control": "no-store" } });
 
@@ -10,15 +7,6 @@ export const ok = (data: unknown) => Response.json(data, { headers: { "cache-con
 export function sameOrigin(req: Request) {
   const origin = req.headers.get("origin");
   try { return !!origin && new URL(origin).host === req.headers.get("host"); } catch { return false; }
-}
-
-export async function readKey() {
-  const k = (await cookies()).get(COOKIE)?.value;
-  return isKey(k) ? k : null;
-}
-
-export async function writeKey(key: string) {
-  (await cookies()).set(COOKIE, key, { httpOnly: true, sameSite: "lax", secure: process.env.NODE_ENV === "production", path: "/", maxAge: 400 * 86_400 });
 }
 
 const MAX_BODY = 4_000_000; // Vercel rejects bodies over 4.5 MB

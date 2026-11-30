@@ -1,14 +1,17 @@
 import { CabinetSchema } from "@/lib/types";
+import { getAuth } from "@/server/auth";
+import { fail, ok, readJson, sameOrigin } from "@/server/http";
 import { getStore } from "@/server/store";
-import { fail, ok, readJson, readKey, sameOrigin } from "@/server/http";
 
 export async function POST(req: Request) {
   if (!sameOrigin(req)) return fail(403, "Request blocked.");
-  const store = getStore();
-  const key = await readKey();
-  if (!store || !key) return fail(401, "This device is not linked to a backup.");
+  const auth = await getAuth();
+  const session = auth && (await auth.api.getSession({ headers: req.headers }));
+  if (!session) return fail(401, "Sign in to save across devices.");
+  // The page says whose list it is sending. If another tab has since switched accounts, the two must never mix.
+  if (req.headers.get("x-flacon-user") !== session.user.id) return fail(409, "A different account is signed in now.");
   const parsed = CabinetSchema.safeParse(await readJson(req));
-  if (!parsed.success) return fail(400, "The cabinet could not be read, or is too large to back up.");
-  const merged = await store.sync(key, parsed.data);
-  return merged ? ok(merged) : fail(401, "That backup no longer exists.");
+  if (!parsed.success) return fail(400, "The list could not be read, or is too large to save.");
+  const merged = await (await getStore())!.sync(session.user.id, parsed.data);
+  return merged ? ok(merged) : fail(401, "That account no longer exists.");
 }

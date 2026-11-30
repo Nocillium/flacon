@@ -13,7 +13,8 @@ Import the repository in Vercel and deploy. No settings are required.
 
 Optional, under Project > Settings > Environment Variables (redeploy afterwards):
 
-- `DATABASE_URL`: Postgres from Neon (Vercel > Storage). Turns on backup and multi-device sync. The table is created on first use.
+- `DATABASE_URL`: Postgres from Neon (Vercel > Storage). Needed for accounts. Tables are created on first use.
+- `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `BETTER_AUTH_SECRET`: turn on Google sign-in. The redirect address to register with Google is `https://YOUR-SITE/api/auth/callback/google`. The last one is any 32 or more random characters.
 - `FRAGELLA_API_KEY`: studio bottle photos for scents with no photo elsewhere.
 
 ## How it works
@@ -24,7 +25,7 @@ Optional, under Project > Settings > Environment Variables (redeploy afterwards)
 - `src/lib/ask.ts`: what to ask suggestions for, and what to wear now.
 - `tests/rows.mjs`: sample note lists used only by the tests.
 - `src/server/`: outside sources and the Postgres store. Every outside source can fail without breaking the app.
-- Data is local-first (browser storage). With a database, devices sync by merging item by item. Keys are stored only as hashes.
+- `src/lib/device.ts`, `src/server/auth.ts`, `src/server/store.ts`: local-first lists, one per account, merged item by item when devices sync. Better Auth handles sign-in. The older `flacon_vaults` table is no longer used.
 
 ## Sources
 

@@ -6,7 +6,9 @@ import { matched, normalize } from "@/lib/text";
 import { merge } from "@/lib/merge";
 import { classify, moodsOf, noteAccords } from "@/lib/scent";
 import { CabinetSchema, FragranceSchema, type Cabinet, type Fragrance, type Item, type Profile } from "@/lib/types";
-import { Store, isKey, newKey } from "@/server/store";
+import { SCHEMA } from "@/server/db";
+import { Store } from "@/server/store";
+import { Device } from "@/lib/device";
 
 import { ROWS } from "./rows.mjs";
 
@@ -109,24 +111,66 @@ describe("merge", () => {
 });
 
 describe("store on real Postgres", () => {
-  const open = () => { const db = new PGlite(); return { db, store: new Store(async (t, p) => (await db.query(t, p)).rows as Record<string, unknown>[]) }; };
-  it("keeps every concurrent write, and never stores the raw key", async () => {
-    const { db, store } = open(); const key = newKey();
-    await store.create(key);
-    await Promise.all(["Eros", "Code", "Khamrah"].map((x) => store.sync(key, cab([item(x)]))));
-    const end = await store.sync(key, cab([]));
+  const open = async (...users: string[]) => {
+    const db = new PGlite();
+    await db.exec(SCHEMA);
+    await db.exec(SCHEMA); // every cold start runs it again
+    for (const u of users) await db.query('insert into flacon_user (id, name, email, "emailVerified") values ($1, $1, $1, true)', [u]);
+    return { db, store: new Store(async (t, p) => (await db.query(t, p)).rows as Record<string, unknown>[]) };
+  };
+  it("keeps every concurrent write, including the very first", async () => {
+    const { store } = await open("a");
+    await Promise.all(["Eros", "Code", "Khamrah"].map((x) => store.sync("a", cab([item(x)]))));
+    const end = await store.sync("a", cab([]));
     expect(end!.items.map((i) => i.name).sort()).toEqual(["Code", "Eros", "Khamrah"]);
     expect(() => CabinetSchema.parse(end)).not.toThrow();
-    expect(JSON.stringify((await db.query("select * from flacon_vaults")).rows)).not.toContain(key);
   });
-  it("isolates cabinets and rejects unknown keys", async () => {
-    const { store } = open(); const [k1, k2] = [newKey(), newKey()];
-    await store.create(k1); await store.create(k2);
-    await store.sync(k1, cab([item("Eros")]));
-    expect((await store.sync(k2, cab([])))!.items).toEqual([]);
-    expect(await store.sync(newKey(), cab([]))).toBeNull();
-    expect(await store.exists(k1)).toBe(true);
-    expect(isKey("' or 1=1")).toBe(false);
+  it("keeps accounts apart", async () => {
+    const { store } = await open("a", "b");
+    await store.sync("a", cab([item("Eros")]));
+    expect((await store.sync("b", cab([])))!.items).toEqual([]);
+    expect((await store.sync("a", cab([])))!.items.length).toBe(1);
+  });
+  it("deletes the list with the account, and a late save cannot bring it back", async () => {
+    const { db, store } = await open("a", "b");
+    await store.sync("a", cab([item("Eros")]));
+    await store.sync("b", cab([item("Code")]));
+    await db.query("delete from flacon_user where id = 'a'");
+    expect(await store.sync("a", cab([item("Eros")]))).toBeNull();
+    expect((await db.query("select user_id from flacon_cabinets")).rows).toEqual([{ user_id: "b" }]);
+  });
+});
+
+describe("shared device", () => {
+  const fresh = () => { const m = new Map<string, string>(); return { m, d: new Device({ getItem: (k) => m.get(k) ?? null, setItem: (k, v) => void m.set(k, v), removeItem: (k) => void m.delete(k) }) }; };
+  const ann = { id: "a", name: "Ann", email: "a@x" }, bo = { id: "b", name: "Bo", email: "b@x" };
+  it("gives each person their own drawer", () => {
+    const { d } = fresh();
+    d.setOwner(ann); d.write("a", cab([item("Eros")]));
+    d.setOwner(bo);
+    expect(d.read("b").items).toEqual([]);
+    expect(d.read(null).items).toEqual([]);
+  });
+  it("leaves nothing after signing out", () => {
+    const { m, d } = fresh();
+    d.setOwner(ann); d.write("a", cab([item("Eros")])); d.setDirty("a", true); d.leaveOut("a");
+    d.forget("a");
+    expect(m.size).toBe(0);
+  });
+  it("keeps unsaved changes hidden when a session expires, and nothing else", () => {
+    const { m, d } = fresh();
+    d.setOwner(ann); d.write("a", cab([item("Eros")])); d.setDirty("a", true);
+    d.setAside("a");
+    expect(d.owner()).toBeNull();
+    expect(d.read(null).items).toEqual([]);
+    expect(d.read("a").items.length).toBe(1);
+    d.setOwner(ann); d.setDirty("a", false); d.setAside("a");
+    expect(m.size).toBe(0);
+  });
+  it("does not sign the next person out when forgetting the last", () => {
+    const { d } = fresh();
+    d.setOwner(bo); d.forget("a");
+    expect(d.owner()).toEqual(bo);
   });
 });
 
