@@ -32,6 +32,7 @@ export const FragranceSchema = z.object({
   notes: NotesSchema,
   hint: MoodsSchema.nullable(), // moods from a source that knows better than the notes alone
   photo: PhotoSchema.nullable(),
+  dupeOf: z.string().max(120).optional(), // what its owner says it copies; empty = not a dupe; absent = ask the reference
   source: z.object({ label: z.string().max(40), url: httpsUrl }).nullable(),
 });
 export type Fragrance = z.infer<typeof FragranceSchema>;

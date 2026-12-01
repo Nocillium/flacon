@@ -3,7 +3,8 @@ import { useEffect, useState, type FormEvent } from "react";
 import { scentKey } from "@/lib/text";
 import { MOODS, MOOD_KEYS, classify, moodsOf, type Mood } from "@/lib/scent";
 import type { Fragrance, Item, Notes, Photo } from "@/lib/types";
-import { Accords, Bottle, Modal, NO_NOTES, getRecord, shrink, useRecord } from "./parts";
+import { dupeOf, knownDupes, knownOriginal } from "@/lib/dupes";
+import { Accords, Bottle, Dupe, Modal, NO_NOTES, getRecord, shrink, useRecord } from "./parts";
 import { useFlacon } from "./store";
 
 type Hit = { ref: string; name: string; house: string };
@@ -43,6 +44,7 @@ function ResultCard({ hit, full, pending = false, load }: { hit: { name: string;
       <div className="cap">
         <b className="cardname">{hit.name}</b>
         <span className="house">{hit.house}</span>
+        <Dupe scent={hit} />
         <span className="filed">{full ? (moodsOf(full).slice(0, 3).map((m) => MOODS[m].label).join(", ") || "Add notes to file it") : " "}</span>
       </div>
       <div className="pair">
@@ -139,6 +141,7 @@ function ManualForm({ name: initial, onDone, onBack }: { name: string; onDone: (
   const [house, setHouse] = useState("");
   const [notes, setNotes] = useState("");
   const [photo, setPhoto] = useState<string | null>(null);
+  const [dupe, setDupe] = useState("");
   const [error, setError] = useState("");
   const parsed: Notes = { top: [], heart: split(notes), base: [] };
   const moods = classify(parsed).moods;
@@ -148,7 +151,7 @@ function ManualForm({ name: initial, onDone, onBack }: { name: string; onDone: (
     if (!name.trim()) return setError("Give the fragrance a name.");
     add({
       id: `own-${crypto.randomUUID()}`, name: name.trim(), house: house.trim(), audience: null, year: null, concentration: null,
-      notes: parsed, hint: null, photo: photo ? { src: photo, credit: "Your photo" } : null, source: null,
+      notes: parsed, hint: null, photo: photo ? { src: photo, credit: "Your photo" } : null, source: null, ...(dupe.trim() ? { dupeOf: dupe.trim() } : {}),
     }, shelf);
     onDone();
   }
@@ -157,6 +160,7 @@ function ManualForm({ name: initial, onDone, onBack }: { name: string; onDone: (
       <h2>Enter by hand</h2>
       <label className="field"><span>Name</span><input value={name} onChange={(e) => setName(e.target.value)} maxLength={120} autoFocus /></label>
       <label className="field"><span>House</span><input value={house} onChange={(e) => setHouse(e.target.value)} maxLength={120} placeholder="The brand" /></label>
+      <label className="field"><span>Dupe of (optional)</span><input value={dupe} onChange={(e) => setDupe(e.target.value)} maxLength={120} placeholder={knownOriginal({ name, house }) ?? "Creed Aventus"} /></label>
       <label className="field"><span>Notes, separated by commas</span><textarea rows={3} value={notes} onChange={(e) => setNotes(e.target.value)} placeholder="bergamot, lavender, vanilla" /></label>
       <p className="muted" role="status">{moods.length ? `Will be filed under ${moods.map((m) => MOODS[m].label).join(", ")}.` : "Add a few notes and it files itself."}</p>
       <Accords notes={parsed} />
@@ -232,10 +236,31 @@ function PhotoChooser({ scent, onPick }: { scent: Fragrance; onPick: (p: Photo) 
   );
 }
 
+/** The owner has the last word: name another original, say it is none, or go back to what is generally held. */
+function DupeEditor({ item }: { item: Item }) {
+  const { patch } = useFlacon();
+  const [text, setText] = useState<string | null>(null);
+  const said = dupeOf(item), known = knownOriginal(item);
+  const save = (dupe: string | undefined) => { patch(item.id, { dupeOf: dupe }); setText(null); };
+  if (text === null) return <button className="link" onClick={() => setText(said ?? "")}>{said ? "Change this" : "Is it a dupe? Say of what"}</button>;
+  return (
+    <form className="dupeform" onSubmit={(e) => { e.preventDefault(); if (text.trim()) save(text.trim() === known ? undefined : text.trim()); }}>
+      <label className="field"><span>Dupe of</span><input value={text} onChange={(e) => setText(e.target.value)} maxLength={120} placeholder="House and name, like Creed Aventus" autoFocus /></label>
+      <div className="actions">
+        <button className="btn small" disabled={!text.trim()}>Save</button>
+        {said && <button type="button" className="link" onClick={() => save(known ? "" : undefined)}>Not a dupe</button>}
+        {known && item.dupeOf !== undefined && <button type="button" className="link" onClick={() => save(undefined)}>Use {known}</button>}
+        <button type="button" className="link" onClick={() => setText(null)}>Cancel</button>
+      </div>
+    </form>
+  );
+}
+
 export function DetailDialog({ scent, onClose }: { scent: Fragrance; onClose: () => void }) {
   const { items, add, patch, remove } = useFlacon();
   const item = items.find((i) => i.id === scent.id);
   const f = item ?? scent;
+  const dupes = knownDupes(f);
   const moods = moodsOf(f);
   const auto = moodsOf({ ...f, moods: null });
   const { seasons } = classify(f.notes, f.concentration ?? undefined);
@@ -250,6 +275,8 @@ export function DetailDialog({ scent, onClose }: { scent: Fragrance; onClose: ()
         <div className="facts">
           <h2>{f.name}</h2>
           <p className="house">{f.house}</p>
+          <Dupe scent={f} />
+          {item && <DupeEditor item={item} />}
           <p className="muted">{[f.concentration, f.year, seasons.length === 4 ? "Any season" : seasons.join(", ")].filter(Boolean).join(" / ")}</p>
           
           <h3>Filed under</h3>
@@ -277,6 +304,8 @@ export function DetailDialog({ scent, onClose }: { scent: Fragrance; onClose: ()
           )}
 
           {tiers.length > 0 && <><h3>Character</h3><Accords notes={f.notes} /></>}
+
+          {dupes.length > 0 && <><h3>Known dupes</h3><p>{dupes.join(", ")}</p></>}
 
           {item?.shelf === "cabinet" && (
             <>

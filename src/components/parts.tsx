@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { ACCORDS, accordsOf, topAccords } from "@/lib/scent";
+import { dupeOf } from "@/lib/dupes";
 import type { Fragrance, Notes, Photo } from "@/lib/types";
 
 type Scent = { name: string; house: string; notes: Notes; photo: Photo | null };
@@ -52,6 +53,12 @@ export function Bottle({ scent, pending = false, eager = false }: { scent: Scent
   const [a, b] = topAccords(accordsOf(scent.notes), 2);
   const c1 = a ? ACCORDS[a.key].color : "#5c7a72", c2 = b ? ACCORDS[b.key].color : "#27433d";
   return <span className="plate label" style={{ "--c1": c1, "--c2": c2 } as CSSProperties}><i><b>{scent.name}</b><small>{scent.house}</small></i></span>;
+}
+
+/** Set under the house wherever a scent is named. Nothing at all when it is not a dupe. */
+export function Dupe({ scent }: { scent: { name: string; house: string; dupeOf?: string } }) {
+  const of = dupeOf(scent);
+  return of && <span className="dupe">Dupe of: <b>{of}</b></span>;
 }
 
 /** What the scent is made of, strongest first, drawn to scale. */

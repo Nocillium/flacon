@@ -7,8 +7,9 @@ import { ACCORDS, MOODS, MOOD_KEYS, moodsOf, type Accord, type Mood } from "@/li
 import { normalize } from "@/lib/text";
 import { EMPTY, type Audience, type Cabinet, type Fragrance, type Item, type Notes, type Photo, type Profile } from "@/lib/types";
 import { AccountPanel, AdoptPrompt, GoogleButton } from "./account";
+import { dupeOf } from "@/lib/dupes";
 import { AddDialog, DetailDialog, Toast } from "./dialogs";
-import { Bottle, NO_NOTES, getRecord, useRecord } from "./parts";
+import { Bottle, Dupe, NO_NOTES, getRecord, useRecord } from "./parts";
 import { SalonProvider, useSalon } from "./salon-store";
 import { Boot, Welcome, welcomed } from "./welcome";
 import { FlaconProvider, useFlacon } from "./store";
@@ -143,12 +144,12 @@ function useSuggestions(cabinet: Cabinet) {
   return { s: got?.s ?? null, stale: got?.ask !== ask, retry: () => { setGot(null); setTries((n) => n + 1); } };
 }
 
-function Card({ scent, onOpen, why, pending, children, lead }: { scent: { name: string; house: string; notes: Notes; photo: Photo | null }; onOpen: () => void; why: string; pending?: boolean; children?: ReactNode; lead?: boolean }) {
+function Card({ scent, onOpen, why, pending, children, lead }: { scent: { name: string; house: string; notes: Notes; photo: Photo | null; dupeOf?: string }; onOpen: () => void; why: string; pending?: boolean; children?: ReactNode; lead?: boolean }) {
   return (
     <li className={lead ? "card lead" : "card"}>
       <button className="cardmain" onClick={onOpen}>
         <span className="frame"><Bottle scent={scent} pending={pending} /></span>
-        <span className="cap"><b className="cardname">{scent.name}</b><span className="house">{scent.house}</span><span className="filed">{why}</span></span>
+        <span className="cap"><b className="cardname">{scent.name}</b><span className="house">{scent.house}</span><Dupe scent={scent} /><span className="filed">{why}</span></span>
       </button>
       {children}
     </li>
@@ -184,6 +185,7 @@ function Tonight({ items, onOpen }: { items: Item[]; onOpen: (id: string) => voi
         <p className="lede">Wear {when}</p>
         <h2>{item.name}</h2>
         <p className="house">{item.house}</p>
+        <Dupe scent={item} />
         <p className="line"><b>{MOODS[mood].label}.</b> {MOODS[mood].line}</p>
         <dl className="pyramid">{tiers.map(([k, label]) => <div key={k}><dt>{label}</dt><dd>{item.notes[k].slice(0, 4).join(", ")}</dd></div>)}</dl>
         <button className="btn ghost" onClick={() => onOpen(item.id)}>See this fragrance</button>
@@ -204,7 +206,7 @@ export function ShelfView({ shelf }: { shelf: Item["shelf"] }) {
   const active = mood && counts.get(mood) ? mood : null; // a mood can empty out under you
   const words = normalize(q);
   const shown = mine
-    .filter((i) => (!active || moodsOf(i).includes(active)) && normalize(`${i.name} ${i.house}`).includes(words))
+    .filter((i) => (!active || moodsOf(i).includes(active)) && normalize(`${i.name} ${i.house} ${dupeOf(i) ?? ""}`).includes(words))
     .sort((a, b) => (sort === "name" ? a.name.localeCompare(b.name) : sort === "rating" ? b.rating - a.rating : 0));
   const unfiled = mine.filter((i) => !moodsOf(i).length).length;
   const open = items.find((i) => i.id === openId);
@@ -233,7 +235,7 @@ export function ShelfView({ shelf }: { shelf: Item["shelf"] }) {
               ))}
             </div>
             <div className="tools">
-              <input type="search" aria-label="Filter this list" placeholder="Filter by name" value={q} onChange={(e) => setQ(e.target.value)} />
+              <input type="search" aria-label="Filter this list" placeholder="Filter by name or dupe" value={q} onChange={(e) => setQ(e.target.value)} />
               <select aria-label="Sort" value={sort} onChange={(e) => setSort(e.target.value as typeof sort)}><option value="new">Newest</option><option value="name">A to Z</option>{own && <option value="rating">Top rated</option>}</select>
             </div>
           </div>
@@ -311,7 +313,7 @@ export function ProfileView() {
       </form>
       <AccountPanel />
       <p><button className="link" onClick={() => dispatchEvent(new Event("flacon:intro"))}>See the introduction again</button></p>
-      <p className="muted small narrow">Search, notes, suggestions and most photos come live from <a href="https://www.scento.com/developers/perfume-api" target="_blank" rel="noreferrer">Scento</a>. Other photos come from <a href="https://world.openbeautyfacts.org" target="_blank" rel="noreferrer">Open Beauty Facts</a> and <a href="https://commons.wikimedia.org" target="_blank" rel="noreferrer">Wikimedia Commons</a> contributors. Flacon is not affiliated with any perfume house.</p>
+      <p className="muted small narrow">Search, notes, suggestions and most photos come live from <a href="https://www.scento.com/developers/perfume-api" target="_blank" rel="noreferrer">Scento</a>. Other photos come from <a href="https://world.openbeautyfacts.org" target="_blank" rel="noreferrer">Open Beauty Facts</a> and <a href="https://commons.wikimedia.org" target="_blank" rel="noreferrer">Wikimedia Commons</a> contributors. “Dupe of” is the general opinion of fragrance wearers: it means the two are said to smell alike, not that they are the same or made by the same house. Flacon is not affiliated with any perfume house.</p>
     </>
   );
 }

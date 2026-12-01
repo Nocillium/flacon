@@ -31,6 +31,8 @@ Optional, under Project > Settings > Environment Variables (redeploy afterwards)
 
 ## Sources
 
+"Dupe of" pairs: a small reviewed list in `src/lib/dupes.ts`; add a line there to teach every user a new one.
+
 Search, notes, suggestions: Scento Perfume API. Photos: the link-preview images on Scento perfume pages, then Open Beauty Facts
 and Wikimedia Commons, credited and linked on each item. Ask Scento for written permission before any public or commercial launch.
 Families follow the Edwards fragrance wheel.

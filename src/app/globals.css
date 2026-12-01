@@ -85,6 +85,7 @@ select option { background: var(--deep); }
 .card { display: flex; flex-direction: column; min-width: 0; } .cardmain { text-align: left; display: flex; flex-direction: column; justify-content: flex-start; width: 100%; flex: 1; }
 .cap { display: grid; gap: 3px; padding-top: 16px; align-content: start; } .card > .cap { flex: 1; }
 .cardname { font: 400 1.5rem/1.1 var(--display); overflow-wrap: anywhere; letter-spacing: -.01em; } .card .house { font-size: .92rem; }
+.dupe { display: block; margin-top: 4px; font-size: .9rem; line-height: 1.35; color: var(--blush); overflow-wrap: anywhere; } .dupe b { font-weight: 600; } .facts > .dupe, .say > .dupe { font-size: 1.05rem; margin-top: 8px; } .dupeform { margin: 14px 0 20px; } .dupeform .actions { margin-top: 12px; }
 .filed { font-size: .9rem; margin-top: 6px; color: var(--text); }
 .pair { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; padding-top: 14px; }
 .stale { opacity: .5; transition: opacity .2s; }
@@ -219,10 +220,10 @@ input[type=search]::-webkit-search-cancel-button { display: none; }
 .wphoto { position: fixed; inset: 0 50% 0 0; overflow: hidden; background: var(--deep); isolation: isolate; } [data-side="left"] .wphoto { inset: 0 0 0 50%; } .wphoto > div { position: absolute; inset: 0; opacity: 0; transition: opacity 0s .9s; } .wphoto > [data-on] { opacity: 1; z-index: 1; transition: opacity .9s; } .wphoto .scene img { object-position: 50% 45%; }
 .wlight { position: absolute; inset: 0; z-index: 2; mix-blend-mode: multiply; transition: background 1s; } [data-light="morning"] .wlight { background: #fff3dc; } [data-light="afternoon"] .wlight { background: #fffdf8; } [data-light="evening"] .wlight { background: #e8a57c; } [data-light="night"] .wlight { background: #93a1c8; }
 [data-look="photo"] .wsay header .mark, [data-look="photo"] .wsay header .link { background: var(--deep); padding: 4px 10px; } [data-look="photo"] .wsay nav, [data-look="loading"] .wsay nav { background: var(--deep); padding: 0 12px; } [data-look="photo"] .wsay section { width: min(42%, 600px); }
-.slim { display: none; }
+.welcome .slim, .wboot .slim { display: none; }
 /* Phones: the bottle is the picture, the words are its caption, and one button waits under the thumb. */
 @media (max-width: 860px) and (max-aspect-ratio: 5 / 4) {
-  .wide { display: none; } .slim { display: inline; }
+  .welcome .wide, .wboot .wide { display: none; } .welcome .slim, .wboot .slim { display: inline; }
   .welcome, .wsay { min-height: 100svh; } .wsay { padding: 0 20px calc(16px + env(safe-area-inset-bottom)); gap: 0; justify-content: flex-end; text-align: center; }
   .wsay::before { content: ""; position: absolute; inset: 42% 0 0; z-index: -1; background: linear-gradient(transparent, #0b1817cc 34%, var(--deep) 70%); pointer-events: none; }
   .wsay header, .wboot .whead { position: absolute; inset: 24px 20px auto; display: flex; justify-content: space-between; align-items: center; } .wsay header .mark, .wboot .mark { font-size: 1.5rem; } .wsay header .link { color: var(--text); text-decoration: none; opacity: .85; padding-left: 20px; }

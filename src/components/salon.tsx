@@ -6,7 +6,7 @@ import { nameProblem, suggestHandle, usernameProblem, type Comment, type Event, 
 import { MOODS, MOOD_KEYS, moodsOf, type Mood } from "@/lib/scent";
 import { scentKey } from "@/lib/text";
 import { GoogleButton } from "./account";
-import { Accords, Bottle, Modal } from "./parts";
+import { Accords, Bottle, Dupe, Modal } from "./parts";
 import { Toast } from "./dialogs";
 import { useSalon } from "./salon-store";
 import { useFlacon } from "./store";
@@ -229,7 +229,7 @@ function Collection({ me, username }: { me: Me; username: string }) {
             <section key={shelf}>{shelf === "coveted" && <h2 className="rowtitle">Coveted</h2>}<ul className="grid">
               {list.map((i) => (
                 <li className="card" key={i.id}>
-                  <button className="cardmain" onClick={() => setOpen(i.id)}><span className="frame"><Bottle scent={i} /></span><span className="cap"><b className="cardname">{i.name}</b><span className="house">{i.house}</span><span className="filed">{moodsOf(i).slice(0, 3).map((m) => MOODS[m].label).join(", ")}</span></span></button>
+                  <button className="cardmain" onClick={() => setOpen(i.id)}><span className="frame"><Bottle scent={i} /></span><span className="cap"><b className="cardname">{i.name}</b><span className="house">{i.house}</span><Dupe scent={i} /><span className="filed">{moodsOf(i).slice(0, 3).map((m) => MOODS[m].label).join(", ")}</span></span></button>
                   <div className="social">
                     {got.mine || !me.profile ? <span className="stat"><Heart />{i.likes}</span> : <button className="heart" aria-pressed={i.liked} aria-label={`Like ${i.name}, ${i.likes} so far`} onClick={() => like(i)}><Heart />{i.likes}</button>}
                     <button className="link" onClick={() => setOpen(i.id)}>{i.comments ? count(i.comments, "comment") : "Comment"}</button>
@@ -287,6 +287,7 @@ function SharedDialog({ me, owner, item, onClose, onThread }: { me: Me; owner: S
         <div className="facts">
           <h2>{item.name}</h2>
           <p className="house">{item.house}</p>
+          <Dupe scent={item} />
           <p className="muted">{[moodsOf(item).map((m) => MOODS[m].label).join(", "), item.rating ? `@${owner.username} gives it ${item.rating} of 5` : ""].filter(Boolean).join(" / ")}</p>
           <div className="social">
             {owner.mine || !can ? <span className="stat"><Heart />{count(t?.likes ?? item.likes, "like")}</span> : <button className="heart" disabled={busy || !t} aria-pressed={t?.liked ?? false} onClick={() => run(() => ask<Thread>({ do: "like", ...at, on: !t!.liked }))}><Heart />{count(t?.likes ?? item.likes, "like")}</button>}
