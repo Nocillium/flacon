@@ -187,11 +187,11 @@ export async function createStage(canvas: HTMLCanvasElement, o: { reduced: boole
   const col = { juice: new THREE.Color(LOOK.morning.juice), key: new THREE.Color(LOOK.morning.key), glow: new THREE.Color(LOOK.morning.glow) };
   function place() {
     const viewW = VIEW_H * (w / h), side = step % 2 ? 1 : -1;
-    want.x = side * viewW * (wide ? 0.245 : 0.1);
+    want.x = side * viewW * (wide ? 0.245 : 0.07);
     if (wide) { want.y = -0.12; want.s = Math.min(1.12, (viewW * 0.4) / 1.9); return; }
     // Stacked: stand in whatever height the words leave free, below the logo.
-    const top = 44, room = Math.max(120, (floor || h * 0.42) - top - 14), unit = VIEW_H / h;
-    want.s = Math.min((room * unit) / 2.95, (viewW * 0.56) / 1.7);
+    const top = 66, room = Math.max(120, (floor || h * 0.55) - top - 22), unit = VIEW_H / h;
+    want.s = Math.min((room * unit) / 2.95, (viewW * 0.66) / 1.7);
     want.y = VIEW_H / 2 - (top + room / 2) * unit - 0.03 * want.s;
   }
   function snap() { bottle.position.set(want.x, want.y, 0); bottle.scale.setScalar(want.s); vx = 0; }

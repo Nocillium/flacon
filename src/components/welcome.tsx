@@ -23,6 +23,7 @@ const DEMO: Record<Period, { ref: string; name: string; house: string }> = {
   evening: { ref: "libre-yves-saint-laurent", name: "Libre", house: "Yves Saint Laurent" },
   night: { ref: "khamrah-lattafa", name: "Khamrah", house: "Lattafa" },
 };
+const BAR: Record<Period | "photo", string> = { morning: "#352d25", afternoon: "#2c3c36", evening: "#37231c", night: "#151d2c", photo: "#0b1817" };
 const PERIODS = Object.keys(DEMO) as Period[];
 
 function Photo({ id }: { id: Period }) {
@@ -33,11 +34,13 @@ function Photo({ id }: { id: Period }) {
 function Adding({ onPhoto }: { onPhoto: (p: Period) => void }) {
   const [p, setP] = useState<Period>("night");
   const r = useRecord(DEMO[p].ref);
+  const row = useRef<HTMLDivElement>(null);
+  useEffect(() => { const el = row.current, on = el?.querySelector<HTMLElement>('[aria-pressed="true"]'); if (el && on) el.scrollLeft = on.offsetLeft - el.offsetLeft - (el.clientWidth - on.offsetWidth) / 2; }, [p]);
   const moods = typeof r === "string" ? [] : moodsOf(r).slice(0, 4);
   return (
     <>
-      <p>Search by name or house. The photo and notes arrive by themselves, and Flacon files each bottle by when to wear it. Try one.</p>
-      <div className="wtry" role="group" aria-label="Try adding a bottle">{PERIODS.map((k) => <button key={k} aria-pressed={p === k} onClick={() => { setP(k); onPhoto(k); }}>{DEMO[k].name}</button>)}</div>
+      <p><span className="wide">Search by name or house. The photo and notes arrive by themselves, and Flacon files each bottle by when to wear it. Try one.</span><span className="slim">Each one files itself by when to wear it. Try one.</span></p>
+      <div className="wtry" ref={row} role="group" aria-label="Try adding a bottle">{PERIODS.map((k) => <button key={k} aria-pressed={p === k} onClick={() => { setP(k); onPhoto(k); }}>{DEMO[k].name}</button>)}</div>
       <div className="wresult"><span className="frame"><Photo key={p} id={p} /></span><p className="wfiled" aria-live="polite">{moods.length ? <>Filed under {moods.map((m, n) => <span key={p + m} style={{ animationDelay: `${n * 110}ms` }}>{MOODS[m].label}<small>{MOODS[m].gloss}</small></span>)}</> : r === "failed" ? "The library is resting. Yours will file itself the same way." : "Reading its notes…"}</p></div>
     </>
   );
@@ -49,7 +52,7 @@ function Wearing({ hour, setHour }: { hour: number; setHour: (h: number) => void
   const p = periodOf(new Date(2026, 0, 1, hour));
   return (
     <>
-      <p>Open Flacon and it has already chosen, from your own bottles, for this hour. Drag through a day and watch it change its mind.</p>
+      <p><span className="wide">Open Flacon and it has already chosen, from your own bottles, for this hour. Drag through a day and watch it change its mind.</span><span className="slim">It picks from your own bottles for this very hour. Drag through a day.</span></p>
       <label className="wtime"><span><b>{clock(hour)}</b><em>{SAY[p]}: {DEMO[p].name}</em></span><span className="frame" aria-hidden="true"><Photo key={p} id={p} /></span>
         <input type="range" min={0} max={23} step={1} value={(hour + 19) % 24} aria-valuetext={`${clock(hour)}, ${SAY[p]}: ${DEMO[p].name}`} aria-label="Time of day" onChange={(e) => setHour((Number(e.target.value) + 5) % 24)} />
       </label>
@@ -57,7 +60,7 @@ function Wearing({ hour, setHour }: { hour: number; setHour: (h: number) => void
   );
 }
 
-const MORE = [["Coveted", "Keep the ones you are dreaming about."], ["Kindred", "Meet scents chosen for your taste."], ["Collections", "See what others own. Yours stays private until you share it."], ["Events", "Find people to smell things with, in public places."]] as const;
+const MORE = [["Coveted", "Keep the ones you are dreaming about.", "The ones you dream about."], ["Kindred", "Meet scents chosen for your taste.", "Scents chosen for you."], ["Collections", "See what others own. Yours stays private until you share it.", "See what others wear."], ["Events", "Find people to smell things with, in public places.", "Meet and smell together."]] as const;
 
 export function Welcome({ onDone, last }: { onDone: () => void; last: string }) {
   const [step, setStep] = useState(0);
@@ -132,6 +135,14 @@ export function Welcome({ onDone, last }: { onDone: () => void; last: string }) 
     if (at.current.step === 0 && canvas.current) go(1); // unless they moved on or skipped meanwhile
   }
 
+  /* The phone's status bar takes the colour of the light in the room. */
+  useEffect(() => {
+    const m = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
+    if (!m) return;
+    const was = m.content;
+    return () => { m.content = was; };
+  }, []);
+  useEffect(() => { document.querySelector('meta[name="theme-color"]')?.setAttribute("content", BAR[look === "photo" ? "photo" : shown]); }, [shown, look]);
   const poster = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const put = () => { if (poster.current) window.__poster?.(poster.current, step); };
@@ -156,10 +167,10 @@ export function Welcome({ onDone, last }: { onDone: () => void; last: string }) 
         <section key={step} aria-label={`${STEPS[step][0]}, ${step + 1} of ${STEPS.length}`}>
           {step > 0 && <p className="wstage">{STEPS[step][0]}</p>}
           <h1 ref={head} tabIndex={-1}>{step === 0 ? "Welcome. Let’s find out what you’re wearing." : STEPS[step][1]}</h1>
-          {step === 0 && <p>Flacon keeps your fragrances in one place and tells you which to reach for, morning to midnight. Like any good perfume, it opens up in a few moments.</p>}
+          {step === 0 && <p><span className="wide">Flacon keeps your fragrances in one place and tells you which to reach for, morning to midnight. Like any good perfume, it opens up in a few moments.</span><span className="slim">All your fragrances in one place, and which to reach for, morning to midnight.</span></p>}
           {step === 1 && <Adding onPhoto={setTried} />}
           {step === 2 && <Wearing hour={hour} setHour={setHour} />}
-          {step === 3 && <><p>What lingers, once your cabinet is yours.</p><dl className="wmore">{MORE.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl></>}
+          {step === 3 && <><p className="wide">What lingers, once your cabinet is yours.</p><dl className="wmore">{MORE.map(([k, v, short]) => <div key={k}><dt>{k}</dt><dd><span className="wide">{v}</span><span className="slim">{short}</span></dd></div>)}</dl></>}
           <div className="actions">
             {step === 0 ? <button className="btn" disabled={spraying} onClick={spray}>Spray to begin</button> : <><button className="btn" onClick={() => go(step + 1)}>{step === 3 ? last : "Next"}</button><button className="link" onClick={() => go(step - 1)}>Back</button></>}
           </div>
@@ -177,7 +188,7 @@ export function Boot() {
       <span className="wposter" aria-hidden="true"><img alt="" /></span>
       <span className="wsay">
         <span className="whead"><span className="mark">Flacon</span></span>
-        <section><h1>Welcome. Let’s find out what you’re wearing.</h1><p>Flacon keeps your fragrances in one place and tells you which to reach for, morning to midnight. Like any good perfume, it opens up in a few moments.</p><span className="actions"><button type="button" className="btn">Spray to begin</button></span></section>
+        <section><h1>Welcome. Let’s find out what you’re wearing.</h1><p><span className="wide">Flacon keeps your fragrances in one place and tells you which to reach for, morning to midnight. Like any good perfume, it opens up in a few moments.</span><span className="slim">All your fragrances in one place, and which to reach for, morning to midnight.</span></p><span className="actions"><button type="button" className="btn">Spray to begin</button></span></section>
         <span className="wnav">{STEPS.map(([name], n) => <span key={name} data-on={n === 0 || undefined}>{name}</span>)}</span>
       </span>
       <script dangerouslySetInnerHTML={{ __html: BOOT_PLACE }} />
