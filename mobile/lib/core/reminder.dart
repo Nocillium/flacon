@@ -29,12 +29,16 @@ class Reminder {
     try {
       tz.setLocalLocation(tz.getLocation((await FlutterTimezone.getLocalTimezone()).identifier));
     } catch (_) {/* stays UTC; times may be off, never missing */}
-    await _n.initialize(
-      settings: const InitializationSettings(android: AndroidInitializationSettings('ic_stat_flacon')),
-      onDidReceiveNotificationResponse: _tapped,
-    );
-    final launch = await _n.getNotificationAppLaunchDetails();
-    if (launch?.didNotificationLaunchApp == true && launch!.notificationResponse != null) _tapped(launch.notificationResponse!);
+    try {
+      await _n.initialize(
+        settings: const InitializationSettings(android: AndroidInitializationSettings('ic_stat_flacon')),
+        onDidReceiveNotificationResponse: _tapped,
+      );
+      final launch = await _n.getNotificationAppLaunchDetails();
+      if (launch?.didNotificationLaunchApp == true && launch!.notificationResponse != null) _tapped(launch.notificationResponse!);
+    } catch (e) {
+      debugPrint('[reminder] $e'); // the app must open even if reminders cannot
+    }
   }
 
   static void _tapped(NotificationResponse r) {
