@@ -8,7 +8,7 @@ export class Store {
   constructor(private q: Query) {}
 
   /** Merge with what is stored. Compare-and-swap on version, so two devices cannot overwrite each other. null: no such account. */
-  async sync(userId: string, incoming: Cabinet): Promise<Cabinet | null> {
+  async sync(userId: string, incoming: Omit<Cabinet, "worn"> & { worn?: Cabinet["worn"] }): Promise<Cabinet | null> {
     for (let attempt = 0; attempt < 8; attempt++) {
       const [row] = await this.q("select data, version from flacon_cabinets where user_id = $1", [userId]);
       if (!row) {

@@ -56,6 +56,17 @@ export const ProfileSchema = z.object({
 });
 export type Profile = z.infer<typeof ProfileSchema>;
 
-export const CabinetSchema = z.object({ profile: ProfileSchema.nullable(), items: z.array(ItemSchema).max(2000) });
+/** One day in the wear calendar. Name and house are kept so the day still reads after the bottle is gone. Cleared days stay as tombstones for sync. */
+export const WornSchema = z.object({
+  day: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+  ref: z.string().max(200), // the item's id; empty once cleared
+  name: z.string().max(120),
+  house: z.string().max(120),
+  note: z.string().max(200).optional(),
+  updatedAt: z.number(),
+});
+export type Worn = z.infer<typeof WornSchema>;
+
+export const CabinetSchema = z.object({ profile: ProfileSchema.nullable(), items: z.array(ItemSchema).max(2000), worn: z.array(WornSchema).max(4000).default([]) });
 export type Cabinet = z.infer<typeof CabinetSchema>;
-export const EMPTY: Cabinet = { profile: null, items: [] };
+export const EMPTY: Cabinet = { profile: null, items: [], worn: [] };

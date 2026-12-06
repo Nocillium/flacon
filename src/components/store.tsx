@@ -3,7 +3,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useRef, use
 import { Device, type User } from "@/lib/device";
 import { merge } from "@/lib/merge";
 import { MOODS, moodsOf } from "@/lib/scent";
-import { CabinetSchema, EMPTY, type Cabinet, type Fragrance, type Item, type Photo, type Profile } from "@/lib/types";
+import { CabinetSchema, EMPTY, type Cabinet, type Fragrance, type Item, type Photo, type Profile, type Worn } from "@/lib/types";
 
 type Toast = { text: string; undo?: () => void; id: number };
 export type Account = { available: boolean; user: User | null; state: "idle" | "saving" | "saved" | "error" };
@@ -21,6 +21,8 @@ type Ctx = {
   add: (f: Fragrance, shelf: Item["shelf"]) => void;
   patch: (id: string, change: Partial<Item>) => void;
   remove: (id: string) => void;
+  /** What was worn on a day ("2026-12-06"). null clears the day. */
+  wear: (day: string, item: Pick<Item, "id" | "name" | "house"> | null, note?: string) => void;
   saveProfile: (p: Omit<Profile, "updatedAt">) => void;
   signIn: () => Promise<void>;
   signOut: (evenIfUnsaved?: boolean) => Promise<"done" | "unsaved">;
@@ -106,7 +108,7 @@ export function FlaconProvider({ children }: { children: ReactNode }) {
   /** After signing in: bring along what was added on this device beforehand. */
   const bringAlong = useCallback(async (u: User, hadBefore: boolean) => {
     const d = device.current, loose = d.read(null);
-    if (!live(loose) && !loose.profile) return;
+    if (!live(loose) && !loose.profile && !loose.worn.length) return;
     if (!hadBefore) {
       // A new account starts from this device's list.
       if (apply(merge(now.current, loose), true) && (await sync()) && owner.current?.id === u.id) d.clearAnonymous();
@@ -119,7 +121,7 @@ export function FlaconProvider({ children }: { children: ReactNode }) {
     if (!u) return;
     if (!yes) { d.leaveOut(u.id); return; }
     const loose = d.read(null);
-    if (!apply(merge(now.current, { items: loose.items, profile: null }), true)) return;
+    if (!apply(merge(now.current, { items: loose.items, profile: null, worn: loose.worn }), true)) return;
     sync().then((ok) => { if (ok && owner.current?.id === u.id) { d.clearAnonymous(); say("Added to your account."); } });
   }, [apply, say, sync]);
 
@@ -233,6 +235,12 @@ export function FlaconProvider({ children }: { children: ReactNode }) {
     say(`${i.name} removed.`, () => put({ ...i, updatedAt: Date.now() }));
   }, [find, put, say]);
 
+  const wear = useCallback((day: string, item: Pick<Item, "id" | "name" | "house"> | null, note?: string) => {
+    const c = now.current, text = note?.trim().slice(0, 200);
+    const w: Worn = item ? { day, ref: item.id, name: item.name, house: item.house, ...(text ? { note: text } : {}), updatedAt: Date.now() } : { day, ref: "", name: "", house: "", updatedAt: Date.now() };
+    commit({ ...c, worn: [...c.worn.filter((x) => x.day !== day), w].sort((x, y) => (x.day < y.day ? -1 : 1)) });
+  }, [commit]);
+
   const saveProfile = useCallback((p: Omit<Profile, "updatedAt">) => commit({ ...now.current, profile: { ...p, updatedAt: Date.now() } }), [commit]);
 
   const signIn = useCallback(async () => {
@@ -271,7 +279,7 @@ export function FlaconProvider({ children }: { children: ReactNode }) {
 
   const items = useMemo(() => cabinet.items.filter((i) => !i.removed).sort((a, b) => b.addedAt - a.addedAt), [cabinet]);
   return (
-    <C.Provider value={{ ready, cabinet, items, account, waiting, toast, dismiss, say, find, add, patch, remove, saveProfile, signIn, signOut, deleteAccount, adopt }}>
+    <C.Provider value={{ ready, cabinet, items, account, waiting, toast, dismiss, say, find, add, patch, remove, wear, saveProfile, signIn, signOut, deleteAccount, adopt }}>
       {children}
     </C.Provider>
   );

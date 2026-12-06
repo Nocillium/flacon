@@ -16,7 +16,7 @@ import { ROWS } from "./rows.mjs";
 const CATALOG = ROWS.map((r) => ({ id: normalize(`${r.house} ${r.name}`).replaceAll(" ", "-"), name: r.name, house: r.house, audience: r.audience, year: r.year, concentration: r.concentration, notes: r.notes, hint: reputation(r), photo: null, source: null }) as Fragrance);
 const get = (name: string, audience?: string) => CATALOG.find((f) => f.name === name && (!audience || f.audience === audience))!;
 const item = (name: string, over: Partial<Item> = {}): Item => ({ ...get(name), shelf: "cabinet", moods: null, rating: 0, addedAt: 1, updatedAt: 1, removed: false, ...over });
-const cab = (items: Item[], profile: Profile | null = null): Cabinet => ({ items, profile });
+const cab = (items: Item[], profile: Profile | null = null): Cabinet => ({ items, profile, worn: [] });
 const n = (base: string[]) => ({ top: [], heart: [], base });
 
 describe("classifier", () => {

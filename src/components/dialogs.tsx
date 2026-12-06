@@ -6,6 +6,7 @@ import type { Fragrance, Item, Notes, Photo } from "@/lib/types";
 import { dupeOf, knownDupes, knownOriginal } from "@/lib/dupes";
 import { Accords, Bottle, Dupe, Modal, NO_NOTES, getRecord, shrink, useRecord } from "./parts";
 import { useFlacon } from "./store";
+import { WearToday } from "./diary";
 
 type Hit = { ref: string; name: string; house: string };
 const split = (s: string) => s.split(/[,\n]/).map((x) => x.trim().slice(0, 60)).filter(Boolean).slice(0, 30);
@@ -321,6 +322,7 @@ export function DetailDialog({ scent, onClose }: { scent: Fragrance; onClose: ()
           )}
 
           <div className="actions">
+            {item?.shelf === "cabinet" && <WearToday item={item} />}
             {item?.shelf !== "cabinet" && <button className="btn" onClick={() => add(f, "cabinet")}>{item ? "It’s mine now" : "I own it"}</button>}
             {!item && <button className="btn ghost" onClick={() => add(f, "coveted")}>I want it</button>}
             {item && <button className="link danger" onClick={() => { remove(f.id); onClose(); }}>Remove</button>}

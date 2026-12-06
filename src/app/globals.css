@@ -252,3 +252,34 @@ input[type=search]::-webkit-search-cancel-button { display: none; }
 [data-look="loading"][data-light="night"] { background: radial-gradient(circle var(--gr, 80dvh) at var(--gx, 25.5%) var(--gy, 50.4%), #252f4d 0.0%, #252f4c 8.3%, #232d49 16.7%, #202a44 25.0%, #1d273d 33.3%, #192436 41.7%, #16212f 50.0%, #131e28 58.3%, #101c23 66.7%, #0e1a1e 75.0%, #0d191b 83.3%, #0c1919 91.7%, #0b1817 100.0%) fixed, var(--deep); }
 .wboot { display: none; position: absolute; inset: 0; z-index: 3; margin: 0; } [data-first] .wboot { display: flex; } [data-first] .wait { visibility: hidden; } .wboot .whead { display: flex; } .wboot .wsay > section { animation: none; } .wboot .wsay .actions { margin-top: 28px; } .wnav { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; } .wnav span { min-height: 46px; padding-top: 12px; border-top: 2px solid #ffffff2e; color: #c9d4cf; font-size: .92rem; } .wnav [data-on] { border-color: var(--blush); color: var(--text); } .loading { text-align: left; font-size: 1rem; }
 [data-first] .welcome[data-first-step] section { animation: none; }
+
+/* calendar */
+.calhead { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin: 8px 0 18px; } .calhead h2 { font-size: clamp(1.8rem, 3vw, 2.6rem); }
+.calnav { display: flex; gap: 8px; } .calnav .btn { min-width: 44px; font-size: 1.1rem; } .calnav .btn:disabled { opacity: .35; }
+.cal { width: 100%; table-layout: fixed; border-collapse: separate; border-spacing: 6px; margin: 0 -6px; width: calc(100% + 12px); }
+.cal th { font-weight: 500; font-size: .8rem; color: var(--soft); text-transform: uppercase; letter-spacing: .06em; padding-bottom: 4px; }
+.cal td { padding: 0; vertical-align: top; }
+.calday { width: 100%; aspect-ratio: 4 / 5; background: var(--deep); position: relative; display: flex; flex-direction: column; align-items: stretch; text-align: left; overflow: hidden; padding: 0; }
+.calday:hover:not(:disabled) { outline: 2px solid var(--blush); outline-offset: -2px; } .calday:disabled { opacity: .35; cursor: default; }
+.calday .num { position: absolute; top: 6px; left: 8px; z-index: 1; font-size: .85rem; font-variant-numeric: tabular-nums; }
+.calday[data-worn] .num { color: var(--ink); background: var(--stone); padding: 0 5px; left: 5px; top: 5px; }
+.calday[data-today] { box-shadow: inset 0 0 0 2px var(--blush); } .calday[data-today] .num { font-weight: 700; color: var(--blush); }
+.calday[data-worn][data-today] .num { color: var(--ink); background: var(--blush); }
+.calday .thumb { flex: 1; min-height: 0; display: block; } .calday .plate { height: 100%; width: 100%; }
+.calname { font-size: .78rem; line-height: 1.2; padding: 5px 7px 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; background: var(--deep); }
+.thumb { position: relative; overflow: hidden; background: var(--glass); } .thumb .label i { display: none; }
+.calhead { max-width: 1000px; } .cal { max-width: 1012px; }
+.calsum { margin: 48px 0 40px; } .calempty { margin: 28px 0; }
+.tally { display: grid; gap: 14px; margin-top: 20px; max-width: 640px; } .tally li { display: grid; grid-template-columns: 52px minmax(0, 1fr) auto; gap: 16px; align-items: center; }
+.tally .thumb, .dayopt .thumb { aspect-ratio: 4 / 5; display: block; } .tally .plate, .dayopt .plate { width: 100%; height: 100%; }
+.tally b, .dayopt b { display: block; font-weight: 500; overflow-wrap: anywhere; } .tally small, .dayopt small { color: var(--soft); font-size: .88rem; } .count { color: var(--blush); font-variant-numeric: tabular-nums; }
+.dayfind { width: 100%; margin: 18px 0 4px; }
+.daypick { display: grid; gap: 4px; margin: 14px 0 22px; max-height: min(46vh, 420px); overflow-y: auto; }
+.dayopt { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 14px; align-items: center; text-align: left; padding: 6px 8px; border: 1px solid transparent; }
+.dayopt:hover { background: var(--glass); } .dayopt[aria-checked="true"] { border-color: var(--blush); background: var(--glass); }
+.worntoday { color: var(--blush); margin: 8px 0; } .tonight .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; } .tonight .actions .btn { margin-top: 0; }
+@media (max-width: 860px) {
+  .cal { border-spacing: 3px; margin: 0 -3px; width: calc(100% + 6px); } .cal th { font-size: .66rem; letter-spacing: 0; }
+  .calday .num { font-size: .72rem; top: 3px; left: 4px; } .calday[data-worn] .num { left: 2px; top: 2px; padding: 0 3px; }
+  .calname { display: none; } .calhead { margin-top: 0; }
+}

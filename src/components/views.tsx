@@ -9,6 +9,7 @@ import { EMPTY, type Audience, type Cabinet, type Fragrance, type Item, type Not
 import { AccountPanel, AdoptPrompt, GoogleButton } from "./account";
 import { dupeOf } from "@/lib/dupes";
 import { AddDialog, DetailDialog, Toast } from "./dialogs";
+import { WearToday } from "./diary";
 import { Bottle, Dupe, NO_NOTES, getRecord, useRecord } from "./parts";
 import { SalonProvider, useSalon } from "./salon-store";
 import { Boot, Welcome, welcomed } from "./welcome";
@@ -19,6 +20,7 @@ const NAV = [
   ["/events", "Events", "Sniff sessions"],
   ["/coveted", "Coveted", "Your wishlist"],
   ["/kindred", "Kindred", "Suggestions"],
+  ["/calendar", "Calendar", "What you wore"],
   ["/collections", "Collections", "Other people’s"],
   ["/profile", "Profile", "Your taste"],
 ] as const;
@@ -188,7 +190,7 @@ function Tonight({ items, onOpen }: { items: Item[]; onOpen: (id: string) => voi
         <Dupe scent={item} />
         <p className="line"><b>{MOODS[mood].label}.</b> {MOODS[mood].line}</p>
         <dl className="pyramid">{tiers.map(([k, label]) => <div key={k}><dt>{label}</dt><dd>{item.notes[k].slice(0, 4).join(", ")}</dd></div>)}</dl>
-        <button className="btn ghost" onClick={() => onOpen(item.id)}>See this fragrance</button>
+        <div className="actions"><WearToday item={item} className="btn" /><button className="btn ghost" onClick={() => onOpen(item.id)}>See this fragrance</button></div>
       </div>
     </section>
   );
