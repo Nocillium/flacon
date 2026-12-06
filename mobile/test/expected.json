@@ -1,0 +1,6240 @@
+{
+ "classify": [
+  {
+   "notes": {
+    "top": [
+     "bergamot",
+     "pepper"
+    ],
+    "heart": [
+     "lavender",
+     "sichuan pepper",
+     "geranium",
+     "patchouli"
+    ],
+    "base": [
+     "ambroxan",
+     "cedar",
+     "labdanum"
+    ]
+   },
+   "concentration": "EDT",
+   "accords": {
+    "citrus": 0.1300887664524028,
+    "aromatic": 0.3913886338128762,
+    "spice": 0.11325374961738596,
+    "amber": 0.16018773594531172,
+    "wood": 0.17141108050198958,
+    "musk": 0.03367003367003367
+   },
+   "moods": [
+    "polished",
+    "blacktie",
+    "daylight"
+   ],
+   "seasons": [
+    "Spring",
+    "Autumn"
+   ]
+  },
+  {
+   "notes": {
+    "top": [
+     "cinnamon",
+     "nutmeg",
+     "cardamom",
+     "grapefruit"
+    ],
+    "heart": [
+     "lavender"
+    ],
+    "base": [
+     "licorice",
+     "sandalwood",
+     "amber",
+     "patchouli",
+     "vetiver"
+    ]
+   },
+   "concentration": "Parfum",
+   "accords": {
+    "spice": 0.2220324508966695,
+    "aromatic": 0.1884764153312905,
+    "citrus": 0.12809564474807855,
+    "gourmand": 0.1105138895865776,
+    "wood": 0.21273923745416187,
+    "amber": 0.138142361983222
+   },
+   "moods": [
+    "afterdark",
+    "fireside",
+    "rendezvous",
+    "blacktie"
+   ],
+   "seasons": [
+    "Autumn",
+    "Winter"
+   ]
+  },
+  {
+   "notes": {
+    "top": [
+     "lavender",
+     "mandarin",
+     "hawthorn",
+     "bergamot"
+    ],
+    "heart": [
+     "violet leaf",
+     "nutmeg",
+     "cedar"
+    ],
+    "base": [
+     "leather",
+     "vetiver",
+     "musk",
+     "amber"
+    ]
+   },
+   "concentration": "EDT",
+   "accords": {
+    "aromatic": 0.10197086546700944,
+    "citrus": 0.21850899742930593,
+    "floral": 0.07283633247643531,
+    "green": 0.10282776349614398,
+    "spice": 0.08568980291345331,
+    "wood": 0.1391602399314482,
+    "smoke": 0.0904884318766067,
+    "musk": 0.09425878320479865,
+    "amber": 0.09425878320479865
+   },
+   "moods": [
+    "daylight",
+    "polished",
+    "crisp"
+   ],
+   "seasons": [
+    "Spring",
+    "Autumn"
+   ]
+  },
+  {
+   "notes": {
+    "top": [
+     "lavender"
+    ],
+    "heart": [
+     "iris",
+     "ambrette",
+     "pear"
+    ],
+    "base": [
+     "cedar",
+     "vetiver"
+    ]
+   },
+   "concentration": "EDP",
+   "accords": {
+    "aromatic": 0.20767888307155327,
+    "powdery": 0.17452006980802798,
+    "musk": 0.17452006980802798,
+    "fruity": 0.17452006980802798,
+    "wood": 0.26876090750436304
+   },
+   "moods": [
+    "polished",
+    "unhurried",
+    "daylight"
+   ],
+   "seasons": [
+    "Spring",
+    "Autumn"
+   ]
+  },
+  {
+   "notes": {
+    "top": [
+     "lemon",
+     "mint",
+     "bergamot",
+     "grapefruit"
+    ],
+    "heart": [
+     "ginger",
+     "nutmeg",
+     "jasmine"
+    ],
+    "base": [
+     "incense",
+     "cedar",
+     "sandalwood",
+     "amber"
+    ]
+   },
+   "concentration": "EDP",
+   "accords": {
+    "citrus": 0.32075471698113206,
+    "aromatic": 0.14675052410901468,
+    "spice": 0.13417190775681342,
+    "white": 0.07547169811320756,
+    "amber": 0.13836477987421386,
+    "smoke": 0.05534591194968554,
+    "wood": 0.12914046121593292
+   },
+   "moods": [
+    "daylight"
+   ],
+   "seasons": [
+    "Spring",
+    "Summer",
+    "Autumn"
+   ]
+  },
+  {
+   "notes": {
+    "top": [
+     "orange",
+     "sea notes",
+     "aldehydes",
+     "mandarin"
+    ],
+    "heart": [
+     "pepper",
+     "neroli",
+     "cedar"
+    ],
+    "base": [
+     "tonka bean",
+     "vanilla",
+     "white musk",
+     "amber"
+    ]
+   },
+   "concentration": "EDT",
+   "accords": {
+    "citrus": 0.24115755627009644,
+    "aquatic": 0.13665594855305466,
+    "powdery": 0.06832797427652733,
+    "aromatic": 0.045016077170417994,
+    "spice": 0.04823151125401928,
+    "white": 0.05064308681672025,
+    "wood": 0.0562700964630225,
+    "gourmand": 0.08842443729903537,
+    "amber": 0.17684887459807075,
+    "musk": 0.08842443729903537
+   },
+   "moods": [
+    "daylight",
+    "crisp"
+   ],
+   "seasons": [
+    "Spring",
+    "Summer",
+    "Autumn"
+   ]
+  },
+  {
+   "notes": {
+    "top": [
+     "lime",
+     "lemon",
+     "bergamot",
+     "mandarin"
+    ],
+    "heart": [
+     "sea notes",
+     "jasmine",
+     "rosemary",
+     "peach"
+    ],
+    "base": [
+     "white musk",
+     "cedar",
+     "oakmoss",
+     "patchouli"
+    ]
+   },
+   "concentration": "EDT",
+   "accords": {
+    "citrus": 0.36138175376439324,
+    "aquatic": 0.14171833480956597,
+    "white": 0.0637732506643047,
+    "aromatic": 0.09920283436669618,
+    "fruity": 0.07085916740478299,
+    "musk": 0.0779450841452613,
+    "wood": 0.1282196634189548,
+    "green": 0.037413640389725424,
+    "amber": 0.019486271036315325
+   },
+   "moods": [
+    "crisp",
+    "daylight",
+    "vigor",
+    "polished"
+   ],
+   "seasons": [
+    "Spring",
+    "Summer"
+   ]
+  },
+  {
+   "notes": {
+    "top": [
+     "bergamot",
+     "sea notes"
+    ],
+    "heart": [
+     "rosemary",
+     "sage",
+     "geranium"
+    ],
+    "base": [
+     "incense",
+     "patchouli"
+    ]
+   },
+   "concentration": "Parfum",
+   "accords": {
+    "citrus": 0.13802435723951284,
+    "aquatic": 0.18403247631935046,
+    "aromatic": 0.4546684709066305,
+    "amber": 0.08930987821380243,
+    "smoke": 0.07144790257104194,
+    "wood": 0.0625169147496617
+   },
+   "moods": [
+    "vigor",
+    "crisp",
+    "daylight",
+    "polished"
+   ],
+   "seasons": [
+    "Spring",
+    "Summer"
+   ]
+  },
+  {
+   "notes": {
+    "top": [
+     "lemon",
+     "bergamot"
+    ],
+    "heart": [
+     "star anise",
+     "olive blossom",
+     "guaiac wood"
+    ],
+    "base": [
+     "leather",
+     "tonka bean",
+     "tobacco"
+    ]
+   },
+   "concentration": "EDT",
+   "accords": {
+    "citrus": 0.2829560585885486,
+    "spice": 0.1109631602308034,
+    "floral": 0.1109631602308034,
+    "wood": 0.09476253883710609,
+    "smoke": 0.11717709720372839,
+    "gourmand": 0.06102973812694187,
+    "amber": 0.08544163337771861,
+    "boozy": 0.13670661340434978
+   },
+   "moods": [
+    "afterdark",
+    "blacktie",
+    "fireside"
+   ],
+   "seasons": [
+    "Autumn",
+    "Winter"
+   ]
+  },
+  {
+   "notes": {
+    "top": [
+     "pink pepper",
+     "juniper",
+     "violet"
+    ],
+    "heart": [
+     "toffee",
+     "cinnamon",
+     "lavender",
+     "sage"
+    ],
+    "base": [
+     "vanilla",
+     "tonka bean",
+     "amber",
+     "suede"
+    ]
+   },
+   "concentration": "EDP",
+   "accords": {
+    "aromatic": 0.36202983138780787,
+    "spice": 0.12240596627756158,
+    "powdery": 0.0867380025940337,
+    "gourmand": 0.1702334630350194,
+    "amber": 0.17833981841763938,
+    "musk": 0.026750972762645906,
+    "smoke": 0.05350194552529181
+   },
+   "moods": [
+    "afterdark",
+    "rendezvous",
+    "fireside",
+    "blacktie"
+   ],
+   "seasons": [
+    "Autumn",
+    "Winter"
+   ]
+  },
+  {
+   "notes": {
+    "top": [
+     "mint",
+     "green apple",
+     "lemon"
+    ],
+    "heart": [
+     "tonka bean",
+     "ambroxan",
+     "geranium"
+    ],
+    "base": [
+     "vanilla",
+     "vetiver",
+     "oakmoss",
+     "cedar"
+    ]
+   },
+   "concentration": "EDT",
+   "accords": {
+    "aromatic": 0.25236285686446464,
+    "green": 0.09120140309850923,
+    "fruity": 0.0496930722011108,
+    "citrus": 0.12423268050277698,
+    "gourmand": 0.10230926629640458,
+    "amber": 0.12179674559095784,
+    "musk": 0.029231218941829878,
+    "wood": 0.22917275650394628
+   },
+   "moods": [
+    "polished",
+    "daylight"
+   ],
+   "seasons": [
+    "Spring",
+    "Autumn"
+   ]
+  },
+  {
+   "notes": {
+    "top": [
+     "bergamot",
+     "grapefruit",
+     "sea notes",
+     "fig leaf"
+    ],
+    "heart": [
+     "violet leaf",
+     "pepper",
+     "patchouli",
+     "ambroxan"
+    ],
+    "base": [
+     "musk",
+     "tonka bean",
+     "saffron",
+     "incense"
+    ]
+   },
+   "concentration": "EDT",
+   "accords": {
+    "citrus": 0.1852524518706865,
+    "aquatic": 0.12350163458045768,
+    "green": 0.16127860515800943,
+    "aromatic": 0.040682891391209584,
+    "spice": 0.1235016345804577,
+    "amber": 0.11260443152924082,
+    "wood": 0.06356701779876497,
+    "musk": 0.10170722847802398,
+    "gourmand": 0.03995641118779513,
+    "smoke": 0.04794769342535416
+   },
+   "moods": [
+    "crisp",
+    "daylight",
+    "vigor"
+   ],
+   "seasons": [
+    "Spring",
+    "Summer"
+   ]
+  },
+  {
+   "notes": {
+    "top": [
+     "blood mandarin",
+     "grapefruit",
+     "mint"
+    ],
+    "heart": [
+     "cinnamon",
+     "rose",
+     "spices"
+    ],
+    "base": [
+     "amber",
+     "leather",
+     "patchouli"
+    ]
+   },
+   "concentration": "EDT",
+   "accords": {
+    "citrus": 0.25751072961373384,
+    "aromatic": 0.12017167381974246,
+    "spice": 0.20196919969704616,
+    "floral": 0.10098459984852308,
+    "amber": 0.13885382479171923,
+    "wood": 0.07387023478919463,
+    "smoke": 0.10663973744004038
+   },
+   "moods": [
+    "afterdark",
+    "blacktie"
+   ],
+   "seasons": [
+    "Autumn",
+    "Winter"
+   ]
+  },
+  {
+   "notes": {
+    "top": [
+     "grapefruit",
+     "sea notes",
+     "mandarin"
+    ],
+    "heart": [
+     "bay leaf",
+     "jasmine"
+    ],
+    "base": [
+     "ambergris",
+     "guaiac wood",
+     "oakmoss",
+     "patchouli"
+    ]
+   },
+   "concentration": "EDT",
+   "accords": {
+    "citrus": 0.25253775687051244,
+    "aquatic": 0.16835850458034163,
+    "aromatic": 0.13864818024263428,
+    "white": 0.08913097301312205,
+    "musk": 0.032681356771478084,
+    "amber": 0.04902203515721713,
+    "wood": 0.21733102253032927,
+    "green": 0.052290170834364935
+   },
+   "moods": [
+    "crisp",
+    "daylight",
+    "vigor",
+    "polished"
+   ],
+   "seasons": [
+    "Spring",
+    "Summer"
+   ]
+  },
+  {
+   "notes": {
+    "top": [
+     "lemon"
+    ],
+    "heart": [
+     "lavender",
+     "apple"
+    ],
+    "base": [
+     "vanilla",
+     "vetiver"
+    ]
+   },
+   "concentration": "EDT",
+   "accords": {
+    "citrus": 0.22993688007213706,
+    "aromatic": 0.25247971145175835,
+    "fruity": 0.18034265103697025,
+    "gourmand": 0.09918845807033365,
+    "amber": 0.09918845807033365,
+    "wood": 0.1388638412984671
+   },
+   "moods": [
+    "daylight",
+    "unhurried",
+    "crisp",
+    "polished"
+   ],
+   "seasons": [
+    "Spring",
+    "Summer",
+    "Autumn"
+   ]
+  },
+  {
+   "notes": {
+    "top": [
+     "mint",
+     "lavender",
+     "cardamom",
+     "bergamot",
+     "artemisia"
+    ],
+    "heart": [
+     "cinnamon",
+     "orange blossom",
+     "cumin"
+    ],
+    "base": [
+     "vanilla",
+     "tonka bean",
+     "amber",
+     "sandalwood"
+    ]
+   },
+   "concentration": "EDT",
+   "accords": {
+    "aromatic": 0.3116863107618827,
+    "spice": 0.19335952546028806,
+    "citrus": 0.13288652646175175,
+    "white": 0.04853247053385717,
+    "gourmand": 0.08473923426546491,
+    "amber": 0.16947846853092982,
+    "wood": 0.05931746398582543
+   },
+   "moods": [
+    "afterdark",
+    "rendezvous",
+    "fireside"
+   ],
+   "seasons": [
+    "Autumn",
+    "Winter"
+   ]
+  },
+  {
+   "notes": {
+    "top": [
+     "cardamom"
+    ],
+    "heart": [
+     "lavender",
+     "iris"
+    ],
+    "base": [
+     "vanilla",
+     "amber",
+     "woods"
+    ]
+   },
+   "concentration": "EDP",
+   "accords": {
+    "aromatic": 0.2951541850220264,
+    "spice": 0.08023914411579611,
+    "powdery": 0.15733165512901195,
+    "gourmand": 0.08653241032095658,
+    "amber": 0.25959723096286974,
+    "wood": 0.12114537444933922
+   },
+   "moods": [
+    "blacktie",
+    "afterdark",
+    "rendezvous",
+    "fireside"
+   ],
+   "seasons": [
+    "Autumn",
+    "Winter"
+   ]
+  },
+  {
+   "notes": {
+    "top": [
+     "pear",
+     "lavender",
+     "mint",
+     "bergamot"
+    ],
+    "heart": [
+     "cinnamon",
+     "sage",
+     "caraway"
+    ],
+    "base": [
+     "vanilla",
+     "amber",
+     "patchouli",
+     "cedar"
+    ]
+   },
+   "concentration": "EDT",
+   "accords": {
+    "fruity": 0.07247921551907908,
+    "aromatic": 0.32231933489661047,
+    "citrus": 0.10871882327861862,
+    "spice": 0.17053933063312726,
+    "gourmand": 0.04689831592411,
+    "amber": 0.164144105734385,
+    "wood": 0.1149008740140695
+   },
+   "moods": [
+    "afterdark",
+    "rendezvous"
+   ],
+   "seasons": [
+    "Autumn",
+    "Winter"
+   ]
+  },
+  {
+   "notes": {
+    "top": [
+     "apple",
+     "ginger",
+     "bergamot"
+    ],
+    "heart": [
+     "sage",
+     "juniper",
+     "geranium"
+    ],
+    "base": [
+     "amberwood",
+     "tonka bean",
+     "cedar",
+     "vetiver"
+    ]
+   },
+   "concentration": "EDP",
+   "accords": {
+    "fruity": 0.07808194010655888,
+    "aromatic": 0.42954253169208156,
+    "spice": 0.04684916406393533,
+    "citrus": 0.1171229101598383,
+    "musk": 0.03031416498254639,
+    "amber": 0.07073305162594157,
+    "wood": 0.17683262906485392,
+    "gourmand": 0.05052360830424398
+   },
+   "moods": [
+    "polished",
+    "daylight",
+    "crisp",
+    "vigor"
+   ],
+   "seasons": [
+    "Spring",
+    "Summer",
+    "Autumn"
+   ]
+  },
+  {
+   "notes": {
+    "top": [
+     "cardamom"
+    ],
+    "heart": [
+     "lavender",
+     "cedar",
+     "bergamot"
+    ],
+    "base": [
+     "caraway",
+     "vetiver"
+    ]
+   },
+   "concentration": "EDT",
+   "accords": {
+    "aromatic": 0.2905824039653036,
+    "spice": 0.24938042131350685,
+    "wood": 0.22769516728624536,
+    "citrus": 0.23234200743494426
+   },
+   "moods": [
+    "polished",
+    "daylight",
+    "vigor",
+    "crisp"
+   ],
+   "seasons": [
+    "Spring",
+    "Autumn"
+   ]
+  },
+  {
+   "notes": {
+    "top": [
+     "sea notes",
+     "mint",
+     "lavender",
+     "rosemary"
+    ],
+    "heart": [
+     "geranium",
+     "neroli",
+     "jasmine",
+     "sandalwood"
+    ],
+    "base": [
+     "musk",
+     "oakmoss",
+     "cedar",
+     "tobacco",
+     "amber"
+    ]
+   },
+   "concentration": "EDT",
+   "accords": {
+    "aquatic": 0.11516054735130742,
+    "aromatic": 0.3366752472564693,
+    "citrus": 0.03048367429887549,
+    "white": 0.10364449261617668,
+    "wood": 0.1308765749898388,
+    "musk": 0.0745156482861401,
+    "green": 0.03576751117734725,
+    "amber": 0.08941877794336812,
+    "boozy": 0.08345752608047691
+   },
+   "moods": [
+    "polished",
+    "daylight",
+    "crisp"
+   ],
+   "seasons": [
+    "Spring",
+    "Summer",
+    "Autumn"
+   ]
+  },
+  {
+   "notes": {
+    "top": [
+     "grapefruit",
+     "bergamot",
+     "mandarin",
+     "juniper"
+    ],
+    "heart": [
+     "rosemary",
+     "rosewood",
+     "pepper"
+    ],
+    "base": [
+     "musk",
+     "incense",
+     "oakmoss"
+    ]
+   },
+   "concentration": "EDT",
+   "accords": {
+    "citrus": 0.3304535637149028,
+    "aromatic": 0.27213822894168466,
+    "wood": 0.10038876889848812,
+    "spice": 0.05183585313174946,
+    "musk": 0.09503239740820736,
+    "amber": 0.04751619870410368,
+    "smoke": 0.057019438444924415,
+    "green": 0.04561555075593953
+   },
+   "moods": [
+    "daylight",
+    "crisp",
+    "vigor",
+    "polished"
+   ],
+   "seasons": [
+    "Spring",
+    "Summer"
+   ]
+  },
+  {
+   "notes": {
+    "top": [
+     "grapefruit",
+     "coriander",
+     "basil"
+    ],
+    "heart": [
+     "ginger",
+     "cardamom",
+     "orange blossom"
+    ],
+    "base": [
+     "amber",
+     "tobacco",
+     "cedar"
+    ]
+   },
+   "concentration": "EDP",
+   "accords": {
+    "citrus": 0.1662330153223475,
+    "aromatic": 0.337284378914908,
+    "spice": 0.11564035848511131,
+    "white": 0.06071118820468344,
+    "amber": 0.12720439433362246,
+    "boozy": 0.11872410137804762,
+    "wood": 0.07420256336127977
+   },
+   "moods": [
+    "afterdark",
+    "blacktie"
+   ],
+   "seasons": [
+    "Autumn",
+    "Winter"
+   ]
+  },
+  {
+   "notes": {
+    "top": [
+     "blood orange",
+     "juniper",
+     "lemon"
+    ],
+    "heart": [
+     "pimento",
+     "lavender",
+     "sage",
+     "geranium"
+    ],
+    "base": [
+     "vetiver",
+     "cedar",
+     "patchouli"
+    ]
+   },
+   "concentration": "EDT",
+   "accords": {
+    "citrus": 0.20404534340964658,
+    "fruity": 0.015114469882196044,
+    "aromatic": 0.47921760391198037,
+    "spice": 0.08890864636585907,
+    "wood": 0.1882640586797066,
+    "amber": 0.02444987775061125
+   },
+   "moods": [
+    "polished",
+    "vigor",
+    "daylight",
+    "crisp"
+   ],
+   "seasons": [
+    "Spring",
+    "Summer",
+    "Autumn"
+   ]
+  },
+  {
+   "notes": {
+    "top": [
+     "orange",
+     "grapefruit"
+    ],
+    "heart": [
+     "pepper",
+     "pelargonium",
+     "flint"
+    ],
+    "base": [
+     "vetiver",
+     "cedar",
+     "patchouli",
+     "benzoin"
+    ]
+   },
+   "concentration": "EDT",
+   "accords": {
+    "citrus": 0.2741198602526202,
+    "aromatic": 0.21069604944907278,
+    "spice": 0.06449879064767534,
+    "wood": 0.30287557108304214,
+    "amber": 0.0886858371405536,
+    "gourmand": 0.05912389142703574
+   },
+   "moods": [
+    "polished",
+    "daylight",
+    "crisp",
+    "vigor"
+   ],
+   "seasons": [
+    "Spring",
+    "Summer",
+    "Autumn"
+   ]
+  },
+  {
+   "notes": {
+    "top": [
+     "bergamot",
+     "pink pepper",
+     "clary sage"
+    ],
+    "heart": [
+     "vetiver",
+     "leather"
+    ],
+    "base": [
+     "ambroxan",
+     "akigalawood",
+     "patchouli"
+    ]
+   },
+   "concentration": "EDP",
+   "accords": {
+    "citrus": 0.15990468426663323,
+    "aromatic": 0.20894212077506744,
+    "spice": 0.0639618737066533,
+    "wood": 0.27434627202608647,
+    "smoke": 0.12039882109487679,
+    "musk": 0.0827741895027278,
+    "amber": 0.08967203862795513
+   },
+   "moods": [
+    "blacktie",
+    "polished"
+   ],
+   "seasons": [
+    "Autumn"
+   ]
+  },
+  {
+   "notes": {
+    "top": [
+     "lavender",
+     "pineapple",
+     "bergamot",
+     "lemon verbena"
+    ],
+    "heart": [
+     "apple",
+     "oakmoss",
+     "geranium",
+     "rose"
+    ],
+    "base": [
+     "tonka bean",
+     "sandalwood"
+    ]
+   },
+   "concentration": "EDT",
+   "accords": {
+    "aromatic": 0.24300994558078434,
+    "fruity": 0.1735785325577031,
+    "citrus": 0.1914055169825483,
+    "green": 0.0833176956276975,
+    "wood": 0.11165321823981983,
+    "floral": 0.09382623381497465,
+    "gourmand": 0.051604428598236066,
+    "amber": 0.051604428598236066
+   },
+   "moods": [
+    "daylight",
+    "crisp",
+    "unhurried",
+    "polished"
+   ],
+   "seasons": [
+    "Spring",
+    "Summer"
+   ]
+  },
+  {
+   "notes": {
+    "top": [
+     "pink pepper",
+     "elemi",
+     "bergamot",
+     "grapefruit"
+    ],
+    "heart": [
+     "cinnamon",
+     "saffron",
+     "paprika"
+    ],
+    "base": [
+     "tobacco",
+     "leather",
+     "vetiver"
+    ]
+   },
+   "concentration": "EDT",
+   "accords": {
+    "aromatic": 0.04365770888746217,
+    "spice": 0.3219297441071265,
+    "amber": 0.059158029900027526,
+    "smoke": 0.14363019352471798,
+    "citrus": 0.2338805833256902,
+    "boozy": 0.11299642300284327,
+    "wood": 0.08474731725213246
+   },
+   "moods": [
+    "afterdark",
+    "fireside",
+    "blacktie"
+   ],
+   "seasons": [
+    "Autumn",
+    "Winter"
+   ]
+  },
+  {
+   "notes": {
+    "top": [
+     "black pepper",
+     "grapefruit"
+    ],
+    "heart": [
+     "cumin",
+     "cinnamon",
+     "saffron"
+    ],
+    "base": [
+     "tobacco",
+     "vanilla",
+     "bourbon"
+    ]
+   },
+   "concentration": "EDP",
+   "accords": {
+    "aromatic": 0.05113331184874852,
+    "spice": 0.37705446342249427,
+    "citrus": 0.13696422816629067,
+    "amber": 0.08271565152003436,
+    "boozy": 0.2812332151681169,
+    "gourmand": 0.07089912987431518
+   },
+   "moods": [
+    "fireside",
+    "afterdark",
+    "rendezvous"
+   ],
+   "seasons": [
+    "Autumn",
+    "Winter"
+   ]
+  },
+  {
+   "notes": {
+    "top": [
+     "apple",
+     "plum",
+     "lemon",
+     "bergamot"
+    ],
+    "heart": [
+     "cinnamon",
+     "geranium",
+     "clove"
+    ],
+    "base": [
+     "vanilla",
+     "sandalwood",
+     "cedar",
+     "vetiver"
+    ]
+   },
+   "concentration": "EDT",
+   "accords": {
+    "fruity": 0.1229656419529837,
+    "gourmand": 0.08047016274864377,
+    "citrus": 0.23056057866184446,
+    "spice": 0.18083182640144665,
+    "aromatic": 0.12658227848101264,
+    "amber": 0.04972875226039783,
+    "wood": 0.2088607594936709
+   },
+   "moods": [
+    "daylight"
+   ],
+   "seasons": [
+    "Autumn"
+   ]
+  },
+  {
+   "notes": {
+    "top": [
+     "lavender",
+     "mandarin",
+     "lemon"
+    ],
+    "heart": [
+     "geranium",
+     "sage",
+     "basil",
+     "juniper"
+    ],
+    "base": [
+     "sandalwood",
+     "vetiver",
+     "musk",
+     "amber"
+    ]
+   },
+   "concentration": "EDT",
+   "accords": {
+    "aromatic": 0.5191131498470948,
+    "citrus": 0.194954128440367,
+    "wood": 0.11773700305810399,
+    "musk": 0.08409785932721714,
+    "amber": 0.08409785932721714
+   },
+   "moods": [
+    "polished",
+    "vigor",
+    "daylight",
+    "crisp"
+   ],
+   "seasons": [
+    "Spring",
+    "Summer"
+   ]
+  },
+  {
+   "notes": {
+    "top": [
+     "bergamot",
+     "pepper"
+    ],
+    "heart": [
+     "lavender",
+     "coal"
+    ],
+    "base": [
+     "ambroxan",
+     "patchouli"
+    ]
+   },
+   "concentration": "EDT",
+   "accords": {
+    "citrus": 0.19470107658242344,
+    "aromatic": 0.28647781934794225,
+    "spice": 0.07788043063296939,
+    "wood": 0.16835916622127206,
+    "smoke": 0.14659845766206,
+    "musk": 0.050393219821333136,
+    "amber": 0.07558982973199971
+   },
+   "moods": [
+    "blacktie",
+    "polished"
+   ],
+   "seasons": [
+    "Autumn"
+   ]
+  },
+  {
+   "notes": {
+    "top": [
+     "neroli",
+     "pepper",
+     "cardamom"
+    ],
+    "heart": [
+     "iris",
+     "violet",
+     "geranium"
+    ],
+    "base": [
+     "amber",
+     "cedar",
+     "patchouli"
+    ]
+   },
+   "concentration": "EDT",
+   "accords": {
+    "citrus": 0.04244105409153953,
+    "white": 0.05941747572815534,
+    "aromatic": 0.26097087378640776,
+    "spice": 0.11317614424410542,
+    "powdery": 0.22191400832177532,
+    "amber": 0.15256588072122054,
+    "wood": 0.14951456310679614
+   },
+   "moods": [
+    "blacktie",
+    "polished",
+    "rendezvous"
+   ],
+   "seasons": [
+    "Spring",
+    "Autumn",
+    "Winter"
+   ]
+  },
+  {
+   "notes": {
+    "top": [
+     "yuzu",
+     "lemon",
+     "bergamot",
+     "lemon verbena"
+    ],
+    "heart": [
+     "blue lotus",
+     "nutmeg",
+     "geranium"
+    ],
+    "base": [
+     "vetiver",
+     "cedar",
+     "sandalwood",
+     "musk"
+    ]
+   },
+   "concentration": "EDT",
+   "accords": {
+    "citrus": 0.36992263056092844,
+    "green": 0.032882011605415866,
+    "aquatic": 0.09671179883945842,
+    "floral": 0.032237266279819474,
+    "spice": 0.08059316569954868,
+    "aromatic": 0.11283043197936815,
+    "wood": 0.18617021276595747,
+    "musk": 0.08865248226950356
+   },
+   "moods": [
+    "daylight",
+    "crisp",
+    "vigor",
+    "polished"
+   ],
+   "seasons": [
+    "Spring",
+    "Summer"
+   ]
+  },
+  {
+   "notes": {
+    "top": [
+     "pepper",
+     "bergamot"
+    ],
+    "heart": [
+     "sage",
+     "cedar"
+    ],
+    "base": [
+     "tonka bean",
+     "cocoa",
+     "amberwood"
+    ]
+   },
+   "concentration": "EDT",
+   "accords": {
+    "aromatic": 0.2502668089647812,
+    "spice": 0.06803628601921025,
+    "citrus": 0.17009071504802561,
+    "wood": 0.14474386339381004,
+    "gourmand": 0.22011739594450377,
+    "amber": 0.10272145144076841,
+    "musk": 0.04402347918890075
+   },
+   "moods": [
+    "rendezvous",
+    "afterdark",
+    "fireside"
+   ],
+   "seasons": [
+    "Autumn",
+    "Winter"
+   ]
+  },
+  {
+   "notes": {
+    "top": [
+     "bergamot"
+    ],
+    "heart": [
+     "iris",
+     "chestnut"
+    ],
+    "base": [
+     "whisky",
+     "amber",
+     "woods"
+    ]
+   },
+   "concentration": "EDP",
+   "accords": {
+    "citrus": 0.1919891582592983,
+    "powdery": 0.15057973196807709,
+    "gourmand": 0.16714350248456558,
+    "boozy": 0.20870350850775488,
+    "amber": 0.16563770516488482,
+    "wood": 0.11594639361541936
+   },
+   "moods": [
+    "afterdark",
+    "fireside",
+    "rendezvous",
+    "blacktie"
+   ],
+   "seasons": [
+    "Autumn",
+    "Winter"
+   ]
+  },
+  {
+   "notes": {
+    "top": [
+     "pineapple",
+     "bergamot",
+     "blackcurrant",
+     "apple"
+    ],
+    "heart": [
+     "birch",
+     "patchouli",
+     "jasmine",
+     "rose"
+    ],
+    "base": [
+     "musk",
+     "oakmoss",
+     "ambergris",
+     "vanilla"
+    ]
+   },
+   "concentration": "EDP",
+   "accords": {
+    "fruity": 0.21748400852878458,
+    "citrus": 0.10874200426439229,
+    "wood": 0.12895522388059696,
+    "smoke": 0.08187633262260126,
+    "amber": 0.08699360341151384,
+    "white": 0.07675906183368868,
+    "floral": 0.0852878464818763,
+    "musk": 0.12196162046908314,
+    "green": 0.045031982942430694,
+    "gourmand": 0.04690831556503197
+   },
+   "moods": [
+    "unhurried",
+    "rendezvous",
+    "daylight"
+   ],
+   "seasons": [
+    "Spring",
+    "Autumn"
+   ]
+  },
+  {
+   "notes": {
+    "top": [
+     "lemon verbena",
+     "iris"
+    ],
+    "heart": [
+     "violet leaf"
+    ],
+    "base": [
+     "ambergris",
+     "sandalwood"
+    ]
+   },
+   "concentration": "EDP",
+   "accords": {
+    "citrus": 0.15523538961038957,
+    "green": 0.32629870129870125,
+    "powdery": 0.1724837662337662,
+    "musk": 0.06696428571428571,
+    "amber": 0.044642857142857144,
+    "wood": 0.23437499999999997
+   },
+   "moods": [
+    "polished",
+    "daylight",
+    "crisp"
+   ],
+   "seasons": [
+    "Spring",
+    "Summer"
+   ]
+  },
+  {
+   "notes": {
+    "top": [
+     "apple",
+     "bergamot",
+     "cardamom"
+    ],
+    "heart": [
+     "lavender",
+     "violet",
+     "geranium"
+    ],
+    "base": [
+     "patchouli",
+     "vanilla",
+     "guaiac wood",
+     "praline"
+    ]
+   },
+   "concentration": "EDP",
+   "accords": {
+    "fruity": 0.079191316905017,
+    "citrus": 0.1187869753575255,
+    "aromatic": 0.3052126519774538,
+    "spice": 0.0475147901430102,
+    "powdery": 0.09316625518237295,
+    "amber": 0.07686216052545769,
+    "wood": 0.12554152885824757,
+    "gourmand": 0.15372432105091538
+   },
+   "moods": [
+    "polished",
+    "rendezvous"
+   ],
+   "seasons": [
+    "Spring",
+    "Autumn"
+   ]
+  },
+  {
+   "notes": {
+    "top": [
+     "lemon",
+     "pineapple",
+     "bergamot",
+     "blackcurrant"
+    ],
+    "heart": [
+     "birch",
+     "jasmine",
+     "rose"
+    ],
+    "base": [
+     "musk",
+     "ambergris",
+     "patchouli",
+     "vanilla"
+    ]
+   },
+   "concentration": "EDT",
+   "accords": {
+    "citrus": 0.22691879866518347,
+    "fruity": 0.15127919911012233,
+    "wood": 0.09810901001112345,
+    "smoke": 0.0854282536151279,
+    "white": 0.08008898776418241,
+    "floral": 0.08898776418242489,
+    "musk": 0.1272525027808676,
+    "amber": 0.09299221357063403,
+    "gourmand": 0.0489432703003337
+   },
+   "moods": [
+    "unhurried",
+    "daylight",
+    "rendezvous"
+   ],
+   "seasons": [
+    "Spring",
+    "Autumn"
+   ]
+  },
+  {
+   "notes": {
+    "top": [
+     "black pepper",
+     "pineapple",
+     "tobacco"
+    ],
+    "heart": [
+     "coffee",
+     "iris",
+     "patchouli"
+    ],
+    "base": [
+     "vanilla",
+     "amber",
+     "benzoin",
+     "labdanum"
+    ]
+   },
+   "concentration": "EDP",
+   "accords": {
+    "aromatic": 0.04697522944833711,
+    "spice": 0.05033060298036119,
+    "fruity": 0.08388433830060199,
+    "amber": 0.36711733938616403,
+    "boozy": 0.09395045889667422,
+    "gourmand": 0.20724365933089903,
+    "powdery": 0.09868745682423763,
+    "wood": 0.05181091483272475
+   },
+   "moods": [
+    "afterdark",
+    "rendezvous",
+    "fireside"
+   ],
+   "seasons": [
+    "Autumn",
+    "Winter"
+   ]
+  },
+  {
+   "notes": {
+    "top": [
+     "apple",
+     "green leaves"
+    ],
+    "heart": [
+     "lotus",
+     "mimosa"
+    ],
+    "base": [
+     "musk",
+     "cedar",
+     "oakmoss",
+     "amber"
+    ]
+   },
+   "concentration": "EDT",
+   "accords": {
+    "fruity": 0.10083036773428232,
+    "green": 0.18362989323843418,
+    "aquatic": 0.14234875444839856,
+    "floral": 0.047449584816132866,
+    "powdery": 0.11862396204033215,
+    "musk": 0.13048635824436539,
+    "wood": 0.1461447212336892,
+    "amber": 0.13048635824436539
+   },
+   "moods": [
+    "daylight",
+    "polished",
+    "unhurried",
+    "crisp"
+   ],
+   "seasons": [
+    "Spring",
+    "Summer"
+   ]
+  },
+  {
+   "notes": {
+    "top": [
+     "melon",
+     "cucumber",
+     "mandarin"
+    ],
+    "heart": [
+     "basil",
+     "sage",
+     "geranium"
+    ],
+    "base": [
+     "suede",
+     "musk",
+     "amberwood"
+    ]
+   },
+   "concentration": "EDT",
+   "accords": {
+    "aquatic": 0.1783216783216783,
+    "fruity": 0.05944055944055944,
+    "citrus": 0.11145104895104893,
+    "aromatic": 0.367132867132867,
+    "powdery": 0.019230769230769232,
+    "musk": 0.15384615384615385,
+    "smoke": 0.05769230769230769,
+    "amber": 0.019230769230769232,
+    "wood": 0.03365384615384615
+   },
+   "moods": [
+    "vigor",
+    "daylight",
+    "crisp",
+    "polished"
+   ],
+   "seasons": [
+    "Spring",
+    "Summer"
+   ]
+  },
+  {
+   "notes": {
+    "top": [
+     "aldehydes",
+     "ylang-ylang",
+     "neroli",
+     "bergamot"
+    ],
+    "heart": [
+     "rose",
+     "jasmine",
+     "iris"
+    ],
+    "base": [
+     "sandalwood",
+     "vanilla",
+     "vetiver"
+    ]
+   },
+   "concentration": "EDP",
+   "accords": {
+    "powdery": 0.19790329482242192,
+    "white": 0.23539794608472397,
+    "citrus": 0.1773106546854942,
+    "floral": 0.10697475395806588,
+    "wood": 0.16474112109542147,
+    "gourmand": 0.058836114676936245,
+    "amber": 0.058836114676936245
+   },
+   "moods": [
+    "blacktie",
+    "daylight",
+    "rendezvous",
+    "polished"
+   ],
+   "seasons": [
+    "Spring"
+   ]
+  },
+  {
+   "notes": {
+    "top": [
+     "orange",
+     "mandarin",
+     "bergamot"
+    ],
+    "heart": [
+     "rose",
+     "jasmine",
+     "ylang-ylang"
+    ],
+    "base": [
+     "patchouli",
+     "white musk",
+     "vanilla",
+     "vetiver"
+    ]
+   },
+   "concentration": "EDP",
+   "accords": {
+    "citrus": 0.3661162957645369,
+    "floral": 0.09571667863125148,
+    "white": 0.17229002153625267,
+    "amber": 0.07896625987078248,
+    "wood": 0.12897822445561138,
+    "musk": 0.10528834649437664,
+    "gourmand": 0.05264417324718832
+   },
+   "moods": [
+    "daylight",
+    "unhurried",
+    "polished",
+    "crisp"
+   ],
+   "seasons": [
+    "Spring",
+    "Summer"
+   ]
+  },
+  {
+   "notes": {
+    "top": [
+     "grapefruit",
+     "quince"
+    ],
+    "heart": [
+     "jasmine",
+     "hyacinth"
+    ],
+    "base": [
+     "white musk",
+     "iris",
+     "cedar",
+     "amber"
+    ]
+   },
+   "concentration": "EDT",
+   "accords": {
+    "citrus": 0.15750463248919086,
+    "fruity": 0.10500308832612724,
+    "white": 0.11117974058060533,
+    "floral": 0.12353304508956148,
+    "musk": 0.13588634959851764,
+    "powdery": 0.13588634959851764,
+    "wood": 0.09512044471896233,
+    "amber": 0.13588634959851764
+   },
+   "moods": [
+    "daylight",
+    "unhurried",
+    "rendezvous",
+    "polished"
+   ],
+   "seasons": [
+    "Spring"
+   ]
+  },
+  {
+   "notes": {
+    "top": [
+     "pear",
+     "melon",
+     "magnolia",
+     "peach",
+     "mandarin"
+    ],
+    "heart": [
+     "jasmine",
+     "lily of the valley",
+     "tuberose",
+     "rose"
+    ],
+    "base": [
+     "musk",
+     "vanilla",
+     "blackberry",
+     "cedar"
+    ]
+   },
+   "concentration": "EDP",
+   "accords": {
+    "fruity": 0.24209714726291442,
+    "aquatic": 0.07864302235929067,
+    "white": 0.19776407093292211,
+    "citrus": 0.09830377794911332,
+    "floral": 0.15420200462606012,
+    "musk": 0.08481110254433308,
+    "gourmand": 0.04240555127216654,
+    "amber": 0.04240555127216654,
+    "wood": 0.059367771781033155
+   },
+   "moods": [
+    "unhurried",
+    "daylight",
+    "rendezvous"
+   ],
+   "seasons": [
+    "Spring",
+    "Summer"
+   ]
+  },
+  {
+   "notes": {
+    "top": [
+     "mandarin"
+    ],
+    "heart": [
+     "peony",
+     "rose",
+     "apricot"
+    ],
+    "base": [
+     "white musk"
+    ]
+   },
+   "concentration": "EDT",
+   "accords": {
+    "citrus": 0.23720930232558138,
+    "floral": 0.37209302325581395,
+    "fruity": 0.18604651162790697,
+    "musk": 0.2046511627906977
+   },
+   "moods": [
+    "daylight",
+    "unhurried"
+   ],
+   "seasons": [
+    "Spring",
+    "Summer"
+   ]
+  },
+  {
+   "notes": {
+    "top": [
+     "coconut",
+     "plum",
+     "apricot"
+    ],
+    "heart": [
+     "tuberose",
+     "jasmine",
+     "caraway",
+     "rose"
+    ],
+    "base": [
+     "vanilla",
+     "almond",
+     "sandalwood",
+     "musk"
+    ]
+   },
+   "concentration": "EDT",
+   "accords": {
+    "fruity": 0.163147792706334,
+    "gourmand": 0.21880998080614206,
+    "white": 0.1727447216890595,
+    "spice": 0.09596928982725528,
+    "floral": 0.09596928982725528,
+    "amber": 0.05278310940499041,
+    "powdery": 0.021113243761996164,
+    "wood": 0.07389635316698656,
+    "musk": 0.10556621880998082
+   },
+   "moods": [
+    "rendezvous",
+    "afterdark"
+   ],
+   "seasons": [
+    "Spring",
+    "Autumn",
+    "Winter"
+   ]
+  },
+  {
+   "notes": {
+    "top": [
+     "pear",
+     "pink pepper",
+     "orange blossom"
+    ],
+    "heart": [
+     "coffee",
+     "jasmine",
+     "bitter almond"
+    ],
+    "base": [
+     "vanilla",
+     "patchouli",
+     "cashmere wood"
+    ]
+   },
+   "concentration": "EDP",
+   "accords": {
+    "fruity": 0.09951413686120705,
+    "aromatic": 0.05572791664227595,
+    "spice": 0.059708482116724235,
+    "citrus": 0.04478136158754318,
+    "white": 0.1680618158403091,
+    "gourmand": 0.27512731955745484,
+    "powdery": 0.023415091026166367,
+    "amber": 0.12234385061171928,
+    "wood": 0.11268512556342564,
+    "musk": 0.038634900193174504
+   },
+   "moods": [
+    "rendezvous",
+    "afterdark"
+   ],
+   "seasons": [
+    "Autumn",
+    "Winter"
+   ]
+  },
+  {
+   "notes": {
+    "top": [
+     "lavender",
+     "mandarin",
+     "blackcurrant",
+     "petitgrain"
+    ],
+    "heart": [
+     "orange blossom",
+     "jasmine"
+    ],
+    "base": [
+     "vanilla",
+     "musk",
+     "cedar",
+     "ambergris"
+    ]
+   },
+   "concentration": "EDP",
+   "accords": {
+    "aromatic": 0.11472091005495033,
+    "citrus": 0.24004627398052636,
+    "fruity": 0.08194350718210738,
+    "green": 0.03933288344741155,
+    "white": 0.1474983129277933,
+    "gourmand": 0.053022269353128315,
+    "amber": 0.07423117709437964,
+    "musk": 0.1378579003181336,
+    "wood": 0.11134676564156945
+   },
+   "moods": [
+    "daylight",
+    "unhurried",
+    "polished",
+    "crisp"
+   ],
+   "seasons": [
+    "Spring",
+    "Summer"
+   ]
+  },
+  {
+   "notes": {
+    "top": [
+     "strawberry",
+     "raspberry",
+     "pear"
+    ],
+    "heart": [
+     "peony",
+     "jasmine",
+     "datura"
+    ],
+    "base": [
+     "patchouli",
+     "white musk",
+     "vanilla"
+    ]
+   },
+   "concentration": "EDP",
+   "accords": {
+    "fruity": 0.30348110681344836,
+    "floral": 0.11901219875037192,
+    "white": 0.21422195775066946,
+    "amber": 0.09818506396905684,
+    "wood": 0.06872954477833979,
+    "musk": 0.13091341862540912,
+    "gourmand": 0.06545670931270456
+   },
+   "moods": [
+    "rendezvous",
+    "unhurried"
+   ],
+   "seasons": [
+    "Spring"
+   ]
+  },
+  {
+   "notes": {
+    "top": [
+     "blackcurrant",
+     "pear"
+    ],
+    "heart": [
+     "iris",
+     "jasmine",
+     "orange blossom"
+    ],
+    "base": [
+     "praline",
+     "vanilla",
+     "patchouli",
+     "tonka bean"
+    ]
+   },
+   "concentration": "EDP",
+   "accords": {
+    "fruity": 0.19247098782904049,
+    "powdery": 0.1132182281347297,
+    "white": 0.17322388904613645,
+    "citrus": 0.050948202660628356,
+    "gourmand": 0.24908010189640536,
+    "amber": 0.15567506368525333,
+    "wood": 0.0653835267478064
+   },
+   "moods": [
+    "rendezvous",
+    "afterdark"
+   ],
+   "seasons": [
+    "Autumn",
+    "Winter"
+   ]
+  },
+  {
+   "notes": {
+    "top": [
+     "bergamot",
+     "pear",
+     "pink pepper"
+    ],
+    "heart": [
+     "rose",
+     "jasmine"
+    ],
+    "base": [
+     "white musk",
+     "vanilla",
+     "patchouli"
+    ]
+   },
+   "concentration": "EDP",
+   "accords": {
+    "citrus": 0.15811992311031187,
+    "fruity": 0.10541328207354125,
+    "aromatic": 0.0590314379611831,
+    "spice": 0.06324796924412475,
+    "floral": 0.12401562596887206,
+    "white": 0.11161406337198486,
+    "musk": 0.13641718856575927,
+    "gourmand": 0.06820859428287963,
+    "amber": 0.10231289142431946,
+    "wood": 0.07161902399702362
+   },
+   "moods": [
+    "rendezvous",
+    "unhurried",
+    "daylight"
+   ],
+   "seasons": [
+    "Spring",
+    "Autumn"
+   ]
+  },
+  {
+   "notes": {
+    "top": [
+     "raspberry",
+     "rose"
+    ],
+    "heart": [
+     "peony",
+     "jasmine",
+     "blackcurrant"
+    ],
+    "base": [
+     "vanilla",
+     "cedar",
+     "musk"
+    ]
+   },
+   "concentration": "EDP",
+   "accords": {
+    "fruity": 0.24438573315719953,
+    "floral": 0.24438573315719953,
+    "white": 0.11889035667107004,
+    "gourmand": 0.07265521796565391,
+    "amber": 0.07265521796565391,
+    "wood": 0.10171730515191547,
+    "musk": 0.14531043593130782
+   },
+   "moods": [
+    "unhurried",
+    "rendezvous",
+    "daylight"
+   ],
+   "seasons": [
+    "Spring"
+   ]
+  },
+  {
+   "notes": {
+    "top": [
+     "almond",
+     "coffee",
+     "bergamot"
+    ],
+    "heart": [
+     "tuberose",
+     "jasmine",
+     "orange blossom"
+    ],
+    "base": [
+     "tonka bean",
+     "cocoa",
+     "vanilla",
+     "praline"
+    ]
+   },
+   "concentration": "EDP",
+   "accords": {
+    "powdery": 0.01657727937591419,
+    "gourmand": 0.4709897610921501,
+    "citrus": 0.16821062896148217,
+    "white": 0.23695758166747927,
+    "amber": 0.10726474890297416
+   },
+   "moods": [
+    "rendezvous",
+    "afterdark"
+   ],
+   "seasons": [
+    "Autumn",
+    "Winter"
+   ]
+  },
+  {
+   "notes": {
+    "top": [
+     "blackcurrant"
+    ],
+    "heart": [
+     "rose",
+     "freesia"
+    ],
+    "base": [
+     "vanilla",
+     "patchouli",
+     "ambroxan"
+    ]
+   },
+   "concentration": "EDP",
+   "accords": {
+    "fruity": 0.14814814814814814,
+    "floral": 0.3485838779956427,
+    "gourmand": 0.09586056644880175,
+    "amber": 0.18213507625272335,
+    "wood": 0.16775599128540306,
+    "musk": 0.05751633986928105
+   },
+   "moods": [
+    "rendezvous",
+    "unhurried",
+    "afterdark"
+   ],
+   "seasons": [
+    "Spring",
+    "Autumn",
+    "Winter"
+   ]
+  },
+  {
+   "notes": {
+    "top": [
+     "orange blossom",
+     "bergamot"
+    ],
+    "heart": [
+     "tuberose",
+     "jasmine"
+    ],
+    "base": [
+     "white musk",
+     "vanilla",
+     "cedar"
+    ]
+   },
+   "concentration": "EDP",
+   "accords": {
+    "citrus": 0.23804394657475228,
+    "white": 0.3354157690650582,
+    "musk": 0.15797788309636654,
+    "gourmand": 0.07898894154818327,
+    "amber": 0.07898894154818327,
+    "wood": 0.11058451816745657
+   },
+   "moods": [
+    "rendezvous",
+    "daylight",
+    "unhurried",
+    "afterdark"
+   ],
+   "seasons": [
+    "Spring",
+    "Summer"
+   ]
+  },
+  {
+   "notes": {
+    "top": [
+     "mint",
+     "lemon"
+    ],
+    "heart": [
+     "jasmine",
+     "peony",
+     "pink pepper",
+     "sea notes"
+    ],
+    "base": [
+     "cedar",
+     "brown sugar",
+     "labdanum"
+    ]
+   },
+   "concentration": "EDP",
+   "accords": {
+    "aromatic": 0.1667460695569319,
+    "citrus": 0.12148642210576464,
+    "white": 0.08575512148642211,
+    "floral": 0.09528346831824679,
+    "spice": 0.05717008099094807,
+    "aquatic": 0.19056693663649357,
+    "wood": 0.07336827060505004,
+    "gourmand": 0.10481181515007149,
+    "amber": 0.10481181515007149
+   },
+   "moods": [
+    "daylight",
+    "crisp"
+   ],
+   "seasons": [
+    "Spring",
+    "Summer"
+   ]
+  },
+  {
+   "notes": {
+    "top": [
+     "tea",
+     "bergamot",
+     "osmanthus"
+    ],
+    "heart": [
+     "jasmine",
+     "rose",
+     "freesia",
+     "orange blossom"
+    ],
+    "base": [
+     "patchouli",
+     "musk",
+     "vanilla"
+    ]
+   },
+   "concentration": "EDP",
+   "accords": {
+    "green": 0.05973354155482894,
+    "aromatic": 0.046459421209311395,
+    "citrus": 0.16836659997071882,
+    "floral": 0.2781709042994485,
+    "white": 0.14933385388707235,
+    "amber": 0.0805231565077351,
+    "wood": 0.05636620955541456,
+    "musk": 0.10736420867698013,
+    "gourmand": 0.053682104338490064
+   },
+   "moods": [
+    "daylight",
+    "unhurried",
+    "polished"
+   ],
+   "seasons": [
+    "Spring"
+   ]
+  },
+  {
+   "notes": {
+    "top": [
+     "lemon",
+     "apple",
+     "cedar",
+     "bluebell"
+    ],
+    "heart": [
+     "bamboo",
+     "jasmine",
+     "white rose"
+    ],
+    "base": [
+     "cedar",
+     "musk",
+     "amber"
+    ]
+   },
+   "concentration": "EDT",
+   "accords": {
+    "citrus": 0.13226141078838174,
+    "fruity": 0.08817427385892117,
+    "wood": 0.141597510373444,
+    "floral": 0.1919087136929461,
+    "green": 0.12448132780082989,
+    "white": 0.09336099585062242,
+    "musk": 0.11410788381742741,
+    "amber": 0.11410788381742741
+   },
+   "moods": [
+    "daylight",
+    "unhurried",
+    "polished"
+   ],
+   "seasons": [
+    "Spring"
+   ]
+  },
+  {
+   "notes": {
+    "top": [
+     "yuzu",
+     "pomegranate",
+     "water notes"
+    ],
+    "heart": [
+     "peony",
+     "lotus",
+     "magnolia"
+    ],
+    "base": [
+     "musk",
+     "mahogany",
+     "amber"
+    ]
+   },
+   "concentration": "EDT",
+   "accords": {
+    "citrus": 0.12384652744050509,
+    "fruity": 0.0825643516270034,
+    "aquatic": 0.28169014084507044,
+    "floral": 0.1359883438562409,
+    "white": 0.08742107819329772,
+    "musk": 0.106847984458475,
+    "wood": 0.0747935891209325,
+    "amber": 0.106847984458475
+   },
+   "moods": [
+    "daylight",
+    "crisp",
+    "vigor",
+    "unhurried"
+   ],
+   "seasons": [
+    "Spring",
+    "Summer"
+   ]
+  },
+  {
+   "notes": {
+    "top": [
+     "lemon",
+     "bergamot",
+     "pomegranate"
+    ],
+    "heart": [
+     "jasmine",
+     "peony"
+    ],
+    "base": [
+     "sandalwood",
+     "ambroxan",
+     "musk",
+     "woods"
+    ]
+   },
+   "concentration": "EDP",
+   "accords": {
+    "citrus": 0.28732394366197184,
+    "fruity": 0.09577464788732394,
+    "white": 0.10140845070422536,
+    "floral": 0.11267605633802817,
+    "wood": 0.21690140845070424,
+    "musk": 0.1611267605633803,
+    "amber": 0.0247887323943662
+   },
+   "moods": [
+    "daylight",
+    "unhurried",
+    "polished",
+    "crisp"
+   ],
+   "seasons": [
+    "Spring",
+    "Summer"
+   ]
+  },
+  {
+   "notes": {
+    "top": [
+     "strawberry",
+     "violet leaf",
+     "grapefruit"
+    ],
+    "heart": [
+     "gardenia",
+     "violet",
+     "jasmine"
+    ],
+    "base": [
+     "musk",
+     "white woods",
+     "vanilla"
+    ]
+   },
+   "concentration": "EDT",
+   "accords": {
+    "fruity": 0.0936123348017621,
+    "green": 0.11233480176211454,
+    "citrus": 0.14041850220264315,
+    "white": 0.19823788546255508,
+    "powdery": 0.11013215859030837,
+    "musk": 0.15748898678414097,
+    "amber": 0.08480176211453745,
+    "wood": 0.042400881057268726,
+    "gourmand": 0.06057268722466961
+   },
+   "moods": [
+    "unhurried",
+    "daylight",
+    "rendezvous",
+    "polished"
+   ],
+   "seasons": [
+    "Spring"
+   ]
+  },
+  {
+   "notes": {
+    "top": [
+     "jasmine"
+    ],
+    "heart": [
+     "cashmere wood"
+    ],
+    "base": [
+     "amber"
+    ]
+   },
+   "concentration": "EDP",
+   "accords": {
+    "white": 0.281767955801105,
+    "musk": 0.11049723756906077,
+    "amber": 0.4788213627992634,
+    "wood": 0.1289134438305709
+   },
+   "moods": [
+    "afterdark",
+    "rendezvous",
+    "blacktie"
+   ],
+   "seasons": [
+    "Autumn",
+    "Winter"
+   ]
+  },
+  {
+   "notes": {
+    "top": [
+     "melon",
+     "coconut",
+     "mandarin",
+     "cotton candy",
+     "bergamot"
+    ],
+    "heart": [
+     "honey",
+     "apricot",
+     "blackberry",
+     "plum",
+     "jasmine"
+    ],
+    "base": [
+     "patchouli",
+     "chocolate",
+     "caramel",
+     "vanilla"
+    ]
+   },
+   "concentration": "EDP",
+   "accords": {
+    "aquatic": 0.06956521739130435,
+    "fruity": 0.2236999147485081,
+    "gourmand": 0.3757885763000852,
+    "citrus": 0.17391304347826084,
+    "white": 0.06138107416879795,
+    "amber": 0.056265984654731455,
+    "wood": 0.03938618925831202
+   },
+   "moods": [
+    "rendezvous",
+    "unhurried",
+    "afterdark"
+   ],
+   "seasons": [
+    "Spring",
+    "Autumn",
+    "Winter"
+   ]
+  },
+  {
+   "notes": {
+    "top": [
+     "rangoon creeper"
+    ],
+    "heart": [
+     "jasmine",
+     "tuberose"
+    ],
+    "base": [
+     "iris",
+     "sandalwood"
+    ]
+   },
+   "concentration": "EDP",
+   "accords": {
+    "white": 0.5783540022547914,
+    "powdery": 0.2480270574971815,
+    "wood": 0.17361894024802704
+   },
+   "moods": [
+    "blacktie",
+    "rendezvous",
+    "afterdark"
+   ],
+   "seasons": [
+    "Spring"
+   ]
+  },
+  {
+   "notes": {
+    "top": [
+     "pear",
+     "red berries"
+    ],
+    "heart": [
+     "gardenia",
+     "jasmine",
+     "frangipani"
+    ],
+    "base": [
+     "brown sugar",
+     "patchouli"
+    ]
+   },
+   "concentration": "EDP",
+   "accords": {
+    "fruity": 0.2676111767020858,
+    "white": 0.4250295159386069,
+    "gourmand": 0.17316017316017318,
+    "amber": 0.043290043290043295,
+    "wood": 0.09090909090909091
+   },
+   "moods": [
+    "rendezvous",
+    "afterdark"
+   ],
+   "seasons": [
+    "Spring",
+    "Autumn",
+    "Winter"
+   ]
+  },
+  {
+   "notes": {
+    "top": [
+     "caramel"
+    ],
+    "heart": [
+     "musk",
+     "powder"
+    ],
+    "base": [
+     "benzoin",
+     "vanilla"
+    ]
+   },
+   "concentration": "EDP",
+   "accords": {
+    "gourmand": 0.38613861386138615,
+    "musk": 0.19801980198019803,
+    "powdery": 0.19801980198019803,
+    "amber": 0.21782178217821785
+   },
+   "moods": [
+    "rendezvous",
+    "afterdark",
+    "fireside"
+   ],
+   "seasons": [
+    "Autumn",
+    "Winter"
+   ]
+  },
+  {
+   "notes": {
+    "top": [
+     "neroli",
+     "pear",
+     "bergamot"
+    ],
+    "heart": [
+     "orange blossom",
+     "jasmine"
+    ],
+    "base": [
+     "amber",
+     "white musk",
+     "vanilla"
+    ]
+   },
+   "concentration": "EDP",
+   "accords": {
+    "citrus": 0.2532139853418239,
+    "white": 0.2481677279826986,
+    "fruity": 0.10212663702991712,
+    "amber": 0.1982458248227803,
+    "musk": 0.13216388321518688,
+    "gourmand": 0.06608194160759344
+   },
+   "moods": [
+    "rendezvous",
+    "unhurried",
+    "afterdark",
+    "daylight"
+   ],
+   "seasons": [
+    "Spring",
+    "Summer"
+   ]
+  },
+  {
+   "notes": {
+    "top": [
+     "orange blossom",
+     "osmanthus",
+     "bergamot"
+    ],
+    "heart": [
+     "musk",
+     "amber"
+    ],
+    "base": [
+     "vetiver",
+     "vanilla",
+     "patchouli"
+    ]
+   },
+   "concentration": "EDT",
+   "accords": {
+    "citrus": 0.21344407958276998,
+    "white": 0.06895885648058722,
+    "floral": 0.10945850235013845,
+    "musk": 0.1287747086472217,
+    "amber": 0.23501384328117964,
+    "wood": 0.17352391990213129,
+    "gourmand": 0.07082608975597195
+   },
+   "moods": [
+    "rendezvous",
+    "afterdark",
+    "unhurried",
+    "blacktie"
+   ],
+   "seasons": [
+    "Spring",
+    "Autumn",
+    "Winter"
+   ]
+  },
+  {
+   "notes": {
+    "top": [
+     "peony",
+     "freesia",
+     "litchi"
+    ],
+    "heart": [
+     "rose",
+     "magnolia",
+     "lily of the valley"
+    ],
+    "base": [
+     "cedar",
+     "amber"
+    ]
+   },
+   "concentration": "EDP",
+   "accords": {
+    "floral": 0.505464480874317,
+    "fruity": 0.11612021857923496,
+    "white": 0.12295081967213115,
+    "wood": 0.10519125683060108,
+    "amber": 0.15027322404371585
+   },
+   "moods": [
+    "daylight",
+    "rendezvous",
+    "unhurried"
+   ],
+   "seasons": [
+    "Spring"
+   ]
+  },
+  {
+   "notes": {
+    "top": [
+     "pear",
+     "bergamot"
+    ],
+    "heart": [
+     "tuberose",
+     "orange blossom",
+     "jasmine"
+    ],
+    "base": [
+     "patchouli",
+     "vanilla",
+     "ambroxan",
+     "vetiver"
+    ]
+   },
+   "concentration": "EDP",
+   "accords": {
+    "fruity": 0.09812409812409813,
+    "citrus": 0.19913419913419914,
+    "white": 0.28051948051948056,
+    "amber": 0.12063492063492065,
+    "wood": 0.2,
+    "gourmand": 0.0634920634920635,
+    "musk": 0.0380952380952381
+   },
+   "moods": [
+    "rendezvous",
+    "afterdark",
+    "daylight",
+    "unhurried"
+   ],
+   "seasons": [
+    "Spring",
+    "Summer",
+    "Autumn"
+   ]
+  },
+  {
+   "notes": {
+    "top": [
+     "lavender",
+     "pear",
+     "bergamot"
+    ],
+    "heart": [
+     "whipped cream",
+     "praline",
+     "coconut",
+     "vanilla orchid"
+    ],
+    "base": [
+     "musk",
+     "woods"
+    ]
+   },
+   "concentration": "EDP",
+   "accords": {
+    "aromatic": 0.13012575177692728,
+    "fruity": 0.1366867140513942,
+    "citrus": 0.1394204483324221,
+    "gourmand": 0.3499179879715692,
+    "white": 0.039365773646801536,
+    "musk": 0.12028430836522691,
+    "wood": 0.08419901585565884
+   },
+   "moods": [
+    "rendezvous",
+    "unhurried"
+   ],
+   "seasons": [
+    "Spring",
+    "Autumn",
+    "Winter"
+   ]
+  },
+  {
+   "notes": {
+    "top": [
+     "mandarin",
+     "water jasmine",
+     "ginger flower"
+    ],
+    "heart": [
+     "vanilla",
+     "salt"
+    ],
+    "base": [
+     "ambergris",
+     "cashmere wood",
+     "sandalwood"
+    ]
+   },
+   "concentration": "EDP",
+   "accords": {
+    "citrus": 0.13972602739726028,
+    "aquatic": 0.3309589041095891,
+    "floral": 0.13041095890410961,
+    "gourmand": 0.054794520547945216,
+    "amber": 0.103013698630137,
+    "musk": 0.07232876712328769,
+    "wood": 0.16876712328767127
+   },
+   "moods": [
+    "daylight",
+    "crisp",
+    "vigor",
+    "unhurried"
+   ],
+   "seasons": [
+    "Spring",
+    "Summer"
+   ]
+  },
+  {
+   "notes": {
+    "top": [
+     "raspberry",
+     "neroli",
+     "lemon"
+    ],
+    "heart": [
+     "orange blossom",
+     "gardenia",
+     "jasmine"
+    ],
+    "base": [
+     "honey",
+     "patchouli",
+     "amber"
+    ]
+   },
+   "concentration": "EDP",
+   "accords": {
+    "fruity": 0.09470224500027853,
+    "citrus": 0.23480586039774942,
+    "white": 0.3303994206450894,
+    "gourmand": 0.1225558464709487,
+    "amber": 0.15319480808868585,
+    "wood": 0.06434181939724806
+   },
+   "moods": [
+    "rendezvous",
+    "afterdark"
+   ],
+   "seasons": [
+    "Spring",
+    "Autumn",
+    "Winter"
+   ]
+  },
+  {
+   "notes": {
+    "top": [
+     "bergamot",
+     "lemon"
+    ],
+    "heart": [
+     "iris",
+     "jasmine",
+     "rose",
+     "patchouli"
+    ],
+    "base": [
+     "vanilla",
+     "incense",
+     "opoponax",
+     "tonka bean",
+     "leather"
+    ]
+   },
+   "concentration": "EDP",
+   "accords": {
+    "citrus": 0.21153048527581916,
+    "powdery": 0.0829531314807134,
+    "white": 0.07465781833264207,
+    "floral": 0.0829531314807134,
+    "amber": 0.20323517212774783,
+    "wood": 0.05632517627540439,
+    "gourmand": 0.09124844462878474,
+    "smoke": 0.19709664039817507
+   },
+   "moods": [
+    "afterdark",
+    "blacktie",
+    "rendezvous"
+   ],
+   "seasons": [
+    "Autumn",
+    "Winter"
+   ]
+  },
+  {
+   "notes": {
+    "top": [
+     "blood orange",
+     "mandarin"
+    ],
+    "heart": [
+     "honey",
+     "gardenia",
+     "orange blossom",
+     "peach"
+    ],
+    "base": [
+     "caramel",
+     "patchouli",
+     "beeswax"
+    ]
+   },
+   "concentration": "EDP",
+   "accords": {
+    "citrus": 0.28902342721768887,
+    "fruity": 0.1231903132403264,
+    "gourmand": 0.33693077125559356,
+    "white": 0.16109502500658068,
+    "amber": 0.028954988154777574,
+    "wood": 0.0608054751250329
+   },
+   "moods": [
+    "rendezvous",
+    "unhurried",
+    "afterdark"
+   ],
+   "seasons": [
+    "Spring",
+    "Autumn",
+    "Winter"
+   ]
+  },
+  {
+   "notes": {
+    "top": [
+     "pomegranate",
+     "persimmon",
+     "green leaves"
+    ],
+    "heart": [
+     "black orchid",
+     "lotus"
+    ],
+    "base": [
+     "amber",
+     "mahogany",
+     "musk",
+     "cream"
+    ]
+   },
+   "concentration": "EDP",
+   "accords": {
+    "fruity": 0.1822079314040729,
+    "green": 0.10932475884244375,
+    "white": 0.05787781350482316,
+    "amber": 0.16077170418006434,
+    "aquatic": 0.12861736334405147,
+    "floral": 0.04287245444801716,
+    "wood": 0.08252947481243303,
+    "musk": 0.11789924973204718,
+    "gourmand": 0.11789924973204718
+   },
+   "moods": [
+    "unhurried",
+    "rendezvous",
+    "daylight"
+   ],
+   "seasons": [
+    "Spring"
+   ]
+  },
+  {
+   "notes": {
+    "top": [
+     "litchi",
+     "rhubarb",
+     "bergamot",
+     "nutmeg"
+    ],
+    "heart": [
+     "rose",
+     "peony",
+     "vanilla"
+    ],
+    "base": [
+     "cashmere wood",
+     "cedar",
+     "vetiver",
+     "incense"
+    ]
+   },
+   "concentration": "EDP",
+   "accords": {
+    "fruity": 0.16175071360608945,
+    "citrus": 0.12131303520456707,
+    "spice": 0.08087535680304472,
+    "floral": 0.19029495718363465,
+    "gourmand": 0.04757373929590866,
+    "amber": 0.120837297811608,
+    "musk": 0.03139866793529972,
+    "wood": 0.18315889628924834,
+    "smoke": 0.06279733587059944
+   },
+   "moods": [
+    "rendezvous",
+    "afterdark",
+    "unhurried",
+    "daylight"
+   ],
+   "seasons": [
+    "Spring",
+    "Autumn",
+    "Winter"
+   ]
+  },
+  {
+   "notes": {
+    "top": [
+     "orchid",
+     "heliotrope",
+     "tangerine"
+    ],
+    "heart": [
+     "gourmand notes",
+     "tropical fruits"
+    ],
+    "base": [
+     "vanilla",
+     "musk",
+     "sandalwood"
+    ]
+   },
+   "concentration": "EDP",
+   "accords": {
+    "white": 0.05814542690651129,
+    "amber": 0.11274385609323541,
+    "powdery": 0.10767671649353942,
+    "citrus": 0.16151507474030913,
+    "gourmand": 0.19635165948821895,
+    "fruity": 0.1266784899923993,
+    "musk": 0.13934633899163926,
+    "wood": 0.09754243729414748
+   },
+   "moods": [
+    "rendezvous",
+    "unhurried",
+    "afterdark"
+   ],
+   "seasons": [
+    "Spring",
+    "Autumn",
+    "Winter"
+   ]
+  },
+  {
+   "notes": {
+    "top": [
+     "strawberry",
+     "raspberry",
+     "blackberry",
+     "blackcurrant"
+    ],
+    "heart": [
+     "violet",
+     "jasmine"
+    ],
+    "base": [
+     "musk",
+     "cashmere wood",
+     "amber"
+    ]
+   },
+   "concentration": "EDP",
+   "accords": {
+    "fruity": 0.40308239478363955,
+    "powdery": 0.11855364552459988,
+    "white": 0.10669828097213989,
+    "musk": 0.16953171310017784,
+    "amber": 0.15649081209247184,
+    "wood": 0.04564315352697095
+   },
+   "moods": [
+    "rendezvous",
+    "unhurried"
+   ],
+   "seasons": [
+    "Spring",
+    "Autumn"
+   ]
+  },
+  {
+   "notes": {
+    "top": [
+     "lemon",
+     "pineapple",
+     "bergamot",
+     "mandarin",
+     "green notes"
+    ],
+    "heart": [
+     "lily of the valley",
+     "jasmine",
+     "violet",
+     "rose"
+    ],
+    "base": [
+     "musk",
+     "cedar",
+     "sandalwood",
+     "amber"
+    ]
+   },
+   "concentration": "EDT",
+   "accords": {
+    "citrus": 0.28683914510686165,
+    "fruity": 0.06374203224596926,
+    "green": 0.07649043869516312,
+    "floral": 0.14998125234345708,
+    "white": 0.06749156355455568,
+    "powdery": 0.07499062617172854,
+    "musk": 0.0824896887889014,
+    "wood": 0.11548556430446195,
+    "amber": 0.0824896887889014
+   },
+   "moods": [
+    "daylight",
+    "polished",
+    "unhurried",
+    "crisp"
+   ],
+   "seasons": [
+    "Spring",
+    "Summer"
+   ]
+  },
+  {
+   "notes": {
+    "top": [
+     "saffron",
+     "jasmine"
+    ],
+    "heart": [
+     "amberwood",
+     "ambergris"
+    ],
+    "base": [
+     "fir resin",
+     "cedar"
+    ]
+   },
+   "concentration": "EDP",
+   "accords": {
+    "spice": 0.167487684729064,
+    "white": 0.1507389162561576,
+    "musk": 0.11822660098522164,
+    "amber": 0.07881773399014777,
+    "wood": 0.3806896551724137,
+    "green": 0.10403940886699506
+   },
+   "moods": [
+    "blacktie",
+    "afterdark",
+    "polished",
+    "rendezvous"
+   ],
+   "seasons": [
+    "Autumn",
+    "Winter"
+   ]
+  },
+  {
+   "notes": {
+    "top": [
+     "cardamom",
+     "violet"
+    ],
+    "heart": [
+     "iris",
+     "papyrus"
+    ],
+    "base": [
+     "sandalwood",
+     "cedar",
+     "leather",
+     "ambroxan"
+    ]
+   },
+   "concentration": "EDP",
+   "accords": {
+    "aromatic": 0.0616500453309157,
+    "spice": 0.06605361999740968,
+    "powdery": 0.23960626861805473,
+    "green": 0.1554202823468463,
+    "wood": 0.2692656391659112,
+    "smoke": 0.13676984846522475,
+    "musk": 0.042740577645382735,
+    "amber": 0.02849371843025516
+   },
+   "moods": [
+    "blacktie",
+    "polished"
+   ],
+   "seasons": [
+    "Spring",
+    "Autumn"
+   ]
+  },
+  {
+   "notes": {
+    "top": [
+     "pear",
+     "apple"
+    ],
+    "heart": [
+     "ambrette",
+     "jasmine",
+     "moss"
+    ],
+    "base": [
+     "ambroxan",
+     "musk"
+    ]
+   },
+   "concentration": "EDP",
+   "accords": {
+    "fruity": 0.26013771996939555,
+    "musk": 0.37184391736801836,
+    "white": 0.13771996939556236,
+    "green": 0.07345065034429991,
+    "wood": 0.12318286151491965,
+    "amber": 0.03366488140780414
+   },
+   "moods": [
+    "unhurried",
+    "rendezvous",
+    "polished",
+    "daylight"
+   ],
+   "seasons": [
+    "Spring"
+   ]
+  },
+  {
+   "notes": {
+    "top": [
+     "rosewood",
+     "cardamom",
+     "sichuan pepper"
+    ],
+    "heart": [
+     "oud",
+     "sandalwood",
+     "vetiver"
+    ],
+    "base": [
+     "tonka bean",
+     "vanilla",
+     "amber"
+    ]
+   },
+   "concentration": "EDP",
+   "accords": {
+    "wood": 0.25516911676825627,
+    "aromatic": 0.11378032747699296,
+    "spice": 0.1219074937253496,
+    "smoke": 0.11473646468268198,
+    "gourmand": 0.13146886578223976,
+    "amber": 0.2629377315644795
+   },
+   "moods": [
+    "afterdark",
+    "fireside",
+    "rendezvous",
+    "blacktie"
+   ],
+   "seasons": [
+    "Autumn",
+    "Winter"
+   ]
+  },
+  {
+   "notes": {
+    "top": [
+     "tobacco",
+     "spices"
+    ],
+    "heart": [
+     "vanilla",
+     "cocoa",
+     "tonka bean",
+     "tobacco blossom"
+    ],
+    "base": [
+     "dried fruits",
+     "woods"
+    ]
+   },
+   "concentration": "EDP",
+   "accords": {
+    "amber": 0.16785101690762064,
+    "boozy": 0.2538593481989708,
+    "spice": 0.10414114187699092,
+    "gourmand": 0.2989463366821857,
+    "fruity": 0.08086253369272237,
+    "wood": 0.09433962264150943
+   },
+   "moods": [
+    "fireside",
+    "afterdark",
+    "rendezvous"
+   ],
+   "seasons": [
+    "Autumn",
+    "Winter"
+   ]
+  },
+  {
+   "notes": {
+    "top": [
+     "black cherry",
+     "liqueur",
+     "bitter almond"
+    ],
+    "heart": [
+     "rose",
+     "jasmine"
+    ],
+    "base": [
+     "tonka bean",
+     "vanilla",
+     "peru balsam",
+     "sandalwood"
+    ]
+   },
+   "concentration": "EDP",
+   "accords": {
+    "fruity": 0.05778382053025154,
+    "gourmand": 0.31214593247224115,
+    "boozy": 0.12134602311352823,
+    "powdery": 0.01926127351008385,
+    "floral": 0.11330160888284616,
+    "white": 0.10197144799456154,
+    "amber": 0.18694765465669616,
+    "wood": 0.08724223883979154
+   },
+   "moods": [
+    "rendezvous",
+    "afterdark",
+    "fireside"
+   ],
+   "seasons": [
+    "Autumn",
+    "Winter"
+   ]
+  },
+  {
+   "notes": {
+    "top": [
+     "bergamot",
+     "mandarin",
+     "lemon",
+     "lavender"
+    ],
+    "heart": [
+     "neroli",
+     "orange blossom",
+     "jasmine"
+    ],
+    "base": [
+     "amber",
+     "ambrette",
+     "angelica"
+    ]
+   },
+   "concentration": "EDP",
+   "accords": {
+    "citrus": 0.39991536182818455,
+    "aromatic": 0.23106220905628444,
+    "white": 0.1828184511214558,
+    "amber": 0.09310198899703769,
+    "musk": 0.09310198899703769
+   },
+   "moods": [
+    "daylight",
+    "crisp",
+    "polished",
+    "vigor"
+   ],
+   "seasons": [
+    "Spring",
+    "Summer"
+   ]
+  },
+  {
+   "notes": {
+    "top": [
+     "black truffle",
+     "ylang-ylang",
+     "blackcurrant",
+     "bergamot"
+    ],
+    "heart": [
+     "black orchid",
+     "lotus",
+     "fruits"
+    ],
+    "base": [
+     "patchouli",
+     "chocolate",
+     "incense",
+     "vanilla",
+     "sandalwood"
+    ]
+   },
+   "concentration": "EDP",
+   "accords": {
+    "wood": 0.11828997781810846,
+    "smoke": 0.11905626134301267,
+    "white": 0.10526315789473684,
+    "fruity": 0.1492236337971365,
+    "citrus": 0.10284331518451298,
+    "amber": 0.14317402702157692,
+    "aquatic": 0.09679370840895339,
+    "floral": 0.03226456946965114,
+    "gourmand": 0.13309134906231093
+   },
+   "moods": [
+    "afterdark",
+    "rendezvous"
+   ],
+   "seasons": [
+    "Autumn",
+    "Winter"
+   ]
+  },
+  {
+   "notes": {
+    "top": [
+     "clove",
+     "pink pepper",
+     "orange blossom"
+    ],
+    "heart": [
+     "chestnut",
+     "guaiac wood",
+     "juniper"
+    ],
+    "base": [
+     "vanilla",
+     "peru balsam",
+     "cashmere wood"
+    ]
+   },
+   "concentration": "EDT",
+   "accords": {
+    "spice": 0.15129602847925241,
+    "aromatic": 0.20869952163755703,
+    "citrus": 0.04255200800978975,
+    "white": 0.05957281121370565,
+    "gourmand": 0.23361886750472804,
+    "wood": 0.12070308154410948,
+    "amber": 0.1468461452886862,
+    "musk": 0.03671153632217155
+   },
+   "moods": [
+    "afterdark",
+    "rendezvous",
+    "fireside"
+   ],
+   "seasons": [
+    "Autumn",
+    "Winter"
+   ]
+  },
+  {
+   "notes": {
+    "top": [
+     "pink pepper",
+     "lemon",
+     "neroli"
+    ],
+    "heart": [
+     "rum",
+     "vetiver",
+     "clary sage"
+    ],
+    "base": [
+     "tobacco",
+     "vanilla",
+     "styrax"
+    ]
+   },
+   "concentration": "EDT",
+   "accords": {
+    "aromatic": 0.1822952094062773,
+    "spice": 0.04955786609658925,
+    "citrus": 0.16106306481391505,
+    "white": 0.05203575940141871,
+    "gourmand": 0.06316198620153532,
+    "boozy": 0.24215333786804003,
+    "wood": 0.06802060052473034,
+    "amber": 0.18171217568749393
+   },
+   "moods": [
+    "afterdark",
+    "fireside",
+    "rendezvous",
+    "blacktie"
+   ],
+   "seasons": [
+    "Autumn",
+    "Winter"
+   ]
+  },
+  {
+   "notes": {
+    "top": [
+     "aldehydes",
+     "pear",
+     "lily of the valley"
+    ],
+    "heart": [
+     "iris",
+     "rose",
+     "orange blossom"
+    ],
+    "base": [
+     "white musk",
+     "ambrette",
+     "patchouli"
+    ]
+   },
+   "concentration": "EDT",
+   "accords": {
+    "powdery": 0.2130722718111143,
+    "fruity": 0.09789807083213359,
+    "floral": 0.2130722718111143,
+    "citrus": 0.05182839044054131,
+    "white": 0.07255974661675783,
+    "musk": 0.25338324215375757,
+    "amber": 0.031672905269219696,
+    "wood": 0.06651310106536135
+   },
+   "moods": [
+    "polished",
+    "unhurried",
+    "daylight",
+    "rendezvous"
+   ],
+   "seasons": [
+    "Spring"
+   ]
+  },
+  {
+   "notes": {
+    "top": [
+     "ambrette"
+    ],
+    "heart": [
+     "sea salt"
+    ],
+    "base": [
+     "sage"
+    ]
+   },
+   "concentration": "Cologne",
+   "accords": {
+    "musk": 0.19362186788154895,
+    "aquatic": 0.4555808656036446,
+    "aromatic": 0.35079726651480636
+   },
+   "moods": [
+    "vigor",
+    "crisp",
+    "daylight"
+   ],
+   "seasons": [
+    "Summer"
+   ]
+  },
+  {
+   "notes": {
+    "top": [
+     "pear",
+     "melon"
+    ],
+    "heart": [
+     "freesia",
+     "rose"
+    ],
+    "base": [
+     "musk",
+     "patchouli",
+     "rhubarb",
+     "amber"
+    ]
+   },
+   "concentration": "Cologne",
+   "accords": {
+    "fruity": 0.27384155455904335,
+    "aquatic": 0.12197309417040358,
+    "floral": 0.23916292974588937,
+    "musk": 0.13153961136023917,
+    "amber": 0.16442451420029894,
+    "wood": 0.06905829596412556
+   },
+   "moods": [
+    "unhurried",
+    "daylight"
+   ],
+   "seasons": [
+    "Spring"
+   ]
+  },
+  {
+   "notes": {
+    "top": [
+     "juniper",
+     "lemon",
+     "pepper",
+     "bergamot"
+    ],
+    "heart": [
+     "pine needle",
+     "incense",
+     "iris"
+    ],
+    "base": [
+     "vanilla",
+     "sandalwood",
+     "amber"
+    ]
+   },
+   "concentration": "EDP",
+   "accords": {
+    "aromatic": 0.1557591623036649,
+    "citrus": 0.23840688107703814,
+    "spice": 0.047681376215407634,
+    "green": 0.04487658937920718,
+    "wood": 0.1112565445026178,
+    "amber": 0.2010097232610322,
+    "smoke": 0.05609573672400898,
+    "powdery": 0.09349289454001496,
+    "gourmand": 0.051421091997008235
+   },
+   "moods": [
+    "blacktie"
+   ],
+   "seasons": [
+    "Spring",
+    "Autumn",
+    "Winter"
+   ]
+  },
+  {
+   "notes": {
+    "top": [
+     "fig leaf",
+     "fig"
+    ],
+    "heart": [
+     "green notes",
+     "coconut"
+    ],
+    "base": [
+     "fig tree",
+     "cedar",
+     "woods"
+    ]
+   },
+   "concentration": "EDT",
+   "accords": {
+    "green": 0.5773342836778331,
+    "fruity": 0.11760513186029935,
+    "gourmand": 0.08553100498930861,
+    "wood": 0.2195295794725588
+   },
+   "moods": [
+    "crisp",
+    "daylight",
+    "unhurried",
+    "polished"
+   ],
+   "seasons": [
+    "Spring",
+    "Summer"
+   ]
+  },
+  {
+   "notes": {
+    "top": [
+     "cinnamon",
+     "nutmeg",
+     "bergamot"
+    ],
+    "heart": [
+     "dates",
+     "praline",
+     "tuberose"
+    ],
+    "base": [
+     "vanilla",
+     "tonka bean",
+     "amberwood",
+     "myrrh",
+     "benzoin"
+    ]
+   },
+   "concentration": "EDP",
+   "accords": {
+    "spice": 0.15017667844522964,
+    "citrus": 0.11263250883392223,
+    "fruity": 0.05300353356890458,
+    "gourmand": 0.26943462897526493,
+    "white": 0.07950530035335687,
+    "amber": 0.21378091872791516,
+    "musk": 0.029151943462897522,
+    "wood": 0.03401060070671377,
+    "smoke": 0.058303886925795044
+   },
+   "moods": [
+    "afterdark",
+    "rendezvous",
+    "fireside"
+   ],
+   "seasons": [
+    "Autumn",
+    "Winter"
+   ]
+  },
+  {
+   "notes": {
+    "top": [
+     "cognac"
+    ],
+    "heart": [
+     "cinnamon",
+     "tonka bean",
+     "oak"
+    ],
+    "base": [
+     "praline",
+     "vanilla",
+     "sandalwood"
+    ]
+   },
+   "concentration": "EDP",
+   "accords": {
+    "gourmand": 0.32742455317902147,
+    "boozy": 0.15690008789920892,
+    "spice": 0.14649868151186643,
+    "amber": 0.15382361558745974,
+    "wood": 0.21535306182244363
+   },
+   "moods": [
+    "fireside",
+    "afterdark",
+    "rendezvous"
+   ],
+   "seasons": [
+    "Autumn",
+    "Winter"
+   ]
+  },
+  {
+   "notes": {
+    "top": [
+     "green mango",
+     "tomato leaf",
+     "grapefruit"
+    ],
+    "heart": [
+     "lotus",
+     "bulrush",
+     "orange",
+     "hyacinth"
+    ],
+    "base": [
+     "sycamore",
+     "incense",
+     "musk"
+    ]
+   },
+   "concentration": "EDT",
+   "accords": {
+    "green": 0.23514211886304906,
+    "fruity": 0.036606373815676135,
+    "citrus": 0.23901808785529713,
+    "aquatic": 0.10335917312661497,
+    "floral": 0.1205857019810508,
+    "wood": 0.06632213608957795,
+    "amber": 0.047372954349698536,
+    "smoke": 0.05684754521963824,
+    "musk": 0.09474590869939707
+   },
+   "moods": [
+    "daylight",
+    "crisp",
+    "vigor",
+    "unhurried"
+   ],
+   "seasons": [
+    "Spring",
+    "Summer"
+   ]
+  },
+  {
+   "notes": {
+    "top": [],
+    "heart": [],
+    "base": [
+     "iso e super"
+    ]
+   },
+   "concentration": "EDT",
+   "accords": {
+    "musk": 1
+   },
+   "moods": [
+    "unhurried",
+    "polished",
+    "rendezvous"
+   ],
+   "seasons": [
+    "Spring"
+   ]
+  }
+ ],
+ "dupes": [
+  {
+   "house": "Armaf",
+   "name": "Club de Nuit Intense Man",
+   "of": "Creed Aventus",
+   "dupes": []
+  },
+  {
+   "house": "Creed",
+   "name": "Aventus",
+   "of": null,
+   "dupes": [
+    "Armaf Club de Nuit Intense Man",
+    "Armaf Club de Nuit Intense Man Limited Edition Parfum",
+    "Al Haramain L'Aventure",
+    "Afnan Supremacy Silver",
+    "Maison Alhambra La Vie Est Adventure"
+   ]
+  },
+  {
+   "house": "Armaf",
+   "name": "Club de Nuit Intense Man Limited Edition Parfum",
+   "of": "Creed Aventus",
+   "dupes": []
+  },
+  {
+   "house": "Creed",
+   "name": "Aventus",
+   "of": null,
+   "dupes": [
+    "Armaf Club de Nuit Intense Man",
+    "Armaf Club de Nuit Intense Man Limited Edition Parfum",
+    "Al Haramain L'Aventure",
+    "Afnan Supremacy Silver",
+    "Maison Alhambra La Vie Est Adventure"
+   ]
+  },
+  {
+   "house": "Al Haramain",
+   "name": "L'Aventure",
+   "of": "Creed Aventus",
+   "dupes": []
+  },
+  {
+   "house": "Creed",
+   "name": "Aventus",
+   "of": null,
+   "dupes": [
+    "Armaf Club de Nuit Intense Man",
+    "Armaf Club de Nuit Intense Man Limited Edition Parfum",
+    "Al Haramain L'Aventure",
+    "Afnan Supremacy Silver",
+    "Maison Alhambra La Vie Est Adventure"
+   ]
+  },
+  {
+   "house": "Afnan",
+   "name": "Supremacy Silver",
+   "of": "Creed Aventus",
+   "dupes": []
+  },
+  {
+   "house": "Creed",
+   "name": "Aventus",
+   "of": null,
+   "dupes": [
+    "Armaf Club de Nuit Intense Man",
+    "Armaf Club de Nuit Intense Man Limited Edition Parfum",
+    "Al Haramain L'Aventure",
+    "Afnan Supremacy Silver",
+    "Maison Alhambra La Vie Est Adventure"
+   ]
+  },
+  {
+   "house": "Maison Alhambra",
+   "name": "La Vie Est Adventure",
+   "of": "Creed Aventus",
+   "dupes": []
+  },
+  {
+   "house": "Creed",
+   "name": "Aventus",
+   "of": null,
+   "dupes": [
+    "Armaf Club de Nuit Intense Man",
+    "Armaf Club de Nuit Intense Man Limited Edition Parfum",
+    "Al Haramain L'Aventure",
+    "Afnan Supremacy Silver",
+    "Maison Alhambra La Vie Est Adventure"
+   ]
+  },
+  {
+   "house": "Armaf",
+   "name": "Club de Nuit Sillage",
+   "of": "Creed Silver Mountain Water",
+   "dupes": []
+  },
+  {
+   "house": "Creed",
+   "name": "Silver Mountain Water",
+   "of": null,
+   "dupes": [
+    "Armaf Club de Nuit Sillage"
+   ]
+  },
+  {
+   "house": "Armaf",
+   "name": "Club de Nuit Milestone",
+   "of": "Creed Millésime Impérial",
+   "dupes": []
+  },
+  {
+   "house": "Creed",
+   "name": "Millésime Impérial",
+   "of": null,
+   "dupes": [
+    "Armaf Club de Nuit Milestone"
+   ]
+  },
+  {
+   "house": "Al Haramain",
+   "name": "L'Aventure Femme",
+   "of": "Creed Aventus for Her",
+   "dupes": []
+  },
+  {
+   "house": "Creed",
+   "name": "Aventus for Her",
+   "of": null,
+   "dupes": [
+    "Al Haramain L'Aventure Femme"
+   ]
+  },
+  {
+   "house": "Dossier",
+   "name": "Green Verbena",
+   "of": "Creed Green Irish Tweed",
+   "dupes": []
+  },
+  {
+   "house": "Creed",
+   "name": "Green Irish Tweed",
+   "of": null,
+   "dupes": [
+    "Dossier Green Verbena"
+   ]
+  },
+  {
+   "house": "Armaf",
+   "name": "Club de Nuit Woman",
+   "of": "Chanel Coco Mademoiselle",
+   "dupes": []
+  },
+  {
+   "house": "Chanel",
+   "name": "Coco Mademoiselle",
+   "of": null,
+   "dupes": [
+    "Armaf Club de Nuit Woman"
+   ]
+  },
+  {
+   "house": "Armaf",
+   "name": "Club de Nuit",
+   "of": "Chanel Coco Mademoiselle",
+   "dupes": []
+  },
+  {
+   "house": "Chanel",
+   "name": "Coco Mademoiselle",
+   "of": null,
+   "dupes": [
+    "Armaf Club de Nuit Woman"
+   ]
+  },
+  {
+   "house": "Armaf",
+   "name": "Club de Nuit Blue Iconic",
+   "of": "Bleu de Chanel",
+   "dupes": []
+  },
+  {
+   "house": "Chanel",
+   "name": "Bleu de Chanel",
+   "of": null,
+   "dupes": [
+    "Armaf Club de Nuit Blue Iconic",
+    "Armaf Club de Nuit Iconic"
+   ]
+  },
+  {
+   "house": "Armaf",
+   "name": "Club de Nuit Iconic",
+   "of": "Bleu de Chanel",
+   "dupes": []
+  },
+  {
+   "house": "Chanel",
+   "name": "Bleu de Chanel",
+   "of": null,
+   "dupes": [
+    "Armaf Club de Nuit Blue Iconic",
+    "Armaf Club de Nuit Iconic"
+   ]
+  },
+  {
+   "house": "Armaf",
+   "name": "Ventana",
+   "of": "Dior Sauvage",
+   "dupes": []
+  },
+  {
+   "house": "Dior",
+   "name": "Sauvage",
+   "of": null,
+   "dupes": [
+    "Armaf Ventana",
+    "Maison Alhambra Salvo",
+    "Fragrance World Suave",
+    "Afnan Modest Une Pour Homme",
+    "Armaf Hunter Intense"
+   ]
+  },
+  {
+   "house": "Maison Alhambra",
+   "name": "Salvo",
+   "of": "Dior Sauvage",
+   "dupes": []
+  },
+  {
+   "house": "Dior",
+   "name": "Sauvage",
+   "of": null,
+   "dupes": [
+    "Armaf Ventana",
+    "Maison Alhambra Salvo",
+    "Fragrance World Suave",
+    "Afnan Modest Une Pour Homme",
+    "Armaf Hunter Intense"
+   ]
+  },
+  {
+   "house": "Fragrance World",
+   "name": "Suave",
+   "of": "Dior Sauvage",
+   "dupes": []
+  },
+  {
+   "house": "Dior",
+   "name": "Sauvage",
+   "of": null,
+   "dupes": [
+    "Armaf Ventana",
+    "Maison Alhambra Salvo",
+    "Fragrance World Suave",
+    "Afnan Modest Une Pour Homme",
+    "Armaf Hunter Intense"
+   ]
+  },
+  {
+   "house": "Afnan",
+   "name": "Modest Une Pour Homme",
+   "of": "Dior Sauvage",
+   "dupes": []
+  },
+  {
+   "house": "Dior",
+   "name": "Sauvage",
+   "of": null,
+   "dupes": [
+    "Armaf Ventana",
+    "Maison Alhambra Salvo",
+    "Fragrance World Suave",
+    "Afnan Modest Une Pour Homme",
+    "Armaf Hunter Intense"
+   ]
+  },
+  {
+   "house": "Armaf",
+   "name": "Hunter Intense",
+   "of": "Dior Sauvage",
+   "dupes": []
+  },
+  {
+   "house": "Dior",
+   "name": "Sauvage",
+   "of": null,
+   "dupes": [
+    "Armaf Ventana",
+    "Maison Alhambra Salvo",
+    "Fragrance World Suave",
+    "Afnan Modest Une Pour Homme",
+    "Armaf Hunter Intense"
+   ]
+  },
+  {
+   "house": "Lattafa",
+   "name": "Asad",
+   "of": "Dior Sauvage Elixir",
+   "dupes": []
+  },
+  {
+   "house": "Dior",
+   "name": "Sauvage Elixir",
+   "of": null,
+   "dupes": [
+    "Lattafa Asad",
+    "Maison Alhambra Salvo Elixir"
+   ]
+  },
+  {
+   "house": "Maison Alhambra",
+   "name": "Salvo Elixir",
+   "of": "Dior Sauvage Elixir",
+   "dupes": []
+  },
+  {
+   "house": "Dior",
+   "name": "Sauvage Elixir",
+   "of": null,
+   "dupes": [
+    "Lattafa Asad",
+    "Maison Alhambra Salvo Elixir"
+   ]
+  },
+  {
+   "house": "Lattafa",
+   "name": "His Confession",
+   "of": "Dior Homme Intense",
+   "dupes": []
+  },
+  {
+   "house": "Dior",
+   "name": "Dior Homme Intense",
+   "of": null,
+   "dupes": [
+    "Lattafa His Confession",
+    "Fragrance World Parfum D'Hommes Intense",
+    "Maison Alhambra Dark Door Intense"
+   ]
+  },
+  {
+   "house": "Fragrance World",
+   "name": "Parfum D'Hommes Intense",
+   "of": "Dior Homme Intense",
+   "dupes": []
+  },
+  {
+   "house": "Dior",
+   "name": "Dior Homme Intense",
+   "of": null,
+   "dupes": [
+    "Lattafa His Confession",
+    "Fragrance World Parfum D'Hommes Intense",
+    "Maison Alhambra Dark Door Intense"
+   ]
+  },
+  {
+   "house": "Maison Alhambra",
+   "name": "Dark Door Intense",
+   "of": "Dior Homme Intense",
+   "dupes": []
+  },
+  {
+   "house": "Dior",
+   "name": "Dior Homme Intense",
+   "of": null,
+   "dupes": [
+    "Lattafa His Confession",
+    "Fragrance World Parfum D'Hommes Intense",
+    "Maison Alhambra Dark Door Intense"
+   ]
+  },
+  {
+   "house": "Maison Alhambra",
+   "name": "Grise",
+   "of": "Gris Dior",
+   "dupes": []
+  },
+  {
+   "house": "Dior",
+   "name": "Gris Dior",
+   "of": null,
+   "dupes": [
+    "Maison Alhambra Grise"
+   ]
+  },
+  {
+   "house": "Afnan",
+   "name": "9 PM",
+   "of": "Jean Paul Gaultier Ultra Male",
+   "dupes": []
+  },
+  {
+   "house": "Jean Paul Gaultier",
+   "name": "Ultra Male",
+   "of": null,
+   "dupes": [
+    "Afnan 9 PM"
+   ]
+  },
+  {
+   "house": "Afnan",
+   "name": "9 AM Pour Femme",
+   "of": "Giorgio Armani My Way",
+   "dupes": []
+  },
+  {
+   "house": "Giorgio Armani",
+   "name": "My Way",
+   "of": null,
+   "dupes": [
+    "Afnan 9 AM Pour Femme"
+   ]
+  },
+  {
+   "house": "Maison Alhambra",
+   "name": "Jorge Di Profumo",
+   "of": "Giorgio Armani Acqua di Giò Profumo",
+   "dupes": []
+  },
+  {
+   "house": "Giorgio Armani",
+   "name": "Acqua di Giò Profumo",
+   "of": null,
+   "dupes": [
+    "Maison Alhambra Jorge Di Profumo"
+   ]
+  },
+  {
+   "house": "Rasasi",
+   "name": "Hawas",
+   "of": "Rabanne Invictus Aqua",
+   "dupes": []
+  },
+  {
+   "house": "Rabanne",
+   "name": "Invictus Aqua",
+   "of": null,
+   "dupes": [
+    "Rasasi Hawas for Him"
+   ]
+  },
+  {
+   "house": "Rasasi",
+   "name": "Hawas for Him",
+   "of": "Rabanne Invictus Aqua",
+   "dupes": []
+  },
+  {
+   "house": "Rabanne",
+   "name": "Invictus Aqua",
+   "of": null,
+   "dupes": [
+    "Rasasi Hawas for Him"
+   ]
+  },
+  {
+   "house": "Lattafa",
+   "name": "Fakhar Black",
+   "of": "Yves Saint Laurent Y Eau de Parfum",
+   "dupes": []
+  },
+  {
+   "house": "Yves Saint Laurent",
+   "name": "Y Eau de Parfum",
+   "of": null,
+   "dupes": [
+    "Lattafa Fakhar Black",
+    "Maison Alhambra Yeah! Man"
+   ]
+  },
+  {
+   "house": "Lattafa",
+   "name": "Fakhar",
+   "of": "Yves Saint Laurent Y Eau de Parfum",
+   "dupes": []
+  },
+  {
+   "house": "Yves Saint Laurent",
+   "name": "Y Eau de Parfum",
+   "of": null,
+   "dupes": [
+    "Lattafa Fakhar Black",
+    "Maison Alhambra Yeah! Man"
+   ]
+  },
+  {
+   "house": "Lattafa",
+   "name": "Fakhar for Men",
+   "of": "Yves Saint Laurent Y Eau de Parfum",
+   "dupes": []
+  },
+  {
+   "house": "Yves Saint Laurent",
+   "name": "Y Eau de Parfum",
+   "of": null,
+   "dupes": [
+    "Lattafa Fakhar Black",
+    "Maison Alhambra Yeah! Man"
+   ]
+  },
+  {
+   "house": "Maison Alhambra",
+   "name": "Yeah",
+   "of": "Yves Saint Laurent Y Eau de Parfum",
+   "dupes": []
+  },
+  {
+   "house": "Yves Saint Laurent",
+   "name": "Y Eau de Parfum",
+   "of": null,
+   "dupes": [
+    "Lattafa Fakhar Black",
+    "Maison Alhambra Yeah! Man"
+   ]
+  },
+  {
+   "house": "Maison Alhambra",
+   "name": "Yeah! Man",
+   "of": "Yves Saint Laurent Y Eau de Parfum",
+   "dupes": []
+  },
+  {
+   "house": "Yves Saint Laurent",
+   "name": "Y Eau de Parfum",
+   "of": null,
+   "dupes": [
+    "Lattafa Fakhar Black",
+    "Maison Alhambra Yeah! Man"
+   ]
+  },
+  {
+   "house": "Maison Alhambra",
+   "name": "Libbra",
+   "of": "Yves Saint Laurent Libre",
+   "dupes": []
+  },
+  {
+   "house": "Yves Saint Laurent",
+   "name": "Libre",
+   "of": null,
+   "dupes": [
+    "Maison Alhambra Libbra",
+    "Maison Alhambra Léonie"
+   ]
+  },
+  {
+   "house": "Maison Alhambra",
+   "name": "Léonie",
+   "of": "Yves Saint Laurent Libre",
+   "dupes": []
+  },
+  {
+   "house": "Yves Saint Laurent",
+   "name": "Libre",
+   "of": null,
+   "dupes": [
+    "Maison Alhambra Libbra",
+    "Maison Alhambra Léonie"
+   ]
+  },
+  {
+   "house": "Dossier",
+   "name": "Ambery Vanilla",
+   "of": "Yves Saint Laurent Black Opium",
+   "dupes": []
+  },
+  {
+   "house": "Yves Saint Laurent",
+   "name": "Black Opium",
+   "of": null,
+   "dupes": [
+    "Dossier Ambery Vanilla",
+    "La Rive Touch of Woman"
+   ]
+  },
+  {
+   "house": "La Rive",
+   "name": "Touch of Woman",
+   "of": "Yves Saint Laurent Black Opium",
+   "dupes": []
+  },
+  {
+   "house": "Yves Saint Laurent",
+   "name": "Black Opium",
+   "of": null,
+   "dupes": [
+    "Dossier Ambery Vanilla",
+    "La Rive Touch of Woman"
+   ]
+  },
+  {
+   "house": "Maison Alhambra",
+   "name": "Versencia Oro",
+   "of": "Versace Eros",
+   "dupes": []
+  },
+  {
+   "house": "Versace",
+   "name": "Eros",
+   "of": null,
+   "dupes": [
+    "Maison Alhambra Versencia Oro",
+    "Dossier Ambery Mint"
+   ]
+  },
+  {
+   "house": "Dossier",
+   "name": "Ambery Mint",
+   "of": "Versace Eros",
+   "dupes": []
+  },
+  {
+   "house": "Versace",
+   "name": "Eros",
+   "of": null,
+   "dupes": [
+    "Maison Alhambra Versencia Oro",
+    "Dossier Ambery Mint"
+   ]
+  },
+  {
+   "house": "Maison Alhambra",
+   "name": "Victoria Flower",
+   "of": "Viktor&Rolf Flowerbomb",
+   "dupes": []
+  },
+  {
+   "house": "Viktor&Rolf",
+   "name": "Flowerbomb",
+   "of": null,
+   "dupes": [
+    "Maison Alhambra Victoria Flower"
+   ]
+  },
+  {
+   "house": "Al Haramain",
+   "name": "Rawaa",
+   "of": "Carolina Herrera Good Girl",
+   "dupes": []
+  },
+  {
+   "house": "Carolina Herrera",
+   "name": "Good Girl",
+   "of": null,
+   "dupes": [
+    "Al Haramain Rawaa",
+    "Lattafa Qimmah for Women"
+   ]
+  },
+  {
+   "house": "Lattafa",
+   "name": "Qimmah for Women",
+   "of": "Carolina Herrera Good Girl",
+   "dupes": []
+  },
+  {
+   "house": "Carolina Herrera",
+   "name": "Good Girl",
+   "of": null,
+   "dupes": [
+    "Al Haramain Rawaa",
+    "Lattafa Qimmah for Women"
+   ]
+  },
+  {
+   "house": "Maison Alhambra",
+   "name": "Athena",
+   "of": "Burberry Goddess",
+   "dupes": []
+  },
+  {
+   "house": "Burberry",
+   "name": "Goddess",
+   "of": null,
+   "dupes": [
+    "Maison Alhambra Athena"
+   ]
+  },
+  {
+   "house": "Maison Alhambra",
+   "name": "Narissa For Her",
+   "of": "Narciso Rodriguez For Her",
+   "dupes": []
+  },
+  {
+   "house": "Narciso Rodriguez",
+   "name": "For Her",
+   "of": null,
+   "dupes": [
+    "Maison Alhambra Narissa For Her"
+   ]
+  },
+  {
+   "house": "Lattafa",
+   "name": "Khamrah",
+   "of": "Kilian Angels' Share",
+   "dupes": []
+  },
+  {
+   "house": "By Kilian",
+   "name": "Angels' Share",
+   "of": null,
+   "dupes": [
+    "Lattafa Khamrah",
+    "Maison Alhambra Kismet Magic"
+   ]
+  },
+  {
+   "house": "Maison Alhambra",
+   "name": "Kismet Magic",
+   "of": "Kilian Angels' Share",
+   "dupes": []
+  },
+  {
+   "house": "By Kilian",
+   "name": "Angels' Share",
+   "of": null,
+   "dupes": [
+    "Lattafa Khamrah",
+    "Maison Alhambra Kismet Magic"
+   ]
+  },
+  {
+   "house": "Lattafa",
+   "name": "Bade'e Al Oud Oud for Glory",
+   "of": "Initio Oud for Greatness",
+   "dupes": []
+  },
+  {
+   "house": "Initio",
+   "name": "Oud for Greatness",
+   "of": null,
+   "dupes": [
+    "Lattafa Bade'e Al Oud Oud for Glory"
+   ]
+  },
+  {
+   "house": "Lattafa",
+   "name": "Oud for Glory",
+   "of": "Initio Oud for Greatness",
+   "dupes": []
+  },
+  {
+   "house": "Initio",
+   "name": "Oud for Greatness",
+   "of": null,
+   "dupes": [
+    "Lattafa Bade'e Al Oud Oud for Glory"
+   ]
+  },
+  {
+   "house": "French Avenue",
+   "name": "After Effect",
+   "of": "Initio Side Effect",
+   "dupes": []
+  },
+  {
+   "house": "Initio",
+   "name": "Side Effect",
+   "of": null,
+   "dupes": [
+    "French Avenue After Effect",
+    "Fragrance World Intro Aftermath",
+    "Maison Alhambra Infini Elixir"
+   ]
+  },
+  {
+   "house": "Fragrance World",
+   "name": "Intro Aftermath",
+   "of": "Initio Side Effect",
+   "dupes": []
+  },
+  {
+   "house": "Initio",
+   "name": "Side Effect",
+   "of": null,
+   "dupes": [
+    "French Avenue After Effect",
+    "Fragrance World Intro Aftermath",
+    "Maison Alhambra Infini Elixir"
+   ]
+  },
+  {
+   "house": "Maison Alhambra",
+   "name": "Infini Elixir",
+   "of": "Initio Side Effect",
+   "dupes": []
+  },
+  {
+   "house": "Initio",
+   "name": "Side Effect",
+   "of": null,
+   "dupes": [
+    "French Avenue After Effect",
+    "Fragrance World Intro Aftermath",
+    "Maison Alhambra Infini Elixir"
+   ]
+  },
+  {
+   "house": "Paris Corner",
+   "name": "Eshal Vanilla",
+   "of": "Kayali Vanilla 28",
+   "dupes": []
+  },
+  {
+   "house": "Kayali",
+   "name": "Vanilla 28",
+   "of": null,
+   "dupes": [
+    "Paris Corner Eshal Vanilla"
+   ]
+  },
+  {
+   "house": "Dossier",
+   "name": "Woody Sandalwood",
+   "of": "Le Labo Santal 33",
+   "dupes": []
+  },
+  {
+   "house": "Le Labo",
+   "name": "Santal 33",
+   "of": null,
+   "dupes": [
+    "Dossier Woody Sandalwood"
+   ]
+  },
+  {
+   "house": "French Avenue",
+   "name": "Essence de Blanc",
+   "of": "Louis Vuitton Imagination",
+   "dupes": []
+  },
+  {
+   "house": "Louis Vuitton",
+   "name": "Imagination",
+   "of": null,
+   "dupes": [
+    "French Avenue Essence de Blanc"
+   ]
+  },
+  {
+   "house": "Maison Alhambra",
+   "name": "Jean Lowe Immortal",
+   "of": "Louis Vuitton L'Immensité",
+   "dupes": []
+  },
+  {
+   "house": "Louis Vuitton",
+   "name": "L'Immensité",
+   "of": null,
+   "dupes": [
+    "Maison Alhambra Jean Lowe Immortal"
+   ]
+  },
+  {
+   "house": "Maison Alhambra",
+   "name": "Jean Lowe Ombre",
+   "of": "Louis Vuitton Ombre Nomade",
+   "dupes": []
+  },
+  {
+   "house": "Louis Vuitton",
+   "name": "Ombre Nomade",
+   "of": null,
+   "dupes": [
+    "Maison Alhambra Jean Lowe Ombre",
+    "Lattafa Al Qiam Gold"
+   ]
+  },
+  {
+   "house": "Maison Alhambra",
+   "name": "Jean Lowe Noir",
+   "of": "Louis Vuitton Ombre Nomade",
+   "dupes": []
+  },
+  {
+   "house": "Louis Vuitton",
+   "name": "Ombre Nomade",
+   "of": null,
+   "dupes": [
+    "Maison Alhambra Jean Lowe Ombre",
+    "Lattafa Al Qiam Gold"
+   ]
+  },
+  {
+   "house": "Lattafa",
+   "name": "Al Qiam Gold",
+   "of": "Louis Vuitton Ombre Nomade",
+   "dupes": []
+  },
+  {
+   "house": "Louis Vuitton",
+   "name": "Ombre Nomade",
+   "of": null,
+   "dupes": [
+    "Maison Alhambra Jean Lowe Ombre",
+    "Lattafa Al Qiam Gold"
+   ]
+  },
+  {
+   "house": "Maison Alhambra",
+   "name": "Baroque Rouge 540",
+   "of": "Maison Francis Kurkdjian Baccarat Rouge 540",
+   "dupes": []
+  },
+  {
+   "house": "Maison Francis Kurkdjian",
+   "name": "Baccarat Rouge 540",
+   "of": null,
+   "dupes": [
+    "Maison Alhambra Baroque Rouge 540",
+    "Lattafa Ana Abiyedh Rouge",
+    "Al Haramain Amber Oud Rouge Edition",
+    "Orientica Amber Rouge",
+    "Fragrance World Barakkat Rouge 540",
+    "Armaf Club de Nuit Untold",
+    "Dossier Ambery Saffron",
+    "Zara Red Temptation"
+   ]
+  },
+  {
+   "house": "Lattafa",
+   "name": "Ana Abiyedh Rouge",
+   "of": "Maison Francis Kurkdjian Baccarat Rouge 540",
+   "dupes": []
+  },
+  {
+   "house": "Maison Francis Kurkdjian",
+   "name": "Baccarat Rouge 540",
+   "of": null,
+   "dupes": [
+    "Maison Alhambra Baroque Rouge 540",
+    "Lattafa Ana Abiyedh Rouge",
+    "Al Haramain Amber Oud Rouge Edition",
+    "Orientica Amber Rouge",
+    "Fragrance World Barakkat Rouge 540",
+    "Armaf Club de Nuit Untold",
+    "Dossier Ambery Saffron",
+    "Zara Red Temptation"
+   ]
+  },
+  {
+   "house": "Al Haramain",
+   "name": "Amber Oud Rouge Edition",
+   "of": "Maison Francis Kurkdjian Baccarat Rouge 540",
+   "dupes": []
+  },
+  {
+   "house": "Maison Francis Kurkdjian",
+   "name": "Baccarat Rouge 540",
+   "of": null,
+   "dupes": [
+    "Maison Alhambra Baroque Rouge 540",
+    "Lattafa Ana Abiyedh Rouge",
+    "Al Haramain Amber Oud Rouge Edition",
+    "Orientica Amber Rouge",
+    "Fragrance World Barakkat Rouge 540",
+    "Armaf Club de Nuit Untold",
+    "Dossier Ambery Saffron",
+    "Zara Red Temptation"
+   ]
+  },
+  {
+   "house": "Al Haramain",
+   "name": "Amber Oud Rouge",
+   "of": "Maison Francis Kurkdjian Baccarat Rouge 540",
+   "dupes": []
+  },
+  {
+   "house": "Maison Francis Kurkdjian",
+   "name": "Baccarat Rouge 540",
+   "of": null,
+   "dupes": [
+    "Maison Alhambra Baroque Rouge 540",
+    "Lattafa Ana Abiyedh Rouge",
+    "Al Haramain Amber Oud Rouge Edition",
+    "Orientica Amber Rouge",
+    "Fragrance World Barakkat Rouge 540",
+    "Armaf Club de Nuit Untold",
+    "Dossier Ambery Saffron",
+    "Zara Red Temptation"
+   ]
+  },
+  {
+   "house": "Orientica",
+   "name": "Amber Rouge",
+   "of": "Maison Francis Kurkdjian Baccarat Rouge 540",
+   "dupes": []
+  },
+  {
+   "house": "Maison Francis Kurkdjian",
+   "name": "Baccarat Rouge 540",
+   "of": null,
+   "dupes": [
+    "Maison Alhambra Baroque Rouge 540",
+    "Lattafa Ana Abiyedh Rouge",
+    "Al Haramain Amber Oud Rouge Edition",
+    "Orientica Amber Rouge",
+    "Fragrance World Barakkat Rouge 540",
+    "Armaf Club de Nuit Untold",
+    "Dossier Ambery Saffron",
+    "Zara Red Temptation"
+   ]
+  },
+  {
+   "house": "Fragrance World",
+   "name": "Barakkat Rouge 540",
+   "of": "Maison Francis Kurkdjian Baccarat Rouge 540",
+   "dupes": []
+  },
+  {
+   "house": "Maison Francis Kurkdjian",
+   "name": "Baccarat Rouge 540",
+   "of": null,
+   "dupes": [
+    "Maison Alhambra Baroque Rouge 540",
+    "Lattafa Ana Abiyedh Rouge",
+    "Al Haramain Amber Oud Rouge Edition",
+    "Orientica Amber Rouge",
+    "Fragrance World Barakkat Rouge 540",
+    "Armaf Club de Nuit Untold",
+    "Dossier Ambery Saffron",
+    "Zara Red Temptation"
+   ]
+  },
+  {
+   "house": "Armaf",
+   "name": "Club de Nuit Untold",
+   "of": "Maison Francis Kurkdjian Baccarat Rouge 540",
+   "dupes": []
+  },
+  {
+   "house": "Maison Francis Kurkdjian",
+   "name": "Baccarat Rouge 540",
+   "of": null,
+   "dupes": [
+    "Maison Alhambra Baroque Rouge 540",
+    "Lattafa Ana Abiyedh Rouge",
+    "Al Haramain Amber Oud Rouge Edition",
+    "Orientica Amber Rouge",
+    "Fragrance World Barakkat Rouge 540",
+    "Armaf Club de Nuit Untold",
+    "Dossier Ambery Saffron",
+    "Zara Red Temptation"
+   ]
+  },
+  {
+   "house": "Dossier",
+   "name": "Ambery Saffron",
+   "of": "Maison Francis Kurkdjian Baccarat Rouge 540",
+   "dupes": []
+  },
+  {
+   "house": "Maison Francis Kurkdjian",
+   "name": "Baccarat Rouge 540",
+   "of": null,
+   "dupes": [
+    "Maison Alhambra Baroque Rouge 540",
+    "Lattafa Ana Abiyedh Rouge",
+    "Al Haramain Amber Oud Rouge Edition",
+    "Orientica Amber Rouge",
+    "Fragrance World Barakkat Rouge 540",
+    "Armaf Club de Nuit Untold",
+    "Dossier Ambery Saffron",
+    "Zara Red Temptation"
+   ]
+  },
+  {
+   "house": "Zara",
+   "name": "Red Temptation",
+   "of": "Maison Francis Kurkdjian Baccarat Rouge 540",
+   "dupes": []
+  },
+  {
+   "house": "Maison Francis Kurkdjian",
+   "name": "Baccarat Rouge 540",
+   "of": null,
+   "dupes": [
+    "Maison Alhambra Baroque Rouge 540",
+    "Lattafa Ana Abiyedh Rouge",
+    "Al Haramain Amber Oud Rouge Edition",
+    "Orientica Amber Rouge",
+    "Fragrance World Barakkat Rouge 540",
+    "Armaf Club de Nuit Untold",
+    "Dossier Ambery Saffron",
+    "Zara Red Temptation"
+   ]
+  },
+  {
+   "house": "Lattafa",
+   "name": "Eternal Oud",
+   "of": "Maison Francis Kurkdjian Grand Soir",
+   "dupes": []
+  },
+  {
+   "house": "Maison Francis Kurkdjian",
+   "name": "Grand Soir",
+   "of": null,
+   "dupes": [
+    "Lattafa Eternal Oud",
+    "Fragrance World Soir"
+   ]
+  },
+  {
+   "house": "Fragrance World",
+   "name": "Soir",
+   "of": "Maison Francis Kurkdjian Grand Soir",
+   "dupes": []
+  },
+  {
+   "house": "Maison Francis Kurkdjian",
+   "name": "Grand Soir",
+   "of": null,
+   "dupes": [
+    "Lattafa Eternal Oud",
+    "Fragrance World Soir"
+   ]
+  },
+  {
+   "house": "Fragrance World",
+   "name": "Barakkat Gentle Gold",
+   "of": "Maison Francis Kurkdjian Gentle Fluidity Gold",
+   "dupes": []
+  },
+  {
+   "house": "Maison Francis Kurkdjian",
+   "name": "Gentle Fluidity Gold",
+   "of": null,
+   "dupes": [
+    "Fragrance World Barakkat Gentle Gold",
+    "Orientica Velvet Gold"
+   ]
+  },
+  {
+   "house": "Orientica",
+   "name": "Velvet Gold",
+   "of": "Maison Francis Kurkdjian Gentle Fluidity Gold",
+   "dupes": []
+  },
+  {
+   "house": "Maison Francis Kurkdjian",
+   "name": "Gentle Fluidity Gold",
+   "of": null,
+   "dupes": [
+    "Fragrance World Barakkat Gentle Gold",
+    "Orientica Velvet Gold"
+   ]
+  },
+  {
+   "house": "Fragrance World",
+   "name": "Varakh Silver",
+   "of": "Maison Francis Kurkdjian Gentle Fluidity Silver",
+   "dupes": []
+  },
+  {
+   "house": "Maison Francis Kurkdjian",
+   "name": "Gentle Fluidity Silver",
+   "of": null,
+   "dupes": [
+    "Fragrance World Varakh Silver"
+   ]
+  },
+  {
+   "house": "Paris Corner",
+   "name": "Oud Satin",
+   "of": "Maison Francis Kurkdjian Oud Satin Mood",
+   "dupes": []
+  },
+  {
+   "house": "Maison Francis Kurkdjian",
+   "name": "Oud Satin Mood",
+   "of": null,
+   "dupes": [
+    "Paris Corner Oud Satin"
+   ]
+  },
+  {
+   "house": "Dossier",
+   "name": "Woody Chestnut",
+   "of": "Maison Margiela By the Fireplace",
+   "dupes": []
+  },
+  {
+   "house": "Maison Margiela",
+   "name": "By the Fireplace",
+   "of": null,
+   "dupes": [
+    "Dossier Woody Chestnut",
+    "Fragrance World Olfactory Bonfire",
+    "Paris Corner Emir Camp Fire"
+   ]
+  },
+  {
+   "house": "Fragrance World",
+   "name": "Olfactory Bonfire",
+   "of": "Maison Margiela By the Fireplace",
+   "dupes": []
+  },
+  {
+   "house": "Maison Margiela",
+   "name": "By the Fireplace",
+   "of": null,
+   "dupes": [
+    "Dossier Woody Chestnut",
+    "Fragrance World Olfactory Bonfire",
+    "Paris Corner Emir Camp Fire"
+   ]
+  },
+  {
+   "house": "Paris Corner",
+   "name": "Emir Camp Fire",
+   "of": "Maison Margiela By the Fireplace",
+   "dupes": []
+  },
+  {
+   "house": "Maison Margiela",
+   "name": "By the Fireplace",
+   "of": null,
+   "dupes": [
+    "Dossier Woody Chestnut",
+    "Fragrance World Olfactory Bonfire",
+    "Paris Corner Emir Camp Fire"
+   ]
+  },
+  {
+   "house": "French Avenue",
+   "name": "Liquid Brun",
+   "of": "Parfums de Marly Althaïr",
+   "dupes": []
+  },
+  {
+   "house": "Parfums de Marly",
+   "name": "Althaïr",
+   "of": null,
+   "dupes": [
+    "French Avenue Liquid Brun"
+   ]
+  },
+  {
+   "house": "Maison Alhambra",
+   "name": "Delilah",
+   "of": "Parfums de Marly Delina",
+   "dupes": []
+  },
+  {
+   "house": "Parfums de Marly",
+   "name": "Delina",
+   "of": null,
+   "dupes": [
+    "Maison Alhambra Delilah Pour Femme",
+    "French Avenue An Equestrian Series Della"
+   ]
+  },
+  {
+   "house": "Maison Alhambra",
+   "name": "Delilah Pour Femme",
+   "of": "Parfums de Marly Delina",
+   "dupes": []
+  },
+  {
+   "house": "Parfums de Marly",
+   "name": "Delina",
+   "of": null,
+   "dupes": [
+    "Maison Alhambra Delilah Pour Femme",
+    "French Avenue An Equestrian Series Della"
+   ]
+  },
+  {
+   "house": "French Avenue",
+   "name": "An Equestrian Series Della",
+   "of": "Parfums de Marly Delina",
+   "dupes": []
+  },
+  {
+   "house": "Parfums de Marly",
+   "name": "Delina",
+   "of": null,
+   "dupes": [
+    "Maison Alhambra Delilah Pour Femme",
+    "French Avenue An Equestrian Series Della"
+   ]
+  },
+  {
+   "house": "Lattafa",
+   "name": "Maahir Legacy",
+   "of": "Parfums de Marly Sedley",
+   "dupes": []
+  },
+  {
+   "house": "Parfums de Marly",
+   "name": "Sedley",
+   "of": null,
+   "dupes": [
+    "Lattafa Maahir Legacy"
+   ]
+  },
+  {
+   "house": "Al Haramain",
+   "name": "Détour Noir",
+   "of": "Parfums de Marly Layton",
+   "dupes": []
+  },
+  {
+   "house": "Parfums de Marly",
+   "name": "Layton",
+   "of": null,
+   "dupes": [
+    "Al Haramain Détour Noir"
+   ]
+  },
+  {
+   "house": "Maison Alhambra",
+   "name": "Coral Blush",
+   "of": "Tom Ford Bitter Peach",
+   "dupes": []
+  },
+  {
+   "house": "Tom Ford",
+   "name": "Bitter Peach",
+   "of": null,
+   "dupes": [
+    "Maison Alhambra Coral Blush",
+    "MonKoku Peachy Vibes"
+   ]
+  },
+  {
+   "house": "MonKoku",
+   "name": "Peachy Vibes",
+   "of": "Tom Ford Bitter Peach",
+   "dupes": []
+  },
+  {
+   "house": "Tom Ford",
+   "name": "Bitter Peach",
+   "of": null,
+   "dupes": [
+    "Maison Alhambra Coral Blush",
+    "MonKoku Peachy Vibes"
+   ]
+  },
+  {
+   "house": "Maison Alhambra",
+   "name": "Black Origami",
+   "of": "Tom Ford Black Orchid",
+   "dupes": []
+  },
+  {
+   "house": "Tom Ford",
+   "name": "Black Orchid",
+   "of": null,
+   "dupes": [
+    "Maison Alhambra Black Origami",
+    "Dossier Spicy Orchid"
+   ]
+  },
+  {
+   "house": "Dossier",
+   "name": "Spicy Orchid",
+   "of": "Tom Ford Black Orchid",
+   "dupes": []
+  },
+  {
+   "house": "Tom Ford",
+   "name": "Black Orchid",
+   "of": null,
+   "dupes": [
+    "Maison Alhambra Black Origami",
+    "Dossier Spicy Orchid"
+   ]
+  },
+  {
+   "house": "Maison Alhambra",
+   "name": "Lovely Chérie",
+   "of": "Tom Ford Lost Cherry",
+   "dupes": []
+  },
+  {
+   "house": "Tom Ford",
+   "name": "Lost Cherry",
+   "of": null,
+   "dupes": [
+    "Maison Alhambra Lovely Chérie",
+    "Dossier Ambery Cherry"
+   ]
+  },
+  {
+   "house": "Dossier",
+   "name": "Ambery Cherry",
+   "of": "Tom Ford Lost Cherry",
+   "dupes": []
+  },
+  {
+   "house": "Tom Ford",
+   "name": "Lost Cherry",
+   "of": null,
+   "dupes": [
+    "Maison Alhambra Lovely Chérie",
+    "Dossier Ambery Cherry"
+   ]
+  },
+  {
+   "house": "Maison Alhambra",
+   "name": "Porto Neroli",
+   "of": "Tom Ford Neroli Portofino",
+   "dupes": []
+  },
+  {
+   "house": "Tom Ford",
+   "name": "Neroli Portofino",
+   "of": null,
+   "dupes": [
+    "Maison Alhambra Porto Neroli"
+   ]
+  },
+  {
+   "house": "Maison Alhambra",
+   "name": "Opulence Leather",
+   "of": "Tom Ford Ombré Leather",
+   "dupes": []
+  },
+  {
+   "house": "Tom Ford",
+   "name": "Ombré Leather",
+   "of": null,
+   "dupes": [
+    "Maison Alhambra Opulence Leather",
+    "Fragrance World Cuir Leather"
+   ]
+  },
+  {
+   "house": "Maison Alhambra",
+   "name": "Amber & Leather",
+   "of": "Tom Ford Ombré Leather",
+   "dupes": []
+  },
+  {
+   "house": "Tom Ford",
+   "name": "Ombré Leather",
+   "of": null,
+   "dupes": [
+    "Maison Alhambra Opulence Leather",
+    "Fragrance World Cuir Leather"
+   ]
+  },
+  {
+   "house": "Fragrance World",
+   "name": "Cuir Leather",
+   "of": "Tom Ford Ombré Leather",
+   "dupes": []
+  },
+  {
+   "house": "Tom Ford",
+   "name": "Ombré Leather",
+   "of": null,
+   "dupes": [
+    "Maison Alhambra Opulence Leather",
+    "Fragrance World Cuir Leather"
+   ]
+  },
+  {
+   "house": "Maison Alhambra",
+   "name": "Woody Oud",
+   "of": "Tom Ford Oud Wood",
+   "dupes": []
+  },
+  {
+   "house": "Tom Ford",
+   "name": "Oud Wood",
+   "of": null,
+   "dupes": [
+    "Maison Alhambra Dark Aoud",
+    "Lattafa Oud Mood"
+   ]
+  },
+  {
+   "house": "Maison Alhambra",
+   "name": "Dark Aoud",
+   "of": "Tom Ford Oud Wood",
+   "dupes": []
+  },
+  {
+   "house": "Tom Ford",
+   "name": "Oud Wood",
+   "of": null,
+   "dupes": [
+    "Maison Alhambra Dark Aoud",
+    "Lattafa Oud Mood"
+   ]
+  },
+  {
+   "house": "Lattafa",
+   "name": "Oud Mood",
+   "of": "Tom Ford Oud Wood",
+   "dupes": []
+  },
+  {
+   "house": "Tom Ford",
+   "name": "Oud Wood",
+   "of": null,
+   "dupes": [
+    "Maison Alhambra Dark Aoud",
+    "Lattafa Oud Mood"
+   ]
+  },
+  {
+   "house": "Maison Alhambra",
+   "name": "Tobacco Touch",
+   "of": "Tom Ford Tobacco Vanille",
+   "dupes": []
+  },
+  {
+   "house": "Tom Ford",
+   "name": "Tobacco Vanille",
+   "of": null,
+   "dupes": [
+    "Maison Alhambra Eternal Touch",
+    "Al Haramain Amber Oud Tobacco Edition"
+   ]
+  },
+  {
+   "house": "Maison Alhambra",
+   "name": "Eternal Touch",
+   "of": "Tom Ford Tobacco Vanille",
+   "dupes": []
+  },
+  {
+   "house": "Tom Ford",
+   "name": "Tobacco Vanille",
+   "of": null,
+   "dupes": [
+    "Maison Alhambra Eternal Touch",
+    "Al Haramain Amber Oud Tobacco Edition"
+   ]
+  },
+  {
+   "house": "Al Haramain",
+   "name": "Amber Oud Tobacco Edition",
+   "of": "Tom Ford Tobacco Vanille",
+   "dupes": []
+  },
+  {
+   "house": "Tom Ford",
+   "name": "Tobacco Vanille",
+   "of": null,
+   "dupes": [
+    "Maison Alhambra Eternal Touch",
+    "Al Haramain Amber Oud Tobacco Edition"
+   ]
+  },
+  {
+   "house": "Maison Alhambra",
+   "name": "Sensual Vanilla",
+   "of": "Tom Ford Vanilla Sex",
+   "dupes": []
+  },
+  {
+   "house": "Tom Ford",
+   "name": "Vanilla Sex",
+   "of": null,
+   "dupes": [
+    "Maison Alhambra Sensual Vanilla"
+   ]
+  },
+  {
+   "house": "Al Haramain",
+   "name": "Amber Oud Gold Edition",
+   "of": "Xerjoff Erba Pura",
+   "dupes": []
+  },
+  {
+   "house": "Xerjoff",
+   "name": "Erba Pura",
+   "of": null,
+   "dupes": [
+    "Al Haramain Amber Oud Gold Edition",
+    "Maison Alhambra Philos Pura"
+   ]
+  },
+  {
+   "house": "Maison Alhambra",
+   "name": "Philos Pura",
+   "of": "Xerjoff Erba Pura",
+   "dupes": []
+  },
+  {
+   "house": "Xerjoff",
+   "name": "Erba Pura",
+   "of": null,
+   "dupes": [
+    "Al Haramain Amber Oud Gold Edition",
+    "Maison Alhambra Philos Pura"
+   ]
+  },
+  {
+   "house": "Maison Alhambra",
+   "name": "The Aurum Luxura",
+   "of": "Xerjoff Naxos",
+   "dupes": []
+  },
+  {
+   "house": "Xerjoff",
+   "name": "Naxos",
+   "of": null,
+   "dupes": [
+    "Maison Alhambra The Aurum Luxura",
+    "French Avenue Fierte Luna",
+    "Paris Corner Voux Elegante"
+   ]
+  },
+  {
+   "house": "French Avenue",
+   "name": "Fierte Luna",
+   "of": "Xerjoff Naxos",
+   "dupes": []
+  },
+  {
+   "house": "Xerjoff",
+   "name": "Naxos",
+   "of": null,
+   "dupes": [
+    "Maison Alhambra The Aurum Luxura",
+    "French Avenue Fierte Luna",
+    "Paris Corner Voux Elegante"
+   ]
+  },
+  {
+   "house": "Paris Corner",
+   "name": "Voux Elegante",
+   "of": "Xerjoff Naxos",
+   "dupes": []
+  },
+  {
+   "house": "Xerjoff",
+   "name": "Naxos",
+   "of": null,
+   "dupes": [
+    "Maison Alhambra The Aurum Luxura",
+    "French Avenue Fierte Luna",
+    "Paris Corner Voux Elegante"
+   ]
+  },
+  {
+   "house": "Afnan",
+   "name": "Turathi Electric",
+   "of": "Ex Nihilo Blue Talisman",
+   "dupes": []
+  },
+  {
+   "house": "Ex Nihilo",
+   "name": "Blue Talisman",
+   "of": null,
+   "dupes": [
+    "Afnan Turathi Electric",
+    "Lattafa Pride Art of Universe"
+   ]
+  },
+  {
+   "house": "Lattafa",
+   "name": "Pride Art of Universe",
+   "of": "Ex Nihilo Blue Talisman",
+   "dupes": []
+  },
+  {
+   "house": "Ex Nihilo",
+   "name": "Blue Talisman",
+   "of": null,
+   "dupes": [
+    "Afnan Turathi Electric",
+    "Lattafa Pride Art of Universe"
+   ]
+  },
+  {
+   "name": "Club De Nuit Intense Man EDT",
+   "house": "Armaf Perfumes",
+   "of": "Creed Aventus",
+   "dupes": []
+  },
+  {
+   "name": "Sauvage",
+   "house": "Christian Dior",
+   "of": null,
+   "dupes": [
+    "Armaf Ventana",
+    "Maison Alhambra Salvo",
+    "Fragrance World Suave",
+    "Afnan Modest Une Pour Homme",
+    "Armaf Hunter Intense"
+   ]
+  },
+  {
+   "name": "Y EDP",
+   "house": "YSL",
+   "of": null,
+   "dupes": [
+    "Lattafa Fakhar Black",
+    "Maison Alhambra Yeah! Man"
+   ]
+  }
+ ],
+ "normalize": [
+  [
+   "Acqua di Giò",
+   "acqua di gio"
+  ],
+  [
+   "N°5",
+   "n5"
+  ],
+  [
+   "No. 5 L'Eau",
+   "n5 leau"
+  ],
+  [
+   "Ombré Leather",
+   "ombre leather"
+  ],
+  [
+   "Angels’ Share",
+   "angels share"
+  ],
+  [
+   "CHANEL  Nº 19",
+   "chanel n19"
+  ],
+  [
+   "Baccarat Rouge 540",
+   "baccarat rouge 540"
+  ]
+ ],
+ "ask": {
+  "audience": "f",
+  "anchors": [
+   {
+    "name": "Dylan Blue",
+    "house": "Versace"
+   },
+   {
+    "name": "Allure Homme Sport",
+    "house": "Chanel"
+   },
+   {
+    "name": "Eros",
+    "house": "Versace"
+   }
+  ],
+  "loves": [
+   "citrus",
+   "wood",
+   "aromatic"
+  ],
+  "gaps": []
+ },
+ "wear": [
+  {
+   "at": [
+    2026,
+    5,
+    17,
+    0,
+    30
+   ],
+   "pick": "r9",
+   "moods": [
+    [
+     "polished",
+     "blacktie",
+     "daylight"
+    ],
+    [
+     "afterdark",
+     "fireside",
+     "rendezvous",
+     "blacktie"
+    ],
+    [
+     "daylight",
+     "polished",
+     "crisp"
+    ],
+    [
+     "polished",
+     "unhurried",
+     "daylight"
+    ],
+    [
+     "daylight"
+    ]
+   ]
+  },
+  {
+   "at": [
+    2026,
+    5,
+    21,
+    4,
+    30
+   ],
+   "pick": "r16",
+   "moods": [
+    [
+     "polished",
+     "blacktie",
+     "daylight"
+    ],
+    [
+     "afterdark",
+     "fireside",
+     "rendezvous",
+     "blacktie"
+    ],
+    [
+     "daylight",
+     "polished",
+     "crisp"
+    ],
+    [
+     "polished",
+     "unhurried",
+     "daylight"
+    ],
+    [
+     "daylight"
+    ]
+   ]
+  },
+  {
+   "at": [
+    2026,
+    5,
+    18,
+    6,
+    30
+   ],
+   "pick": "r3",
+   "moods": [
+    [
+     "polished",
+     "blacktie",
+     "daylight"
+    ],
+    [
+     "afterdark",
+     "fireside",
+     "rendezvous",
+     "blacktie"
+    ],
+    [
+     "daylight",
+     "polished",
+     "crisp"
+    ],
+    [
+     "polished",
+     "unhurried",
+     "daylight"
+    ],
+    [
+     "daylight"
+    ]
+   ]
+  },
+  {
+   "at": [
+    2026,
+    5,
+    21,
+    9,
+    30
+   ],
+   "pick": "r6",
+   "moods": [
+    [
+     "polished",
+     "blacktie",
+     "daylight"
+    ],
+    [
+     "afterdark",
+     "fireside",
+     "rendezvous",
+     "blacktie"
+    ],
+    [
+     "daylight",
+     "polished",
+     "crisp"
+    ],
+    [
+     "polished",
+     "unhurried",
+     "daylight"
+    ],
+    [
+     "daylight"
+    ]
+   ]
+  },
+  {
+   "at": [
+    2026,
+    5,
+    20,
+    13,
+    30
+   ],
+   "pick": "r26",
+   "moods": [
+    [
+     "polished",
+     "blacktie",
+     "daylight"
+    ],
+    [
+     "afterdark",
+     "fireside",
+     "rendezvous",
+     "blacktie"
+    ],
+    [
+     "daylight",
+     "polished",
+     "crisp"
+    ],
+    [
+     "polished",
+     "unhurried",
+     "daylight"
+    ],
+    [
+     "daylight"
+    ]
+   ]
+  },
+  {
+   "at": [
+    2026,
+    5,
+    20,
+    18,
+    30
+   ],
+   "pick": "r15",
+   "moods": [
+    [
+     "polished",
+     "blacktie",
+     "daylight"
+    ],
+    [
+     "afterdark",
+     "fireside",
+     "rendezvous",
+     "blacktie"
+    ],
+    [
+     "daylight",
+     "polished",
+     "crisp"
+    ],
+    [
+     "polished",
+     "unhurried",
+     "daylight"
+    ],
+    [
+     "daylight"
+    ]
+   ]
+  },
+  {
+   "at": [
+    2026,
+    5,
+    19,
+    22,
+    30
+   ],
+   "pick": "r15",
+   "moods": [
+    [
+     "polished",
+     "blacktie",
+     "daylight"
+    ],
+    [
+     "afterdark",
+     "fireside",
+     "rendezvous",
+     "blacktie"
+    ],
+    [
+     "daylight",
+     "polished",
+     "crisp"
+    ],
+    [
+     "polished",
+     "unhurried",
+     "daylight"
+    ],
+    [
+     "daylight"
+    ]
+   ]
+  },
+  {
+   "at": [
+    2027,
+    5,
+    17,
+    0,
+    30
+   ],
+   "pick": "r17",
+   "moods": [
+    [
+     "polished",
+     "blacktie",
+     "daylight"
+    ],
+    [
+     "afterdark",
+     "fireside",
+     "rendezvous",
+     "blacktie"
+    ],
+    [
+     "daylight",
+     "polished",
+     "crisp"
+    ],
+    [
+     "polished",
+     "unhurried",
+     "daylight"
+    ],
+    [
+     "daylight"
+    ]
+   ]
+  },
+  {
+   "at": [
+    2027,
+    5,
+    21,
+    4,
+    30
+   ],
+   "pick": "r8",
+   "moods": [
+    [
+     "polished",
+     "blacktie",
+     "daylight"
+    ],
+    [
+     "afterdark",
+     "fireside",
+     "rendezvous",
+     "blacktie"
+    ],
+    [
+     "daylight",
+     "polished",
+     "crisp"
+    ],
+    [
+     "polished",
+     "unhurried",
+     "daylight"
+    ],
+    [
+     "daylight"
+    ]
+   ]
+  },
+  {
+   "at": [
+    2027,
+    5,
+    18,
+    6,
+    30
+   ],
+   "pick": "r7",
+   "moods": [
+    [
+     "polished",
+     "blacktie",
+     "daylight"
+    ],
+    [
+     "afterdark",
+     "fireside",
+     "rendezvous",
+     "blacktie"
+    ],
+    [
+     "daylight",
+     "polished",
+     "crisp"
+    ],
+    [
+     "polished",
+     "unhurried",
+     "daylight"
+    ],
+    [
+     "daylight"
+    ]
+   ]
+  },
+  {
+   "at": [
+    2027,
+    5,
+    21,
+    9,
+    30
+   ],
+   "pick": "r11",
+   "moods": [
+    [
+     "polished",
+     "blacktie",
+     "daylight"
+    ],
+    [
+     "afterdark",
+     "fireside",
+     "rendezvous",
+     "blacktie"
+    ],
+    [
+     "daylight",
+     "polished",
+     "crisp"
+    ],
+    [
+     "polished",
+     "unhurried",
+     "daylight"
+    ],
+    [
+     "daylight"
+    ]
+   ]
+  },
+  {
+   "at": [
+    2027,
+    5,
+    20,
+    13,
+    30
+   ],
+   "pick": "r14",
+   "moods": [
+    [
+     "polished",
+     "blacktie",
+     "daylight"
+    ],
+    [
+     "afterdark",
+     "fireside",
+     "rendezvous",
+     "blacktie"
+    ],
+    [
+     "daylight",
+     "polished",
+     "crisp"
+    ],
+    [
+     "polished",
+     "unhurried",
+     "daylight"
+    ],
+    [
+     "daylight"
+    ]
+   ]
+  },
+  {
+   "at": [
+    2027,
+    5,
+    20,
+    18,
+    30
+   ],
+   "pick": "r1",
+   "moods": [
+    [
+     "polished",
+     "blacktie",
+     "daylight"
+    ],
+    [
+     "afterdark",
+     "fireside",
+     "rendezvous",
+     "blacktie"
+    ],
+    [
+     "daylight",
+     "polished",
+     "crisp"
+    ],
+    [
+     "polished",
+     "unhurried",
+     "daylight"
+    ],
+    [
+     "daylight"
+    ]
+   ]
+  },
+  {
+   "at": [
+    2027,
+    5,
+    19,
+    22,
+    30
+   ],
+   "pick": "r28",
+   "moods": [
+    [
+     "polished",
+     "blacktie",
+     "daylight"
+    ],
+    [
+     "afterdark",
+     "fireside",
+     "rendezvous",
+     "blacktie"
+    ],
+    [
+     "daylight",
+     "polished",
+     "crisp"
+    ],
+    [
+     "polished",
+     "unhurried",
+     "daylight"
+    ],
+    [
+     "daylight"
+    ]
+   ]
+  }
+ ],
+ "merge": {
+  "profile": {
+   "audience": "m",
+   "loves": [],
+   "updatedAt": 3
+  },
+  "items": [
+   {
+    "id": "r0",
+    "name": "Sauvage",
+    "house": "Dior",
+    "audience": "m",
+    "year": 2015,
+    "concentration": "EDT",
+    "notes": {
+     "top": [
+      "bergamot",
+      "pepper"
+     ],
+     "heart": [
+      "lavender",
+      "sichuan pepper",
+      "geranium",
+      "patchouli"
+     ],
+     "base": [
+      "ambroxan",
+      "cedar",
+      "labdanum"
+     ]
+    },
+    "hint": null,
+    "photo": null,
+    "source": null,
+    "shelf": "cabinet",
+    "moods": null,
+    "rating": 4,
+    "addedAt": 0,
+    "updatedAt": 5,
+    "removed": false
+   },
+   {
+    "id": "r1",
+    "name": "Sauvage Elixir",
+    "house": "Dior",
+    "audience": "m",
+    "year": 2021,
+    "concentration": "Parfum",
+    "notes": {
+     "top": [
+      "cinnamon",
+      "nutmeg",
+      "cardamom",
+      "grapefruit"
+     ],
+     "heart": [
+      "lavender"
+     ],
+     "base": [
+      "licorice",
+      "sandalwood",
+      "amber",
+      "patchouli",
+      "vetiver"
+     ]
+    },
+    "hint": null,
+    "photo": null,
+    "source": null,
+    "shelf": "cabinet",
+    "moods": null,
+    "rating": 0,
+    "addedAt": 1,
+    "updatedAt": 9,
+    "removed": false
+   }
+  ],
+  "worn": [
+   {
+    "day": "2026-12-01",
+    "ref": "",
+    "name": "",
+    "house": "",
+    "updatedAt": 3
+   },
+   {
+    "day": "2026-12-02",
+    "ref": "b",
+    "name": "B",
+    "house": "H",
+    "updatedAt": 1
+   }
+  ]
+ }
+}

@@ -34,6 +34,7 @@ create index if not exists flacon_likes_user on flacon_likes (user_id, created_a
 create index if not exists flacon_comments_item on flacon_comments (owner_id, item_id, created_at);
 create index if not exists flacon_comments_user on flacon_comments (user_id, created_at);
 create index if not exists flacon_blocks_back on flacon_blocks (blocked);
+create table if not exists flacon_app_codes (code text primary key, user_id text not null references flacon_user ("id") on delete cascade, challenge text not null, expires_at timestamptz not null);
 `;
 
 let pool: Pool | null | undefined;

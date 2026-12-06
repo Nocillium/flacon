@@ -1,0 +1,917 @@
+{
+ "scent": {
+  "accords": {
+   "citrus": {
+    "label": "Citrus",
+    "color": "#e9c22e",
+    "family": "Fresh"
+   },
+   "aquatic": {
+    "label": "Marine",
+    "color": "#4ba3c7",
+    "family": "Fresh"
+   },
+   "green": {
+    "label": "Verdant",
+    "color": "#6f9e4c",
+    "family": "Fresh"
+   },
+   "aromatic": {
+    "label": "Aromatic",
+    "color": "#7d8fc9",
+    "family": "Fresh"
+   },
+   "fruity": {
+    "label": "Fruited",
+    "color": "#e0637a",
+    "family": "Floral"
+   },
+   "floral": {
+    "label": "Floral",
+    "color": "#e59ab8",
+    "family": "Floral"
+   },
+   "white": {
+    "label": "White floral",
+    "color": "#e8dcae",
+    "family": "Floral"
+   },
+   "powdery": {
+    "label": "Powdered",
+    "color": "#b9a3cf",
+    "family": "Floral"
+   },
+   "musk": {
+    "label": "Musk",
+    "color": "#c9bdb4",
+    "family": "Floral"
+   },
+   "gourmand": {
+    "label": "Gourmand",
+    "color": "#b9713e",
+    "family": "Amber"
+   },
+   "spice": {
+    "label": "Spiced",
+    "color": "#b8412b",
+    "family": "Amber"
+   },
+   "amber": {
+    "label": "Amber",
+    "color": "#d08a24",
+    "family": "Amber"
+   },
+   "boozy": {
+    "label": "Spirits & tobacco",
+    "color": "#7a4521",
+    "family": "Amber"
+   },
+   "wood": {
+    "label": "Woods",
+    "color": "#86694f",
+    "family": "Woody"
+   },
+   "smoke": {
+    "label": "Smoke & leather",
+    "color": "#4a3f42",
+    "family": "Woody"
+   }
+  },
+  "moods": {
+   "daylight": {
+    "label": "Daylight",
+    "gloss": "Day",
+    "line": "Easy company from breakfast to late afternoon."
+   },
+   "crisp": {
+    "label": "Crisp",
+    "gloss": "Fresh",
+    "line": "Citrus, sea air and cut greens."
+   },
+   "polished": {
+    "label": "Polished",
+    "gloss": "Office",
+    "line": "Composed, close to the skin, never loud."
+   },
+   "unhurried": {
+    "label": "Unhurried",
+    "gloss": "Casual",
+    "line": "For weekends and clothes you forget you are wearing."
+   },
+   "vigor": {
+    "label": "Vigor",
+    "gloss": "Sport",
+    "line": "Holds up to heat and movement."
+   },
+   "rendezvous": {
+    "label": "Rendezvous",
+    "gloss": "Date",
+    "line": "Warm, and best at close range."
+   },
+   "afterdark": {
+    "label": "After Dark",
+    "gloss": "Night",
+    "line": "Rich enough to carry across a room."
+   },
+   "blacktie": {
+    "label": "Black Tie",
+    "gloss": "Formal",
+    "line": "Structured and grown-up, for when you dress up."
+   },
+   "fireside": {
+    "label": "Fireside",
+    "gloss": "Cozy",
+    "line": "Resin, spice and sugar for cold evenings."
+   }
+  },
+  "seasons": [
+   "Spring",
+   "Summer",
+   "Autumn",
+   "Winter"
+  ],
+  "tier": {
+   "top": 0.85,
+   "heart": 1,
+   "base": 1.1
+  },
+  "potency": {
+   "aquatic": 2,
+   "citrus": 1.5,
+   "aromatic": 1.4,
+   "green": 1.2,
+   "boozy": 1.4,
+   "smoke": 1.2,
+   "wood": 0.7,
+   "white": 0.9
+  },
+  "moodWeights": {
+   "daylight": {
+    "citrus": 0.9,
+    "aquatic": 0.9,
+    "green": 0.8,
+    "aromatic": 0.5,
+    "fruity": 0.5,
+    "floral": 0.8,
+    "white": 0.2,
+    "powdery": 0.3,
+    "musk": 0.4,
+    "gourmand": -0.5,
+    "spice": -0.3,
+    "amber": -0.5,
+    "boozy": -0.8,
+    "wood": 0.1,
+    "smoke": -0.7
+   },
+   "crisp": {
+    "citrus": 1,
+    "aquatic": 1.2,
+    "green": 1,
+    "aromatic": 0.5,
+    "fruity": 0.2,
+    "floral": 0.1,
+    "white": -0.2,
+    "powdery": -0.2,
+    "musk": 0.1,
+    "gourmand": -0.7,
+    "spice": -0.4,
+    "amber": -0.6,
+    "boozy": -0.9,
+    "wood": 0,
+    "smoke": -0.7
+   },
+   "polished": {
+    "citrus": 0.4,
+    "aquatic": 0.2,
+    "green": 0.5,
+    "aromatic": 0.6,
+    "fruity": 0,
+    "floral": 0.4,
+    "white": 0.1,
+    "powdery": 0.7,
+    "musk": 0.7,
+    "gourmand": -0.6,
+    "spice": -0.1,
+    "amber": -0.3,
+    "boozy": -0.7,
+    "wood": 0.5,
+    "smoke": -0.4
+   },
+   "unhurried": {
+    "citrus": 0.4,
+    "aquatic": 0.3,
+    "green": 0.4,
+    "aromatic": 0.1,
+    "fruity": 0.8,
+    "floral": 0.6,
+    "white": 0.1,
+    "powdery": 0.1,
+    "musk": 0.8,
+    "gourmand": 0.2,
+    "spice": -0.3,
+    "amber": -0.2,
+    "boozy": -0.5,
+    "wood": 0.1,
+    "smoke": -0.6
+   },
+   "vigor": {
+    "citrus": 0.9,
+    "aquatic": 1.4,
+    "green": 0.5,
+    "aromatic": 0.6,
+    "fruity": 0,
+    "floral": -0.2,
+    "white": -0.5,
+    "powdery": -0.5,
+    "musk": 0.1,
+    "gourmand": -1,
+    "spice": -0.5,
+    "amber": -0.8,
+    "boozy": -1.2,
+    "wood": 0.1,
+    "smoke": -0.8
+   },
+   "rendezvous": {
+    "citrus": -0.4,
+    "aquatic": -0.6,
+    "green": -0.5,
+    "aromatic": -0.1,
+    "fruity": 0.4,
+    "floral": 0.3,
+    "white": 0.7,
+    "powdery": 0.3,
+    "musk": 0.5,
+    "gourmand": 1,
+    "spice": 0.5,
+    "amber": 0.8,
+    "boozy": 0.6,
+    "wood": 0.1,
+    "smoke": 0.1
+   },
+   "afterdark": {
+    "citrus": -0.5,
+    "aquatic": -0.8,
+    "green": -0.7,
+    "aromatic": -0.2,
+    "fruity": 0.1,
+    "floral": -0.1,
+    "white": 0.5,
+    "powdery": 0,
+    "musk": 0.1,
+    "gourmand": 0.8,
+    "spice": 0.8,
+    "amber": 1,
+    "boozy": 1,
+    "wood": 0.3,
+    "smoke": 0.9
+   },
+   "blacktie": {
+    "citrus": -0.2,
+    "aquatic": -0.6,
+    "green": -0.2,
+    "aromatic": 0.1,
+    "fruity": -0.4,
+    "floral": 0.2,
+    "white": 0.4,
+    "powdery": 0.8,
+    "musk": 0.1,
+    "gourmand": -0.1,
+    "spice": 0.3,
+    "amber": 0.5,
+    "boozy": 0.6,
+    "wood": 0.6,
+    "smoke": 0.9
+   },
+   "fireside": {
+    "citrus": -0.7,
+    "aquatic": -1,
+    "green": -0.6,
+    "aromatic": -0.2,
+    "fruity": -0.1,
+    "floral": -0.5,
+    "white": -0.4,
+    "powdery": -0.1,
+    "musk": 0,
+    "gourmand": 1,
+    "spice": 0.9,
+    "amber": 0.8,
+    "boozy": 1.2,
+    "wood": 0.2,
+    "smoke": 0.6
+   }
+  },
+  "seasonWeights": {
+   "Spring": {
+    "citrus": 0.5,
+    "aquatic": 0.3,
+    "green": 0.8,
+    "aromatic": 0.5,
+    "fruity": 0.5,
+    "floral": 1,
+    "white": 0.5,
+    "powdery": 0.6,
+    "musk": 0.5,
+    "gourmand": -0.2,
+    "spice": -0.2,
+    "amber": -0.2,
+    "boozy": -0.6,
+    "wood": 0.1,
+    "smoke": -0.4
+   },
+   "Summer": {
+    "citrus": 1,
+    "aquatic": 1.2,
+    "green": 0.7,
+    "aromatic": 0.4,
+    "fruity": 0.5,
+    "floral": 0.2,
+    "white": 0.2,
+    "powdery": -0.3,
+    "musk": 0.2,
+    "gourmand": -0.7,
+    "spice": -0.5,
+    "amber": -0.6,
+    "boozy": -1,
+    "wood": -0.1,
+    "smoke": -0.8
+   },
+   "Autumn": {
+    "citrus": -0.2,
+    "aquatic": -0.6,
+    "green": -0.1,
+    "aromatic": 0.2,
+    "fruity": 0.1,
+    "floral": 0,
+    "white": 0.1,
+    "powdery": 0.3,
+    "musk": 0.2,
+    "gourmand": 0.5,
+    "spice": 0.8,
+    "amber": 0.6,
+    "boozy": 0.8,
+    "wood": 0.7,
+    "smoke": 0.7
+   },
+   "Winter": {
+    "citrus": -0.6,
+    "aquatic": -1,
+    "green": -0.6,
+    "aromatic": -0.2,
+    "fruity": -0.1,
+    "floral": -0.2,
+    "white": 0.1,
+    "powdery": 0.2,
+    "musk": 0.1,
+    "gourmand": 0.9,
+    "spice": 0.8,
+    "amber": 1,
+    "boozy": 1.1,
+    "wood": 0.4,
+    "smoke": 0.8
+   }
+  },
+  "exact": {
+   "lily of the valley": {
+    "floral": 1
+   },
+   "cotton candy": {
+    "gourmand": 1
+   },
+   "cherry blossom": {
+    "floral": 1
+   },
+   "black truffle": {
+    "smoke": 0.8,
+    "wood": 0.2
+   },
+   "cashmere wood": {
+    "wood": 0.5,
+    "amber": 0.2,
+    "musk": 0.3
+   },
+   "blood orange": {
+    "citrus": 0.8,
+    "fruity": 0.2
+   },
+   "orange blossom": {
+    "white": 0.7,
+    "citrus": 0.3
+   },
+   "ginger flower": {
+    "floral": 1
+   }
+  },
+  "lexicon": [
+   [
+    "\\b(?:lemon verbena|verbena|lemongrass|petitgrain)\\b",
+    {
+     "citrus": 0.6,
+     "green": 0.4
+    }
+   ],
+   [
+    "\\b(?:orange blossom|neroli|orange flower)\\b",
+    {
+     "white": 0.7,
+     "citrus": 0.3
+    }
+   ],
+   [
+    "\\b(?:bitter almond|almonds?)\\b",
+    {
+     "gourmand": 0.8,
+     "powdery": 0.2
+    }
+   ],
+   [
+    "\\b(?:tobacco blossom|tobacco|hay)\\b",
+    {
+     "boozy": 0.8,
+     "amber": 0.2
+    }
+   ],
+   [
+    "\\b(?:rum|whisk(?:e)?y|cognac|bourbon|brandy|liqueur|champagne|wine|absinthe|gin)\\b",
+    {
+     "boozy": 0.9,
+     "gourmand": 0.1
+    }
+   ],
+   [
+    "\\b(?:vanilla orchid)\\b",
+    {
+     "gourmand": 0.6,
+     "white": 0.4
+    }
+   ],
+   [
+    "\\b(?:black orchid|orchid)\\b",
+    {
+     "white": 0.6,
+     "amber": 0.4
+    }
+   ],
+   [
+    "\\b(?:violet leaf|violet leaves|tomato leaf|fig leaf|fig tree|bulrush|bamboo|papyrus|galbanum|green notes?|green leaves|leaves|grass|ivy|aloe|cactus)\\b",
+    {
+     "green": 1
+    }
+   ],
+   [
+    "\\b(?:figs?)\\b",
+    {
+     "green": 0.5,
+     "fruity": 0.5
+    }
+   ],
+   [
+    "\\b(?:green tea|black tea|white tea|tea|mate|matcha)\\b",
+    {
+     "green": 0.6,
+     "aromatic": 0.4
+    }
+   ],
+   [
+    "\\b(?:green apple)\\b",
+    {
+     "fruity": 0.6,
+     "green": 0.4
+    }
+   ],
+   [
+    "\\b(?:green mango)\\b",
+    {
+     "fruity": 0.5,
+     "green": 0.5
+    }
+   ],
+   [
+    "\\b(?:cucumber|melon|watermelon)\\b",
+    {
+     "aquatic": 0.6,
+     "fruity": 0.4
+    }
+   ],
+   [
+    "\\b(?:water jasmine|lotus|water lily|blue lotus)\\b",
+    {
+     "aquatic": 0.6,
+     "floral": 0.4
+    }
+   ],
+   [
+    "\\b(?:sea notes?|sea salt|salt|sea|marine(?: notes?)?|aquatic(?: notes?)?|water(?:y)?(?: notes?)?|ozonic(?: notes?)?|calone|seaweed|ocean|rain)\\b",
+    {
+     "aquatic": 1
+    }
+   ],
+   [
+    "\\b(?:bergamot|lemon|lime|grapefruit|mandarin|tangerine|orange|yuzu|citron|citrus(?:es)?|clementine|kumquat|pomelo|cedrat)\\b",
+    {
+     "citrus": 1
+    }
+   ],
+   [
+    "\\b(?:mint|spearmint|peppermint|lavender|lavandin|rosemary|thyme|clary sage|sage|basil|bay leaf|artemisia|wormwood|juniper(?: berries)?|cypress|eucalyptus|geranium|pelargonium|angelica|coriander|camphor|shiso)\\b",
+    {
+     "aromatic": 1
+    }
+   ],
+   [
+    "\\b(?:pine(?: needles?)?|fir(?: balsam| resin)?|spruce)\\b",
+    {
+     "green": 0.4,
+     "wood": 0.6
+    }
+   ],
+   [
+    "\\b(?:cherry|plum|dried fruits?|dates?|raisins?)\\b",
+    {
+     "fruity": 0.6,
+     "gourmand": 0.4
+    }
+   ],
+   [
+    "\\b(?:coconut)\\b",
+    {
+     "gourmand": 0.6,
+     "fruity": 0.4
+    }
+   ],
+   [
+    "\\b(?:pear|apple|quince|pineapple|peach|apricot|nectarine|mango|passion ?fruit|litchi|lychee|raspberry|strawberry|blackberry|blackcurrant|black currant|cassis|red berries|berries|currants?|pomegranate|persimmon|guava|papaya|banana|kiwi|grape|rhubarb|fruits?|fruity(?: notes?)?|tropical fruits?)\\b",
+    {
+     "fruity": 1
+    }
+   ],
+   [
+    "\\b(?:iris|orris(?: root)?|heliotrope|powder(?:y)?(?: notes?)?|aldehydes?|aldehydic|rice|mimosa|talc|violet)\\b",
+    {
+     "powdery": 1
+    }
+   ],
+   [
+    "\\b(?:tuberose|jasmine(?: sambac)?|gardenia|frangipani|tiare|ylang(?:[ -]ylang)?|lily|datura|rangoon creeper|honeysuckle|white flowers?|magnolia)\\b",
+    {
+     "white": 1
+    }
+   ],
+   [
+    "\\b(?:lily of the valley|muguet|rose|peony|freesia|hyacinth|bluebell|osmanthus|hawthorn|olive blossom|ginger flower|cherry blossom|blossom|carnation|cyclamen|wisteria|lilac|narcissus|daffodil|flowers?|floral(?: notes?)?|may rose|hibiscus)\\b",
+    {
+     "floral": 1
+    }
+   ],
+   [
+    "\\b(?:ambrette|white musk|musks?|musky(?: notes?)?|cashmeran|cotton|linen|soap|clean notes?|iso e super)\\b",
+    {
+     "musk": 1
+    }
+   ],
+   [
+    "\\b(?:suede)\\b",
+    {
+     "smoke": 0.5,
+     "musk": 0.3,
+     "powdery": 0.2
+    }
+   ],
+   [
+    "\\b(?:ambergris|ambrox(?:an|ide)?|amberwood|ambroxide|cashmere wood|akigalawood|white woods?)\\b",
+    {
+     "wood": 0.5,
+     "amber": 0.2,
+     "musk": 0.3
+    }
+   ],
+   [
+    "\\b(?:tonka(?: beans?)?|vanilla|vanillin|benzoin|peru balsam|tolu balsam|balsam)\\b",
+    {
+     "amber": 0.5,
+     "gourmand": 0.5
+    }
+   ],
+   [
+    "\\b(?:praline|caramel|toffee|chocolate|cocoa|cacao|coffee|honey|beeswax|sugar|brown sugar|cotton candy|whipped cream|cream|milk|marshmallow|hazelnut|pistachio|chestnut|nuts?|cake|cookie|biscuit|gourmand(?: notes?)?|maple|dulce de leche|licorice|liquorice)\\b",
+    {
+     "gourmand": 1
+    }
+   ],
+   [
+    "\\b(?:pink pepper|black pepper|sichuan pepper|pepper|ginger|cardamom)\\b",
+    {
+     "spice": 0.6,
+     "aromatic": 0.4
+    }
+   ],
+   [
+    "\\b(?:cinnamon|nutmeg|clove|saffron|cumin|caraway|anise|star anise|pimento|allspice|paprika|chil[il]i?|spices?|spicy(?: notes?)?|turmeric|mace)\\b",
+    {
+     "spice": 1
+    }
+   ],
+   [
+    "\\b(?:incense|frankincense|olibanum|myrrh|opoponax|elemi)\\b",
+    {
+     "amber": 0.5,
+     "smoke": 0.5
+    }
+   ],
+   [
+    "\\b(?:labdanum|amber|styrax|resins?|copal|oriental notes?)\\b",
+    {
+     "amber": 1
+    }
+   ],
+   [
+    "\\b(?:oud|agarwood|leather|birch(?: tar)?|smoke|coal|tar|gunpowder|castoreum|cade|truffle|black truffle)\\b",
+    {
+     "smoke": 0.8,
+     "wood": 0.2
+    }
+   ],
+   [
+    "\\b(?:oakmoss|moss|tree moss)\\b",
+    {
+     "wood": 0.6,
+     "green": 0.4
+    }
+   ],
+   [
+    "\\b(?:patchouli)\\b",
+    {
+     "wood": 0.75,
+     "amber": 0.25
+    }
+   ],
+   [
+    "\\b(?:vetiver|flint|mineral(?: notes?)?|cedar(?:wood)?|sandalwood|guaiac(?: ?wood)?|rosewood|mahogany|oak|sycamore|teak|ebony|cypriol|nagarmotha|hinoki|driftwood|woods?|woody(?: notes?)?)\\b",
+    {
+     "wood": 1
+    }
+   ]
+  ]
+ },
+ "dupes": {
+  "pairs": [
+   [
+    "Creed|Aventus",
+    "Armaf|Club de Nuit Intense Man; Armaf|Club de Nuit Intense Man Limited Edition Parfum; Al Haramain|L'Aventure; Afnan|Supremacy Silver; Maison Alhambra|La Vie Est Adventure"
+   ],
+   [
+    "Creed|Silver Mountain Water",
+    "Armaf|Club de Nuit Sillage"
+   ],
+   [
+    "Creed|Millésime Impérial",
+    "Armaf|Club de Nuit Milestone"
+   ],
+   [
+    "Creed|Aventus for Her",
+    "Al Haramain|L'Aventure Femme"
+   ],
+   [
+    "Creed|Green Irish Tweed",
+    "Dossier|Green Verbena"
+   ],
+   [
+    "Chanel|Coco Mademoiselle",
+    "Armaf|Club de Nuit Woman; ~Armaf|Club de Nuit"
+   ],
+   [
+    "Chanel|Bleu de Chanel",
+    "Armaf|Club de Nuit Blue Iconic; Armaf|Club de Nuit Iconic"
+   ],
+   [
+    "Dior|Sauvage",
+    "Armaf|Ventana; Maison Alhambra|Salvo; Fragrance World|Suave; Afnan|Modest Une Pour Homme; Armaf|Hunter Intense"
+   ],
+   [
+    "Dior|Sauvage Elixir",
+    "Lattafa|Asad; Maison Alhambra|Salvo Elixir"
+   ],
+   [
+    "Dior|Dior Homme Intense",
+    "Lattafa|His Confession; Fragrance World|Parfum D'Hommes Intense; Maison Alhambra|Dark Door Intense"
+   ],
+   [
+    "Dior|Gris Dior",
+    "Maison Alhambra|Grise"
+   ],
+   [
+    "Jean Paul Gaultier|Ultra Male",
+    "Afnan|9 PM"
+   ],
+   [
+    "Giorgio Armani|My Way",
+    "Afnan|9 AM Pour Femme"
+   ],
+   [
+    "Giorgio Armani|Acqua di Giò Profumo",
+    "Maison Alhambra|Jorge Di Profumo"
+   ],
+   [
+    "Rabanne|Invictus Aqua",
+    "~Rasasi|Hawas; Rasasi|Hawas for Him"
+   ],
+   [
+    "Yves Saint Laurent|Y Eau de Parfum",
+    "Lattafa|Fakhar Black; ~Lattafa|Fakhar; ~Lattafa|Fakhar for Men; ~Maison Alhambra|Yeah; Maison Alhambra|Yeah! Man"
+   ],
+   [
+    "Yves Saint Laurent|Libre",
+    "Maison Alhambra|Libbra; Maison Alhambra|Léonie"
+   ],
+   [
+    "Yves Saint Laurent|Black Opium",
+    "Dossier|Ambery Vanilla; La Rive|Touch of Woman"
+   ],
+   [
+    "Versace|Eros",
+    "Maison Alhambra|Versencia Oro; Dossier|Ambery Mint"
+   ],
+   [
+    "Viktor&Rolf|Flowerbomb",
+    "Maison Alhambra|Victoria Flower"
+   ],
+   [
+    "Carolina Herrera|Good Girl",
+    "Al Haramain|Rawaa; Lattafa|Qimmah for Women"
+   ],
+   [
+    "Burberry|Goddess",
+    "Maison Alhambra|Athena"
+   ],
+   [
+    "Narciso Rodriguez|For Her",
+    "Maison Alhambra|Narissa For Her"
+   ],
+   [
+    "By Kilian|Angels' Share",
+    "Lattafa|Khamrah; Maison Alhambra|Kismet Magic"
+   ],
+   [
+    "Initio|Oud for Greatness",
+    "Lattafa|Bade'e Al Oud Oud for Glory; ~Lattafa|Oud for Glory"
+   ],
+   [
+    "Initio|Side Effect",
+    "French Avenue|After Effect; Fragrance World|Intro Aftermath; Maison Alhambra|Infini Elixir"
+   ],
+   [
+    "Kayali|Vanilla 28",
+    "Paris Corner|Eshal Vanilla"
+   ],
+   [
+    "Le Labo|Santal 33",
+    "Dossier|Woody Sandalwood"
+   ],
+   [
+    "Louis Vuitton|Imagination",
+    "French Avenue|Essence de Blanc"
+   ],
+   [
+    "Louis Vuitton|L'Immensité",
+    "Maison Alhambra|Jean Lowe Immortal"
+   ],
+   [
+    "Louis Vuitton|Ombre Nomade",
+    "Maison Alhambra|Jean Lowe Ombre; ~Maison Alhambra|Jean Lowe Noir; Lattafa|Al Qiam Gold"
+   ],
+   [
+    "Maison Francis Kurkdjian|Baccarat Rouge 540",
+    "Maison Alhambra|Baroque Rouge 540; Lattafa|Ana Abiyedh Rouge; Al Haramain|Amber Oud Rouge Edition; ~Al Haramain|Amber Oud Rouge; Orientica|Amber Rouge; Fragrance World|Barakkat Rouge 540; Armaf|Club de Nuit Untold; Dossier|Ambery Saffron; Zara|Red Temptation"
+   ],
+   [
+    "Maison Francis Kurkdjian|Grand Soir",
+    "Lattafa|Eternal Oud; Fragrance World|Soir"
+   ],
+   [
+    "Maison Francis Kurkdjian|Gentle Fluidity Gold",
+    "Fragrance World|Barakkat Gentle Gold; Orientica|Velvet Gold"
+   ],
+   [
+    "Maison Francis Kurkdjian|Gentle Fluidity Silver",
+    "Fragrance World|Varakh Silver"
+   ],
+   [
+    "Maison Francis Kurkdjian|Oud Satin Mood",
+    "Paris Corner|Oud Satin"
+   ],
+   [
+    "Maison Margiela|By the Fireplace",
+    "Dossier|Woody Chestnut; Fragrance World|Olfactory Bonfire; Paris Corner|Emir Camp Fire"
+   ],
+   [
+    "Parfums de Marly|Althaïr",
+    "French Avenue|Liquid Brun"
+   ],
+   [
+    "Parfums de Marly|Delina",
+    "~Maison Alhambra|Delilah; Maison Alhambra|Delilah Pour Femme; French Avenue|An Equestrian Series Della"
+   ],
+   [
+    "Parfums de Marly|Sedley",
+    "Lattafa|Maahir Legacy"
+   ],
+   [
+    "Parfums de Marly|Layton",
+    "Al Haramain|Détour Noir"
+   ],
+   [
+    "Tom Ford|Bitter Peach",
+    "Maison Alhambra|Coral Blush; MonKoku|Peachy Vibes"
+   ],
+   [
+    "Tom Ford|Black Orchid",
+    "Maison Alhambra|Black Origami; Dossier|Spicy Orchid"
+   ],
+   [
+    "Tom Ford|Lost Cherry",
+    "Maison Alhambra|Lovely Chérie; Dossier|Ambery Cherry"
+   ],
+   [
+    "Tom Ford|Neroli Portofino",
+    "Maison Alhambra|Porto Neroli"
+   ],
+   [
+    "Tom Ford|Ombré Leather",
+    "Maison Alhambra|Opulence Leather; ~Maison Alhambra|Amber & Leather; Fragrance World|Cuir Leather"
+   ],
+   [
+    "Tom Ford|Oud Wood",
+    "~Maison Alhambra|Woody Oud; Maison Alhambra|Dark Aoud; Lattafa|Oud Mood"
+   ],
+   [
+    "Tom Ford|Tobacco Vanille",
+    "~Maison Alhambra|Tobacco Touch; Maison Alhambra|Eternal Touch; Al Haramain|Amber Oud Tobacco Edition"
+   ],
+   [
+    "Tom Ford|Vanilla Sex",
+    "Maison Alhambra|Sensual Vanilla"
+   ],
+   [
+    "Xerjoff|Erba Pura",
+    "Al Haramain|Amber Oud Gold Edition; Maison Alhambra|Philos Pura"
+   ],
+   [
+    "Xerjoff|Naxos",
+    "Maison Alhambra|The Aurum Luxura; French Avenue|Fierte Luna; Paris Corner|Voux Elegante"
+   ],
+   [
+    "Ex Nihilo|Blue Talisman",
+    "Afnan|Turathi Electric; Lattafa|Pride Art of Universe"
+   ]
+  ],
+  "sameHouse": [
+   [
+    "^(ysl|yves saint laurent)\\b",
+    "ysl"
+   ],
+   [
+    "^(mfk|maison francis kurkdjian)\\b",
+    "mfk"
+   ],
+   [
+    "^(jpg|jean paul gaultier)\\b",
+    "jpg"
+   ],
+   [
+    "^(by )?kilian\\b",
+    "kilian"
+   ],
+   [
+    "^(paco )?rabanne\\b",
+    "rabanne"
+   ],
+   [
+    "^(giorgio )?armani\\b",
+    "armani"
+   ],
+   [
+    "^(christian )?dior\\b",
+    "dior"
+   ],
+   [
+    "^(fragrance world|french avenue)\\b",
+    "fragrance world"
+   ],
+   [
+    "^lattafa\\b",
+    "lattafa"
+   ],
+   [
+    "^initio\\b",
+    "initio"
+   ],
+   [
+    "^(paris corner|emir|pendora)\\b",
+    "paris corner"
+   ],
+   [
+    "^al haramain\\b",
+    "al haramain"
+   ]
+  ]
+ }
+}

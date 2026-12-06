@@ -10,7 +10,8 @@
     "build": "next build",
     "start": "next start",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run"
+    "test": "vitest run",
+    "app:tables": "vitest run tests/app-tables.test.ts --mode app-tables"
   },
   "dependencies": {
     "better-auth": "1.7.25",

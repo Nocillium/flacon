@@ -1,5 +1,6 @@
 import "server-only";
 import { betterAuth } from "better-auth";
+import { bearer } from "better-auth/plugins";
 import { getPool, prepare } from "./db";
 
 export const siteUrl = () =>
@@ -17,6 +18,8 @@ function build() {
   return betterAuth({
     appName: "Flacon", baseURL: siteUrl(), secret, database: pool,
     telemetry: { enabled: false },
+    // The Android app sends its own session as "Authorization: Bearer", signed so a bare token from elsewhere is refused.
+    plugins: [bearer({ requireSignature: true })],
     socialProviders: {
       google: { clientId, clientSecret, prompt: "select_account", includeGrantedScopes: false },
     },

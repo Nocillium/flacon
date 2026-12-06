@@ -95,3 +95,6 @@ export const knownOriginal = (f: Named): string | null => originalOf.get(key(f))
 /** The person's own answer comes first. An empty one means they said it is not a dupe. */
 export const dupeOf = (f: Named & { dupeOf?: string }): string | null => (f.dupeOf === undefined ? knownOriginal(f) : f.dupeOf || null);
 export const knownDupes = (f: Named): string[] => dupesOf.get(key(f)) ?? [];
+
+/** For the Android app (tests/app-tables.test.ts). */
+export const DUPE_TABLES = { pairs: PAIRS, sameHouse: SAME_HOUSE.map(([re, tag]) => [re.source, tag] as const) };

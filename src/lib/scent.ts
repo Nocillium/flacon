@@ -191,3 +191,9 @@ export function topAccords(v: AccordVector, n = 4): { key: Accord; share: number
 export function moodsOf(f: { notes: Notes; concentration: Concentration | null; hint: Mood[] | null; moods?: Mood[] | null }): Mood[] {
   return f.moods ?? f.hint ?? classify(f.notes, f.concentration ?? undefined).moods;
 }
+
+/** Everything the classifier knows, for the Android app, which reads it from a generated file (tests/app-tables.test.ts). */
+export const TABLES = {
+  accords: ACCORDS, moods: MOODS, seasons: SEASONS, tier: TIER, potency: POTENCY, moodWeights: MOOD_WEIGHTS, seasonWeights: SEASON_WEIGHTS, exact: EXACT,
+  lexicon: LEXICON.map(([re, v]) => [re.source, v] as const),
+};
